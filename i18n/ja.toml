@@ -105,6 +105,7 @@ tr_needs_data = "先にゲームフォルダを選んでください: th08.dat �
 tr_attribution = "翻訳: Touhou Patch Center (thpatch.net) とその協力者、CC BY-SA 4.0。ゲームのテキストは上海アリス幻樂団によるものです。パックはこの端末の {dir} に作成され、個人利用に限ります。"
 tr_site_storage = "このブラウザのサイトデータ"
 [group]
+common = "よく使う"
 language = "言語"
 game_data = "ゲームデータ"
 display = "画面"
@@ -275,7 +276,7 @@ off = "オフ"
 [entry.touch_handed]
 label = "利き手"
 summary = "Esc ボタンとボム帯の位置"
-help = "右利き: Esc は左上、ボム帯は右側。左利き: Esc は右上、ボム帯は左側"
+help = "右利き: Esc は右上、ボム帯は左側。左利き: Esc は左上、ボム帯は右側"
 
 [entry.touch_handed.words]
 right = "右利き"
@@ -289,6 +290,11 @@ help = "移動方法: ドラッグ（自機が指の動きについてくる）�
 [entry.touch_move.words]
 drag = "ドラッグ"
 stick = "フローティングスティック"
+
+[entry.cheat_move]
+label = "チート移動"
+summary = "速度上限なしのタッチドラッグ"
+help = "タッチドラッグを 1:1 で動かし、1 フレームの速度上限をなくします。FOCUS では減速しません。リプレイは .rpy の隣に .rpyv を保存します"
 
 [entry.touch_sens]
 label = "ドラッグ感度 %"

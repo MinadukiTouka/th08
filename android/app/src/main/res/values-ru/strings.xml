@@ -91,4 +91,6 @@
   <string name="update_notes">新内容</string>
   <string name="update_download">下载</string>
   <string name="grant_files_access">允许访问 Download</string>
+  <string name="cheat_move_title">开启作弊移动？</string>
+  <string name="cheat_move_warning">触屏拖动将不再限速，Focus 也不再减速。回放会在 .rpy 旁生成 .rpyv 速度文件；如果只复制 .rpy，回放可能不一致。</string>
 </resources>

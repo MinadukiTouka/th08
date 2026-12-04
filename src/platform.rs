@@ -399,6 +399,8 @@ impl Host for AppHost {
             keys: self.input.poll(),
             ..Default::default()
         };
+        r.cheat_move = self.input.touch.cheat_move();
+        r.touch_move = self.input.touch.touch_move();
         r.analog = self.input.touch.take_analog();
         // The replay word only holds the 8-way keys: mirror the drag into direction bits so replays of touch runs
         // move the player at all (the analog value itself is port-only and not recorded). Live play still uses

@@ -15,6 +15,11 @@ pub struct RawInput {
     // Port-only analog movement of this poll (game px for one calc), already focus- and speed-capped by the touch
     // layer; zero when the keyboard / pad drives the player.
     pub analog: [f32; 2],
+    // Port-only: the drag is an absolute, uncapped displacement (the cheat-movement setting). It replaces the 8-way
+    // vector without the shot type's speed multiplier.
+    pub cheat_move: bool,
+    // Port-only: a movement finger is down (so a zero analog is still an active touch, not a fallback to the keys).
+    pub touch_move: bool,
 }
 
 // C `localtime` fields (15 §2.3, §3.5; 16 §2.2): month 1–12, day 1–31.

@@ -13,8 +13,8 @@ instead of the shell script; both drive the same `cargo build --lib -p th08 --ta
 - Android SDK with `platforms;android-36`, `build-tools;36.0.0`, `platform-tools`
   and `ndk;27.1.12297006`, exported as `ANDROID_HOME` (or `ANDROID_SDK`) and
   `ANDROID_NDK_HOME`.
-- Gradle 9.8.2 (the wrapper in `android/` downloads it, or call a local
-  `gradle.bat` of the same version).
+- Gradle 9.8.2 on `PATH` or a local `gradle.bat` of the same version. This fork
+  does not commit a Gradle wrapper, so call the installed Gradle directly.
 
 ## Build
 

@@ -96,6 +96,7 @@ pub enum Kind {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Group {
+    Common,
     GameData,
     Language,
     Display,
@@ -108,7 +109,8 @@ pub enum Group {
 }
 
 impl Group {
-    pub const ALL: [Group; 9] = [
+    pub const ALL: [Group; 10] = [
+        Group::Common,
         Group::GameData,
         Group::Language,
         Group::Display,
@@ -123,6 +125,7 @@ impl Group {
     // Stable id: settings_schema `group`, i18n table `group.<id>`.
     pub fn id(self) -> &'static str {
         match self {
+            Group::Common => "common",
             Group::GameData => "game_data",
             Group::Language => "language",
             Group::Display => "display",
@@ -138,6 +141,7 @@ impl Group {
     // English title; settings screens show `i18n::group_title`.
     pub fn title(self) -> &'static str {
         match self {
+            Group::Common => "Common",
             Group::GameData => "Game data",
             Group::Language => "Language",
             Group::Display => "Display",
@@ -970,7 +974,7 @@ pub const ENTRIES: &[Entry] = &[
         env: "TH08_TOUCH_HANDED",
         kind: Kind::Enum(&["right", "left"]),
         default: "right",
-        group: Group::Touch,
+        group: Group::Common,
         label: "Handedness",
         summary: "Side of the Esc button and the bomb bar",
         unit: "",
@@ -978,7 +982,7 @@ pub const ENTRIES: &[Entry] = &[
         audience: Audience::Player,
         platforms: Platforms::ALL,
         persist: true,
-        help: "right: Esc at the top left and the bomb bar on the right; left: Esc at the top right and the bomb bar on the left (for left-handed players)",
+        help: "right: Esc at the top right and the bomb bar on the left; left: Esc at the top left and the bomb bar on the right (for left-handed players)",
         set: |s, v| {
             use crate::platform::touch::Handed;
             s.touch.handed = match v.trim() {
@@ -986,6 +990,25 @@ pub const ENTRIES: &[Entry] = &[
                 "left" => Handed::Left,
                 _ => return Err("expected right or left".into()),
             };
+            Ok(())
+        },
+    },
+    Entry {
+        key: "cheat_move",
+        env: "TH08_CHEAT_MOVE",
+        kind: Kind::Bool,
+        default: "off",
+        group: Group::Common,
+        label: "Cheat movement",
+        summary: "Touch drag without the speed cap",
+        unit: "",
+        words: &[],
+        audience: Audience::Player,
+        platforms: Platforms::ALL,
+        persist: true,
+        help: "touch drag moves the player 1:1 with no per-frame speed limit; FOCUS no longer slows movement. Replays store the exact movement in a .rpyv file next to the .rpy",
+        set: |s, v| {
+            s.touch.cheat_move = parse_bool(v)?;
             Ok(())
         },
     },
@@ -2927,12 +2950,18 @@ mod tests {
         let t = "# c\nscale = 2\ninvuln = on\nfuture_key = 1\nenemy-dmg=3\n";
         assert_eq!(drop_dev_keys(t), "# c\nscale = 2\nfuture_key = 1\n");
         let cfg = Some(std::path::Path::new("/cfg"));
+        let joined = |p: &str| {
+            std::path::Path::new("/cfg")
+                .join(p)
+                .to_string_lossy()
+                .into_owned()
+        };
         let e = find("save_dir").unwrap();
-        assert_eq!(cfg_path(e, "saves", cfg), "/cfg/saves");
-        assert_eq!(cfg_path(e, "/abs", cfg), "/abs");
+        assert_eq!(cfg_path(e, "saves", cfg), joined("saves"));
+        assert_eq!(cfg_path(e, "/abs", cfg), joined("/abs"));
         assert_eq!(cfg_path(e, "saves", None), "saves");
         assert_eq!(cfg_path(find("scale").unwrap(), "2", cfg), "2");
-        assert_eq!(cfg_path(find("font").unwrap(), "f.ttf", cfg), "/cfg/f.ttf");
+        assert_eq!(cfg_path(find("font").unwrap(), "f.ttf", cfg), joined("f.ttf"));
     }
 
     #[test]

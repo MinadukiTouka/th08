@@ -92,5 +92,7 @@
   <string name="update_notes">What is new</string>
   <string name="update_download">Download</string>
   <string name="grant_files_access">Allow access to Download</string>
+  <string name="cheat_move_title">Enable cheat movement?</string>
+  <string name="cheat_move_warning">Touch drag will no longer be speed-limited, and FOCUS will no longer slow it. Replays store their movement in a .rpyv file next to the .rpy; if you copy only the .rpy, the replay may not match.</string>
   <string name="repo_url" translatable="false">https://github.com/MinadukiTouka/th08</string>
 </resources>

@@ -206,7 +206,6 @@ fn touch_shapes(p: &egui::Painter, v: &TouchView, lang: Lang) {
             );
             p.circle_filled(pos(finger), r * 0.35, accent(a * 0.7));
         } else {
-            p.line_segment([pos(centre), pos(finger)], Stroke::new(2.0, white(a * 0.4)));
             p.circle_stroke(pos(finger), 18.0, Stroke::new(2.0, accent(a)));
         }
     }

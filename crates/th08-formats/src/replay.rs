@@ -127,6 +127,10 @@ pub struct Replay {
     pub fps0: u32,
     // Raw "USER" section after the file size, kept as read.
     pub user: Vec<u8>,
+    // Port-only .rpyv sidecar: per stage, one entry per recorded frame. Some([dx, dy]) is an exact touch displacement
+    // (game px, final); None means that frame had no touch movement and playback uses the .rpy's 8-way word. Empty for
+    // an original replay or one recorded without cheat movement; never encoded into the .rpy image.
+    pub motion: [Option<Vec<Option<[f32; 2]>>>; 9],
 }
 
 impl Default for Replay {
@@ -144,6 +148,7 @@ impl Default for Replay {
             stages: Default::default(),
             fps0: 0,
             user: Vec::new(),
+            motion: Default::default(),
         }
     }
 }
@@ -265,6 +270,7 @@ impl Replay {
             stages,
             fps0: fps[0] as u32,
             user: file[size..].to_vec(),
+            motion: Default::default(),
         })
     }
 

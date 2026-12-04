@@ -50,6 +50,16 @@ pub fn is_replay_name(n: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b'.'))
 }
 
+// Port-only .rpyv sidecars: one per replay, named `<replay>.rpyv`.
+pub fn is_motion_name(n: &str) -> bool {
+    let Some(base) = n.get(..n.len().saturating_sub(1)) else {
+        return false;
+    };
+    n.len() > 4
+        && n.get(n.len() - 1..).is_some_and(|c| c.eq_ignore_ascii_case("v"))
+        && is_replay_name(base)
+}
+
 pub fn date_stamp(t: &LocalTime) -> String {
     format!("{:04}-{:02}-{:02}", t.year, t.month, t.day)
 }
@@ -103,11 +113,19 @@ fn collect(store: &dyn Store) -> Vec<(String, Vec<u8>)> {
     replays.sort();
     replays.dedup();
     // Unreadable replays stay out, so the archive passes `validate`.
-    out.extend(replays.into_iter().filter_map(|n| {
+    for n in replays {
         let name = format!("replay/{n}");
-        let data = store.read(&name)?;
-        replay_error(&data).is_none().then_some((name, data))
-    }));
+        let Some(data) = store.read(&name) else { continue };
+        if replay_error(&data).is_some() {
+            continue;
+        }
+        out.push((name, data));
+        // The optional speed sidecar travels with its replay; a replay without one is unchanged.
+        let mname = format!("replay/{n}v");
+        if let Some(m) = store.read(&mname) {
+            out.push((mname, m));
+        }
+    }
     let cfg = store.port_cfg();
     if !cfg.is_empty() {
         out.push(("port.cfg".into(), cfg.into_bytes()));
@@ -164,7 +182,7 @@ pub struct Archive {
 
 fn limit_of(name: &str) -> Option<u64> {
     if let Some(r) = name.strip_prefix("replay/") {
-        return is_replay_name(r).then_some(MAX_REPLAY);
+        return (is_replay_name(r) || is_motion_name(r)).then_some(MAX_REPLAY);
     }
     FILES.iter().find(|f| f.0 == name).map(|f| f.1)
 }
@@ -174,7 +192,7 @@ pub fn validate(data: &[u8]) -> Result<Archive, String> {
         return Err(format!("larger than {} MiB", MAX_ZIP >> 20));
     }
     let mut z = zip::ZipArchive::new(Cursor::new(data)).map_err(|e| format!("not a zip: {e}"))?;
-    if z.len() > MAX_REPLAYS + FILES.len() + 1 {
+    if z.len() > MAX_REPLAYS * 2 + FILES.len() + 1 {
         return Err(format!("{} entries", z.len()));
     }
     let mut a = Archive::default();
@@ -239,6 +257,7 @@ pub fn validate(data: &[u8]) -> Result<Archive, String> {
     if let Some((n, e)) = a
         .replays
         .iter()
+        .filter(|(n, _)| !is_motion_name(n))
         .find_map(|(n, r)| replay_error(r).map(|e| (n, e)))
     {
         return Err(format!("replay/{n}: {e}"));
@@ -711,6 +730,37 @@ mod tests {
         ] {
             assert!(!is_replay_name(n), "{n}");
         }
+    }
+
+    #[test]
+    fn motion_names() {
+        assert!(is_motion_name("th8_01.rpyv"));
+        assert!(is_motion_name("th8_01.RPYV"));
+        for n in ["th8_01.rpy", "th8_01.rpyvx", "th8_01.RPY", ""] {
+            assert!(!is_motion_name(n), "{n}");
+        }
+    }
+
+    #[test]
+    fn motion_sidecar_travels_with_replay() {
+        let a = tmp("motion-src");
+        fill(&a, b"A");
+        let side = b"T8MV\x01\x00\x01\x00\x00\x00\x00\x00";
+        std::fs::write(a.join("save/replay/th8_01.rpyv"), side).unwrap();
+        let out = export(&store(&a), &T).unwrap();
+        assert_eq!(out.files, 5);
+        let arc = validate(&out.zip).unwrap();
+        assert_eq!(arc.replays.len(), 2);
+        let b = tmp("motion-dst");
+        let mut sb = store(&b);
+        let r = import(&mut sb, &out.zip, false, &T).unwrap();
+        assert_eq!(r.replays, 2);
+        assert_eq!(
+            std::fs::read(b.join("save/replay/th8_01.rpyv")).unwrap(),
+            side
+        );
+        let _ = std::fs::remove_dir_all(&a);
+        let _ = std::fs::remove_dir_all(&b);
     }
 
     #[test]

@@ -1165,10 +1165,10 @@
     {
       "audience": "player",
       "default": "right",
-      "group": "touch",
-      "help": "right: Esc at the top left and the bomb bar on the right; left: Esc at the top right and the bomb bar on the left (for left-handed players)",
+      "group": "common",
+      "help": "right: Esc at the top right and the bomb bar on the left; left: Esc at the top left and the bomb bar on the right (for left-handed players)",
       "ja": {
-        "help": "右利き: Esc は左上、ボム帯は右側。左利き: Esc は右上、ボム帯は左側",
+        "help": "右利き: Esc は右上、ボム帯は左側。左利き: Esc は左上、ボム帯は右側",
         "label": "利き手",
         "summary": "Esc ボタンとボム帯の位置",
         "unit": "",
@@ -1199,7 +1199,7 @@
         "android"
       ],
       "ru": {
-        "help": "右手：Esc 在左上，B 判定区在右侧黑边；左手：Esc 在右上，B 判定区在左侧黑边",
+        "help": "右手：Esc 在右上，B 判定区在左侧黑边；左手：Esc 在左上，B 判定区在右侧黑边",
         "label": "惯用手",
         "summary": "Esc 按钮与 B 判定区的位置",
         "unit": "",
@@ -1226,6 +1226,40 @@
           "value": "left"
         }
       ]
+    },
+    {
+      "audience": "player",
+      "default": "off",
+      "group": "common",
+      "help": "touch drag moves the player 1:1 with no per-frame speed limit; FOCUS no longer slows movement. Replays store the exact movement in a .rpyv file next to the .rpy",
+      "ja": {
+        "help": "タッチドラッグを 1:1 で動かし、1 フレームの速度上限をなくします。FOCUS では減速しません。リプレイは .rpy の隣に .rpyv を保存します",
+        "label": "チート移動",
+        "summary": "速度上限なしのタッチドラッグ",
+        "unit": "",
+        "words": []
+      },
+      "key": "cheat_move",
+      "kind": {
+        "type": "bool"
+      },
+      "label": "Cheat movement",
+      "persist": true,
+      "platforms": [
+        "desktop",
+        "web",
+        "android"
+      ],
+      "ru": {
+        "help": "触屏拖动 1:1 移动，不限制每帧速度；Focus 不再减速。回放会在 .rpy 旁保存 .rpyv 速度文件",
+        "label": "作弊移动",
+        "summary": "触屏拖动取消速度上限",
+        "unit": "",
+        "words": []
+      },
+      "summary": "Touch drag without the speed cap",
+      "unit": "",
+      "words": []
     },
     {
       "audience": "player",
@@ -3877,6 +3911,16 @@
     }
   ],
   "groups": [
+    {
+      "id": "common",
+      "ja": {
+        "title": "よく使う"
+      },
+      "ru": {
+        "title": "常用"
+      },
+      "title": "Common"
+    },
     {
       "id": "game_data",
       "ja": {

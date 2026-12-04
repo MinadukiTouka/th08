@@ -2,8 +2,8 @@
 
 **语言 / Language / 言語：** [中文](#中文) · [English](#english) · [日本語](#日本語)
 
-> **最新版本 / Latest / 最新版：v1.0.1**（2026-11-08）
-> **下载 / Download / ダウンロード：** [th08-1.0.1-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.0.1/th08-1.0.1-android-apk.apk)
+> **最新版本 / Latest / 最新版：v1.1.0**（2026-12-05）
+> **下载 / Download / ダウンロード：** [th08-1.1.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.1.0/th08-1.1.0-android-apk.apk)
 > **平台 / Platform / 対応：** Android 8.0+ / arm64-v8a · 约 20 MB · 公开包不含游戏数据 / public APK without game data / 公開 APK にゲームデータは含まれません
 > **测试与反馈 QQ 群 / Test & feedback QQ group / テスト・フィードバック QQ グループ：1074127230**
 > 以下中文、English、日本語三个章节都是完整说明 / Each section below is complete / 以下の 3 章はすべて完全版です。
@@ -36,8 +36,10 @@ AAudio 音频和输入层编译成 arm64-v8a 原生库，配一个 Kotlin Compos
 
 - **触控（TH07 风格）**：任意位置拖动移动（模拟量位移，方向跟手、斜向不减速）、按住即射击
   （松手后 200 ms 尾）、第二根手指低速、单侧黑边放 B、标题/暂停/菜单由手势操作
-- **单一 Esc 按钮**：左上角（默认）短按 = 键盘 Esc，长按 0.6 秒 = 移植菜单（触控布局、判定框等）
-- **惯用手切换**：右手（Esc 左上 / B 右侧黑边）或左手（Esc 右上 / B 左侧黑边）
+- **单一 Esc 按钮**：右上角（默认）短按 = 键盘 Esc，长按 0.6 秒 = 移植菜单（触控布局、判定框等）
+- **惯用手切换**：右手（Esc 右上 / B 左侧黑边）或左手（Esc 左上 / B 右侧黑边）
+- **作弊移动（触屏）**：单开关；开启后触屏拖动取消每帧速度上限，Focus 不再减速；分数和回放照常记录，
+  回放另存 `.rpyv` 速度文件
 - **中文界面**：启动器、设置界面和移植菜单均为简体中文（复用原俄语槽位；游戏内文本保持原版/翻译包）
 - **回放/演示输入锁定**：播放回放或标题待机 demo 时，触摸不会操控自机；回放本身仍正常驱动
 - **60 fps 固定节奏**：在 90 Hz / 120 Hz 屏上请求并锁定 60 Hz
@@ -50,10 +52,10 @@ AAudio 音频和输入层编译成 arm64-v8a 原生库，配一个 Kotlin Compos
 
 | 文件 | 大小 | SHA256 |
 | --- | --- | --- |
-| [th08-1.0.1-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.0.1/th08-1.0.1-android-apk.apk) | 20,503,754 B | `25c607276b0065799194887d6a4089dcfa2383250f2080ea8beef3ef85035fe0` |
+| [th08-1.1.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.1.0/th08-1.1.0-android-apk.apk) | 20,516,402 B | `4684b84345817dce57ba20d993ac28d89c54708aeef1380ad6e00eca99365e44` |
 
 - 发布页：[Releases](https://github.com/MinadukiTouka/th08/releases)
-- 校验文件：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.0.1/SHA256SUMS)
+- 校验文件：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.1.0/SHA256SUMS)
 - **公开包可以自由传播、转载、镜像**；它只含 GPL 代码和自制资源，不含 `th08.dat` / `thbgm.dat`。
 
 ### 安装
@@ -118,12 +120,12 @@ AAudio 音频和输入层编译成 arm64-v8a 原生库，配一个 Kotlin Compos
 | 任意位置**拖动** | 自机跟手移动（模拟量 1:1，斜向不减速） |
 | 按住 | 射击（松手后 200 ms 内继续射击） |
 | **第二根手指**按住 | 低速（Focus） |
-| 点**一侧黑边** | 放 Bomb（默认右侧；左手模式为左侧） |
+| 点**一侧黑边** | 放 Bomb（默认左侧；左手模式为右侧） |
 | **Esc** 按钮 | 短按 = 暂停/返回（等同键盘 Esc）；长按 0.6 秒 = 移植菜单 |
 | 菜单里滑动 / 点按 / 双指点击 | 移动光标 / 确认 / 返回 |
 | 对话 | 点按推进，按住 0.5 秒跳过 |
 
-设置 →「触屏操作 → 惯用手」可切换 **右手**（Esc 左上、B 右黑边）或 **左手**（Esc 右上、B 左黑边）。
+设置 →「常用 → 惯用手」可切换 **右手**（Esc 右上、B 左黑边）或 **左手**（Esc 左上、B 右黑边）。
 
 回放播放和标题待机演示期间，触摸会被忽略，自机完全由回放/演示输入驱动。
 
@@ -140,6 +142,7 @@ AAudio 音频和输入层编译成 arm64-v8a 原生库，配一个 Kotlin Compos
   「导出存档」，需要时再「导入存档」。
 - 系统 Auto Backup 开启时，会备份 `score.dat`、`th08.cfg`、`port.cfg`、`replay/`，
   不会备份游戏数据和翻译包。
+- 启用作弊移动的回放会在 `.rpy` 旁生成 `.rpyv`；导出/导入存档会一起打包。只复制 `.rpy` 时回放退回 8 向。
 
 ### 常见问题
 
@@ -189,7 +192,7 @@ Windows 宿主（无需 WSL/MSYS）的完整说明见
 gradle.bat -p android assembleRelease ^
   -Pth08.abis=arm64-v8a -Pth08.minSdk=26 -Pth08.profile=release ^
   -Pth08.channel=release -Pth08.keystore=path\to\keystore.properties ^
-  -Pth08.versionName=1.0.1 -Pth08.versionCode=446700 ^
+  -Pth08.versionName=1.1.0 -Pth08.versionCode=486201 ^
   -Pth08.schemaFile=tools/android/settings_schema.json
 ```
 
@@ -201,7 +204,7 @@ gradle.bat -p android assembleRelease ^
 - `-Pth08.minify=false` 关闭 R8，低内存机器上更快，但 APK 更大。
 - `-Pth08.profile=dev` 会得到未优化的 `libth08.so`，游戏会变慢；发布务必用 `release`。
 - 只打 `arm64-v8a`；`x86_64` 模拟器需要自行加 ABI，未做验证。
-- 版本号规则：`versionCode` 单调递增；1.0.1 为 `446700`。
+- 版本号规则：`versionCode` 单调递增；1.1.0 为 `486201`。
 
 ### 已验证设备
 
@@ -213,6 +216,14 @@ gradle.bat -p android assembleRelease ^
 触控、高刷、音频、安装体积都必须在真机上验证；模拟器只能做冒烟测试。
 
 ### 更新日志
+
+**1.1.0（2026-12-05）**
+
+- 新增「作弊移动」（触屏）：单开关，默认关闭；取消每帧拖动速度上限，Focus 不再减速；分数和回放照常保存
+- 新增 `.rpyv` 速度旁车：作弊移动的回放精确保存每帧位移，存档导出/导入一起打包；旧回放仍按 8 向播放
+- 删除触屏拖动时从按下点到手指的连线
+- 左右手布局对调：右手 = Esc 右上 / B 左黑边；左手 = Esc 左上 / B 右黑边
+- 版本号 1.1.0
 
 **1.0.1（2026-11-08）**
 
@@ -246,7 +257,7 @@ docs/BUILD_WINDOWS.md    Windows 构建说明
 
 ### 分发说明
 
-- **公开包**（`th08-1.0.1-android-apk.apk`，不含游戏数据）：可以自由传播、转载、镜像，
+- **公开包**（`th08-1.1.0-android-apk.apk`，不含游戏数据）：可以自由传播、转载、镜像，
   保留本仓库链接即可。
 - **内置数据后的 APK**：含原版 `th08.dat` / `thbgm.dat`，属于个人副本，请不要二次分发。
 - 用 MT 管理器改签过的内置数据包不能覆盖安装公开包；用官方 keystore 构建的内置包与公开包同签名，
@@ -307,8 +318,10 @@ into arm64-v8a native libraries, with a Kotlin Compose launcher. Package name: *
   gestures for title, pause and menus.
 - **Single Esc button**: short press = keyboard Esc; long press (0.6 s) = port menu (touch layout,
   hitbox overlay, etc.).
-- **Handedness**: right-handed (Esc top-left, bomb on the right bar) or left-handed (Esc top-right,
-  bomb on the left bar).
+- **Handedness**: right-handed (Esc top-right, bomb on the left bar) or left-handed (Esc top-left,
+  bomb on the right bar).
+- **Cheat movement (touch)**: a single switch removes the per-frame drag speed cap and the FOCUS
+  slowdown; scores and replays are still saved, with exact movement in a `.rpyv` sidecar.
 - **Chinese UI**: launcher, settings and port menu in Simplified Chinese (the Russian slot is
   reused; in-game text stays original or uses a translation pack).
 - **Replay/demo input lock**: while a replay or the title attract demo is running, touch cannot
@@ -323,10 +336,10 @@ into arm64-v8a native libraries, with a Kotlin Compose launcher. Package name: *
 
 | File | Size | SHA256 |
 | --- | --- | --- |
-| [th08-1.0.1-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.0.1/th08-1.0.1-android-apk.apk) | 20,503,754 B | `25c607276b0065799194887d6a4089dcfa2383250f2080ea8beef3ef85035fe0` |
+| [th08-1.1.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.1.0/th08-1.1.0-android-apk.apk) | 20,516,402 B | `4684b84345817dce57ba20d993ac28d89c54708aeef1380ad6e00eca99365e44` |
 
 - Releases: [github.com/MinadukiTouka/th08/releases](https://github.com/MinadukiTouka/th08/releases)
-- Checksums: [SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.0.1/SHA256SUMS)
+- Checksums: [SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.1.0/SHA256SUMS)
 - **The public APK may be freely redistributed, reposted and mirrored.** It contains only GPL
   code and self-made assets, no `th08.dat` / `thbgm.dat`.
 
@@ -402,13 +415,13 @@ only be enabled in system settings.
 | **Drag** anywhere | The player follows your finger (1:1 analog, no diagonal slowdown) |
 | Hold | Shoot (continues for 200 ms after release) |
 | **Second finger** held | Focus (slow movement) |
-| Tap **one letterbox bar** | Bomb (right by default; left in left-handed mode) |
+| Tap **one letterbox bar** | Bomb (left by default; right in left-handed mode) |
 | **Esc** button | Short press = pause/back (same as keyboard Esc); long press 0.6 s = port menu |
 | In menus: swipe / tap / two-finger tap | Move cursor / confirm / back |
 | Dialogue | Tap to advance; hold 0.5 s to skip |
 
-Settings → **Touch controls → Handedness** switches between **right-handed** (Esc top-left, bomb
-on the right bar) and **left-handed** (Esc top-right, bomb on the left bar).
+Settings → **Common → Handedness** switches between **right-handed** (Esc top-right, bomb
+on the left bar) and **left-handed** (Esc top-left, bomb on the right bar).
 
 During replay playback and the title attract demo, touch is ignored and the player is driven
 entirely by the replay/demo input.
@@ -426,6 +439,7 @@ entirely by the replay/demo input.
   signatures or uninstalling, use **Export saves** in the launcher and **Import saves** later.
 - If Android Auto Backup is enabled, it backs up `score.dat`, `th08.cfg`, `port.cfg` and
   `replay/`; it never backs up game data or translation packs.
+- A cheat-movement replay also writes a `.rpyv` next to its `.rpy`; save export/import carries it. Copying only the `.rpy` falls back to 8-way movement.
 
 ### FAQ
 
@@ -481,7 +495,7 @@ Public build (no data, safe to publish):
 gradle.bat -p android assembleRelease ^
   -Pth08.abis=arm64-v8a -Pth08.minSdk=26 -Pth08.profile=release ^
   -Pth08.channel=release -Pth08.keystore=path\to\keystore.properties ^
-  -Pth08.versionName=1.0.1 -Pth08.versionCode=446700 ^
+  -Pth08.versionName=1.1.0 -Pth08.versionCode=486201 ^
   -Pth08.schemaFile=tools/android/settings_schema.json
 ```
 
@@ -495,7 +509,7 @@ Other notes:
 - `-Pth08.profile=dev` produces an unoptimized `libth08.so` and a slow game; always use `release`
   for releases.
 - Only `arm64-v8a` is built; add another ABI yourself for `x86_64` emulators, untested.
-- `versionCode` must increase monotonically; 1.0.1 is `446700`.
+- `versionCode` must increase monotonically; 1.1.0 is `486201`.
 
 ### Tested devices
 
@@ -508,6 +522,14 @@ Touch, high refresh, audio and install size must be verified on real devices; an
 a smoke test.
 
 ### Changelog
+
+**1.1.0 (2026-12-05)**
+
+- Added **Cheat movement** (touch): one switch, off by default; removes the per-frame drag speed cap and the FOCUS slowdown; scores and replays are still saved.
+- Added the `.rpyv` speed sidecar: cheat replays store exact per-frame movement, and save export/import carries it; old replays still play with 8-way words.
+- Removed the line drawn from the drag origin to the finger.
+- Swapped handedness: right = Esc top-right / bomb left bar; left = Esc top-left / bomb right bar.
+- Version 1.1.0.
 
 **1.0.1 (2026-11-08)**
 
@@ -541,7 +563,7 @@ docs/BUILD_WINDOWS.md    Windows build guide
 
 ### Distribution
 
-- **Public APK** (`th08-1.0.1-android-apk.apk`, no game data): may be freely redistributed,
+- **Public APK** (`th08-1.1.0-android-apk.apk`, no game data): may be freely redistributed,
   reposted and mirrored; keep a link to this repository.
 - **APK with bundled data**: contains the original `th08.dat` / `thbgm.dat`; it is a personal copy,
   please do not redistribute it.
@@ -607,7 +629,9 @@ arm64-v8a のネイティブライブラリへコンパイルし、Kotlin Compos
   片側のレターボックス帯をタップでボム。タイトル、ポーズ、メニューはジェスチャー操作。
 - **Esc ボタン 1 つ**：短押し = キーボードの Esc。0.6 秒の長押し = 移植メニュー
   （タッチレイアウト、当たり判定表示など）。
-- **利き手切り替え**：右利き（Esc 左上、ボムは右の黒帯）または左利き（Esc 右上、ボムは左の黒帯）。
+- **利き手切り替え**：右利き（Esc 右上、ボムは左の黒帯）または左利き（Esc 左上、ボムは右の黒帯）。
+- **チート移動（タッチ）**：単一スイッチ。タッチドラッグの 1 フレーム速度上限をなくし、
+  FOCUS でも減速しません。スコアとリプレイは通常どおり保存され、正確な移動は `.rpyv` に記録されます。
 - **中国語 UI**：ランチャー、設定、移植メニューが簡体字中国語（ロシア語スロットを再利用）。
   ゲーム内テキストは原作のまま、または翻訳パックを使用。
 - **リプレイ/デモ中の入力ロック**：リプレイ再生中やタイトルのアトラクトデモ中は、タッチで
@@ -623,10 +647,10 @@ arm64-v8a のネイティブライブラリへコンパイルし、Kotlin Compos
 
 | ファイル | サイズ | SHA256 |
 | --- | --- | --- |
-| [th08-1.0.1-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.0.1/th08-1.0.1-android-apk.apk) | 20,503,754 B | `25c607276b0065799194887d6a4089dcfa2383250f2080ea8beef3ef85035fe0` |
+| [th08-1.1.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.1.0/th08-1.1.0-android-apk.apk) | 20,516,402 B | `4684b84345817dce57ba20d993ac28d89c54708aeef1380ad6e00eca99365e44` |
 
 - リリース：[Releases](https://github.com/MinadukiTouka/th08/releases)
-- チェックサム：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.0.1/SHA256SUMS)
+- チェックサム：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.1.0/SHA256SUMS)
 - **公開 APK は自由に再配布・転載・ミラーできます。** GPL コードと自作アセットのみで、
   `th08.dat` / `thbgm.dat` は含みません。
 
@@ -704,13 +728,13 @@ Android 11 以降、この権限には実行時ダイアログがなく、シス
 | 画面のどこでも**ドラッグ** | 自機が指に追従（アナログ 1:1、斜めでも減速なし） |
 | 押し続ける | ショット（離して 200 ms 継続） |
 | **2 本目の指**を押す | 低速（フォーカス） |
-| **片側の黒帯**をタップ | ボム（右利きは右、左利きは左） |
+| **片側の黒帯**をタップ | ボム（右利きは左、左利きは右） |
 | **Esc** ボタン | 短押し = ポーズ/戻る（キーボードの Esc と同じ）。0.6 秒長押し = 移植メニュー |
 | メニューでスワイプ / タップ / 2 本指タップ | カーソル移動 / 決定 / 戻る |
 | 会話 | タップで進む。0.5 秒押しでスキップ |
 
-設定 →「タッチ操作 → 利き手」で **右利き**（Esc 左上、ボムは右の黒帯）と **左利き**
-（Esc 右上、ボムは左の黒帯）を切り替えられます。
+設定 →「よく使う → 利き手」で **右利き**（Esc 右上、ボムは左の黒帯）と **左利き**
+（Esc 左上、ボムは右の黒帯）を切り替えられます。
 
 リプレイ再生中とタイトルのアトラクトデモ中はタッチが無視され、自機はリプレイ/デモの入力だけで
 動きます。
@@ -729,6 +753,7 @@ Android 11 以降、この権限には実行時ダイアログがなく、シス
   **セーブデータをインポート** してください。
 - Android の Auto Backup が有効な場合、`score.dat`、`th08.cfg`、`port.cfg`、`replay/` が
   バックアップされます。ゲームデータと翻訳パックはバックアップされません。
+- チート移動のリプレイは `.rpy` の隣に `.rpyv` も保存します。セーブの書き出し/読み込みには両方が含まれます。`.rpy` だけをコピーした場合は 8 方向の移動になります。
 
 ### よくある質問
 
@@ -783,7 +808,7 @@ Windows ホスト（WSL/MSYS 不要）の詳細は
 gradle.bat -p android assembleRelease ^
   -Pth08.abis=arm64-v8a -Pth08.minSdk=26 -Pth08.profile=release ^
   -Pth08.channel=release -Pth08.keystore=path\to\keystore.properties ^
-  -Pth08.versionName=1.0.1 -Pth08.versionCode=446700 ^
+  -Pth08.versionName=1.1.0 -Pth08.versionCode=486201 ^
   -Pth08.schemaFile=tools/android/settings_schema.json
 ```
 
@@ -798,7 +823,7 @@ gradle.bat -p android assembleRelease ^
   必ず `release` を使ってください。
 - `arm64-v8a` のみビルドします。`x86_64` エミュレータ用はご自身で ABI を追加してください
   （未検証）。
-- `versionCode` は単調増加が必要です。1.0.1 は `446700`。
+- `versionCode` は単調増加が必要です。1.1.0 は `486201`。
 
 ### 検証済み端末
 
@@ -811,6 +836,14 @@ gradle.bat -p android assembleRelease ^
 スモークテスト程度に考えてください。
 
 ### 更新履歴
+
+**1.1.0（2026-12-05）**
+
+- **チート移動**（タッチ）を追加：単一スイッチ、既定はオフ。1 フレームのドラッグ速度上限をなくし、FOCUS でも減速しません。スコアとリプレイは通常どおり保存されます。
+- `.rpyv` 速度サイドカーを追加：チート移動のリプレイは毎フレームの移動を正確に保存し、セーブの書き出し/読み込みにも含まれます。古いリプレイは 8 方向のまま再生されます。
+- ドラッグ開始点から指までの線を削除。
+- 利き手を入れ替え：右利き = Esc 右上 / ボム左の黒帯、左利き = Esc 左上 / ボム右の黒帯。
+- バージョン 1.1.0。
 
 **1.0.1（2026-11-08）**
 
@@ -845,7 +878,7 @@ docs/BUILD_WINDOWS.md    Windows ビルドガイド
 
 ### 配布について
 
-- **公開 APK**（`th08-1.0.1-android-apk.apk`、ゲームデータなし）：自由に再配布、転載、
+- **公開 APK**（`th08-1.1.0-android-apk.apk`、ゲームデータなし）：自由に再配布、転載、
   ミラーできます。本リポジトリへのリンクを残してください。
 - **データ内蔵 APK**：原作の `th08.dat` / `thbgm.dat` を含む個人用コピーです。再配布は
   しないでください。

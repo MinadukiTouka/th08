@@ -95,6 +95,19 @@ pub struct Input {
     pub prev: u16,
     // Port-only touch drag of this poll (see host::RawInput::analog).
     pub analog: [f32; 2],
+    // Whether `analog` is a displacement this frame (a touch drag, including a cheat drag that is currently zero).
+    pub analog_active: bool,
+    // Whether `analog` is the final displacement, without the shot type's speed multiplier (cheat movement / replay
+    // sidecar).
+    pub analog_absolute: bool,
+    // Cheat movement is on for this poll (touch drag with no speed cap; recorded in the .rpyv sidecar).
+    pub cheat_move: bool,
+    // A movement finger is down this poll; with cheat movement on, its zero analog still owns the player instead of
+    // the keyboard / pad.
+    pub touch_move: bool,
+    // Replay-only movement read from the .rpyv sidecar; `game_view` uses it instead of the live touch drag.
+    pub replay_analog: [f32; 2],
+    pub replay_analog_active: bool,
     // Replay playback / attract demo substitutes g_Input this frame: the touch drag must not steer the player.
     pub substituted: bool,
     // Unchanged-input counter 0x164D53C and key-repeat flag 0x164D538.
@@ -111,6 +124,10 @@ impl Input {
     pub fn poll(&mut self, cfg: &crate::config::Config, p: &crate::host::RawInput) {
         self.raw = p.keys[0];
         self.analog = p.analog;
+        self.analog_active = p.analog != [0.0, 0.0] || (p.cheat_move && p.touch_move);
+        self.analog_absolute = p.cheat_move;
+        self.cheat_move = p.cheat_move;
+        self.touch_move = p.touch_move;
         self.poll_joystick(cfg, p.pads[0]);
     }
 
@@ -149,16 +166,18 @@ impl Input {
     pub fn game_view(&self) -> Input {
         // Replay playback and the attract demo substitute g_Input; the port-only touch drag is host input, so it
         // must not steer the player while the game is driving itself (in normal play g_Input is the polled word).
-        let analog = if self.substituted {
-            [0.0, 0.0]
+        let (analog, analog_active, analog_absolute) = if self.substituted {
+            (self.replay_analog, self.replay_analog_active, true)
         } else {
-            self.analog
+            (self.analog, self.analog_active, self.analog_absolute)
         };
         Input {
             raw: self.game[0],
             held: self.game[0],
             prev: self.game_prev[0],
             analog,
+            analog_active,
+            analog_absolute,
             ..*self
         }
     }
@@ -340,5 +359,25 @@ mod tests {
         i.substituted = true;
         i.game[0] = LEFT;
         assert_eq!(i.game_view().analog, [0.0, 0.0]);
+    }
+
+    // A .rpyv frame is an absolute displacement, including a zero one (the player must not fall back to the 8-way
+    // word on a touch frame that did not move).
+    #[test]
+    fn game_view_uses_sidecar_motion() {
+        use super::Input;
+        let mut i = Input {
+            substituted: true,
+            replay_analog: [1.5, -2.5],
+            replay_analog_active: true,
+            ..Input::default()
+        };
+        let v = i.game_view();
+        assert_eq!(v.analog, [1.5, -2.5]);
+        assert!(v.analog_active && v.analog_absolute);
+        i.replay_analog = [0.0, 0.0];
+        let v = i.game_view();
+        assert_eq!(v.analog, [0.0, 0.0]);
+        assert!(v.analog_active);
     }
 }

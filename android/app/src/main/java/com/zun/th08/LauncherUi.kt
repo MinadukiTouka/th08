@@ -491,6 +491,7 @@ private fun SettingRow(r: Setting, act: LauncherActions, showInfo: (String, Stri
     val details = str(R.string.details, t.summary, t.help)
     val info = { showInfo(t.label, details) }
     var editing by rememberSaveable(e.key) { mutableStateOf(false) }
+    var cheatConfirm by rememberSaveable(e.key) { mutableStateOf(false) }
     // `game_text`: follow / ja, then the installed pack languages, then the current value if no pack of it is installed.
     val packs = if (e.key == "game_text") {
         val inst = LocalPacks.current.installed.filter { it.language != "ja" }.distinctBy { it.language }
@@ -501,10 +502,29 @@ private fun SettingRow(r: Setting, act: LauncherActions, showInfo: (String, Stri
     val opts = e.options()?.let { it + packs.keys.filter { k -> k !in it } }
     val shown: @Composable (String) -> String = { v -> packs[v] ?: e.show(v) }
     when {
-        e.kind == Kind.Bool -> ShellRow(
-            t.label, t.summary, info = info,
-            modifier = Modifier.toggleable(r.value == "on", role = Role.Switch) { act.change(r, if (it) "on" else "off") },
-        ) { Switch(checked = r.value == "on", onCheckedChange = null) }
+        e.kind == Kind.Bool -> {
+            ShellRow(
+                t.label, t.summary, info = info,
+                modifier = Modifier.toggleable(r.value == "on", role = Role.Switch) {
+                    if (it && e.key == "cheat_move") cheatConfirm = true else act.change(r, if (it) "on" else "off")
+                },
+            ) { Switch(checked = r.value == "on", onCheckedChange = null) }
+            if (cheatConfirm) {
+                AlertDialog(
+                    onDismissRequest = { cheatConfirm = false },
+                    title = { Text(str(R.string.cheat_move_title)) },
+                    text = { Text(str(R.string.cheat_move_warning)) },
+                    confirmButton = {
+                        TextButton(onClick = { cheatConfirm = false; act.change(r, "on") }) {
+                            Text(str(R.string.ok))
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { cheatConfirm = false }) { Text(str(R.string.cancel)) }
+                    },
+                )
+            }
+        }
         // 2–3 options: segmented buttons in the row.
         opts != null && opts.size <= 3 && e.key != "game_text" -> ShellRow(t.label, t.summary, info = info, below = {
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {

@@ -105,6 +105,7 @@ tr_needs_data = "请先选择游戏文件夹：导入需要读取 th08.dat 或 t
 tr_attribution = "翻译：Touhou Patch Center（thpatch.net）及其贡献者，CC BY-SA 4.0；游戏文本：Team Shanghai Alice。语言包在本设备的 {dir} 中构建，仅供个人使用。"
 tr_site_storage = "此浏览器中的网站存储"
 [group]
+common = "常用"
 language = "语言"
 game_data = "游戏数据"
 display = "显示"
@@ -275,7 +276,7 @@ off = "关闭"
 [entry.touch_handed]
 label = "惯用手"
 summary = "Esc 按钮与 B 判定区的位置"
-help = "右手：Esc 在左上，B 判定区在右侧黑边；左手：Esc 在右上，B 判定区在左侧黑边"
+help = "右手：Esc 在右上，B 判定区在左侧黑边；左手：Esc 在左上，B 判定区在右侧黑边"
 
 [entry.touch_handed.words]
 right = "右手"
@@ -289,6 +290,11 @@ help = "移动方式：拖动（自机跟随手指移动）或浮动摇杆"
 [entry.touch_move.words]
 drag = "拖动"
 stick = "浮动摇杆"
+
+[entry.cheat_move]
+label = "作弊移动"
+summary = "触屏拖动取消速度上限"
+help = "触屏拖动 1:1 移动，不限制每帧速度；Focus 不再减速。回放会在 .rpy 旁保存 .rpyv 速度文件"
 
 [entry.touch_sens]
 label = "拖动灵敏度，%"

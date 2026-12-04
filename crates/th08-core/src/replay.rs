@@ -9,7 +9,6 @@ fn u16_at(b: &[u8], o: usize) -> u16 {
     u16::from_le_bytes([b[o], b[o + 1]])
 }
 
-#[cfg(test)]
 fn u32_at(b: &[u8], o: usize) -> u32 {
     u32::from_le_bytes(b[o..o + 4].try_into().unwrap())
 }
@@ -21,6 +20,81 @@ fn put_u32(b: &mut [u8], o: usize, v: u32) {
 // Replay_Load (15 §3.7) with the boot-loaded version list (`HostIo::ver_list`).
 pub fn parse(file: &[u8], ver: Option<&[u8]>) -> std::result::Result<Replay, ReplayError> {
     Replay::parse(file, ver)
+}
+
+// Port-only .rpyv sidecar: magic, u16 version, u16 stage count, then per stage { u8 stage, u8 reserved,
+// u32 frames, frames × (u8 active, f32 dx, f32 dy) }, all little-endian. An inactive frame means "touch was not
+// driving this frame" and playback falls back to the 8-way word. Kept out of the .rpy image so original tools and
+// unmodified replays stay compatible.
+const MOTION_MAGIC: &[u8; 4] = b"T8MV";
+const MOTION_VERSION: u16 = 1;
+
+pub fn encode_motion(r: &Replay) -> Option<Vec<u8>> {
+    let stages: Vec<(usize, &[Option<[f32; 2]>])> = r
+        .motion
+        .iter()
+        .enumerate()
+        .filter_map(|(i, m)| Some((i, m.as_deref()?)).filter(|(_, v)| v.iter().any(Option::is_some)))
+        .collect();
+    if stages.is_empty() {
+        return None;
+    }
+    let mut out = Vec::with_capacity(8 + stages.iter().map(|(_, v)| 8 + 9 * v.len()).sum::<usize>());
+    out.extend_from_slice(MOTION_MAGIC);
+    out.extend_from_slice(&MOTION_VERSION.to_le_bytes());
+    out.extend_from_slice(&(stages.len() as u16).to_le_bytes());
+    for (stage, frames) in stages {
+        out.push(stage as u8);
+        out.push(0);
+        out.extend_from_slice(&(frames.len() as u32).to_le_bytes());
+        for f in frames {
+            match f {
+                Some([x, y]) => {
+                    out.push(1);
+                    out.extend_from_slice(&x.to_le_bytes());
+                    out.extend_from_slice(&y.to_le_bytes());
+                }
+                None => {
+                    out.push(0);
+                    out.extend_from_slice(&[0; 8]);
+                }
+            }
+        }
+    }
+    Some(out)
+}
+
+// Parse a .rpyv sidecar into `r.motion`; a malformed or unknown file is ignored (the replay falls back to the
+// 8-way words stored in the .rpy).
+pub fn load_motion(r: &mut Replay, bytes: &[u8]) -> bool {
+    if bytes.len() < 8 || &bytes[..4] != MOTION_MAGIC || u16_at(bytes, 4) != MOTION_VERSION {
+        return false;
+    }
+    let count = usize::from(u16_at(bytes, 6));
+    let mut o = 8;
+    let mut out: [Option<Vec<Option<[f32; 2]>>>; 9] = Default::default();
+    for _ in 0..count {
+        if o + 6 > bytes.len() {
+            return false;
+        }
+        let stage = usize::from(bytes[o]);
+        let frames = u32_at(bytes, o + 2) as usize;
+        o += 6;
+        if stage >= 9 || frames > 10_000_000 || o + frames.saturating_mul(9) > bytes.len() {
+            return false;
+        }
+        let mut v = Vec::with_capacity(frames);
+        for _ in 0..frames {
+            let active = bytes[o] != 0;
+            let x = f32::from_bits(u32_at(bytes, o + 1));
+            let y = f32::from_bits(u32_at(bytes, o + 5));
+            v.push(active.then_some([x, y]));
+            o += 9;
+        }
+        out[stage] = Some(v);
+    }
+    r.motion = out;
+    true
 }
 
 // Replay_PlayCalc 0x452550 prio 6, Replay_FrameHook 0x4522A0 prio 7, Replay_RecordCalc 0x452310 prio 17,
@@ -43,6 +117,8 @@ pub struct ReplayState {
     stage: usize,
     // +0x50 input cursor (in words), +0 frame counter, +4 clear-bonus frame counter, fps cursor q (+0xA0).
     cursor: usize,
+    // Port-only .rpyv cursor: one entry per playback frame that consumes an input word.
+    motion_cursor: usize,
     frame: u32,
     bonus_frames: u32,
     fps_q: usize,
@@ -105,6 +181,8 @@ pub(crate) fn record_stage_start(g: &mut crate::gamemgr::Game, st: &crate::playe
         g.rpy = Some(r);
     }
     let r = g.rpy.as_mut().unwrap();
+    // A dummy movement frame mirrors the dummy input word; real frames are appended only while cheat movement is on.
+    r.motion[stage] = Some(vec![None]);
     // Only the record of the highest stage below this one gets +0 := score (scan 0 .. stage − 1, last non-null).
     if let Some(s) = r.stages[..stage].iter_mut().flatten().last() {
         s.score = lo32(st.score10);
@@ -263,6 +341,13 @@ pub fn finish(ctx: &mut crate::game::Ctx) {
 // Replay_Finish("./replay/th8_%.2d.rpy", slot) 0x4531F0 (15 §3.6), called by Result state 13 (16 §2.6).
 pub fn save(ctx: &mut crate::game::Ctx, slot: usize, name: &[u8; 8]) -> bool {
     let now = ctx.host.local_time();
+    // The sidecar is built from the recording before `build_save` consumes it.
+    let motion = ctx
+        .w
+        .game
+        .rpy
+        .as_ref()
+        .and_then(encode_motion);
     let Some(bytes) = build_save(&mut ctx.w.game, name, &mut ctx.w.rng, now) else {
         return false;
     };
@@ -271,6 +356,11 @@ pub fn save(ctx: &mut crate::game::Ctx, slot: usize, name: &[u8; 8]) -> bool {
     if ctx.w.game.persist {
         ctx.host.write(&path, &bytes);
         log::info!("replay saved to {path} ({} bytes)", bytes.len());
+        if let Some(m) = motion {
+            let mpath = format!("{path}v");
+            ctx.host.write(&mpath, &m);
+            log::info!("replay movement saved to {mpath} ({} bytes)", m.len());
+        }
     }
     true
 }
@@ -445,6 +535,7 @@ impl ReplayState {
             play,
             stage,
             cursor: 0,
+            motion_cursor: 0,
             frame: 0,
             bonus_frames: 0,
             fps_q: 0,
@@ -487,17 +578,28 @@ impl ReplayState {
             return;
         }
         // Step 3: at most 3 frames are recorded during the stage-clear bonus (flags bit 9).
-        if g.has(GameFlags::CLEAR_PANEL) {
+        let clear = g.has(GameFlags::CLEAR_PANEL);
+        if clear {
             if self.bonus_frames > 2 {
                 return;
             }
             self.bonus_frames += 1;
         }
         let raw = i.held;
-        let Some(s) = g.rpy.as_mut().and_then(|r| r.stages[self.stage].as_mut()) else {
+        let Some(r) = g.rpy.as_mut() else {
+            return;
+        };
+        let (stages, motion) = (&mut r.stages, &mut r.motion);
+        let Some(s) = stages[self.stage].as_mut() else {
             return;
         };
         s.inputs.push(raw);
+        // PlayCalc does not consume the clear-bonus words, so keep those out of the sidecar as well.
+        if i.cheat_move && !clear {
+            motion[self.stage]
+                .get_or_insert_with(|| vec![None])
+                .push(i.touch_move.then_some(i.analog));
+        }
         if self.frame.is_multiple_of(30) {
             let q = self.fps_q;
             // Overlapping two-byte write: fps[q] = fps_now | flag (always 0), fps[q+1] = fps_now (step 5).
@@ -539,6 +641,16 @@ impl ReplayState {
         i.game_prev = i.game;
         i.game[0] = w;
         i.substituted = true;
+        let motion = g
+            .rpy
+            .as_ref()
+            .and_then(|r| r.motion[self.stage].as_ref())
+            .and_then(|m| m.get(self.motion_cursor))
+            .copied()
+            .flatten();
+        i.replay_analog = motion.unwrap_or([0.0, 0.0]);
+        i.replay_analog_active = motion.is_some();
+        self.motion_cursor += 1;
         i.repeat = false;
         if i.game[0] == i.game_prev[0] {
             if self.repeat_ctr > 29 {
@@ -624,6 +736,7 @@ mod tests {
             play: false,
             stage: 0,
             cursor: 0,
+            motion_cursor: 0,
             frame: 0,
             bonus_frames: 0,
             fps_q: 0,
@@ -905,6 +1018,7 @@ mod tests {
             play: false,
             stage: 0,
             cursor: 0,
+            motion_cursor: 0,
             frame: 0,
             bonus_frames: 0,
             fps_q: 0,
@@ -920,6 +1034,40 @@ mod tests {
         let s = g.rpy.as_ref().unwrap().stages[0].as_ref().unwrap();
         assert_eq!(s.fps, [0, 60, 60, 60]);
         assert_eq!(g.replay_fps, 60);
+    }
+
+    // Port-only .rpyv: the cheat drag is appended per frame and survives the sidecar round trip; the dummy frame is
+    // an inactive (None) entry so playback can fall back to the 8-way word for keyboard frames.
+    #[test]
+    fn motion_sidecar_roundtrip() {
+        let mut g = crate::gamemgr::Game::default();
+        record_stage_start(&mut g, &crate::player::Stats::default());
+        g.flags = crate::gamemgr::F_RUNNING;
+        let mut t = ReplayState {
+            play: false,
+            stage: 0,
+            cursor: 0,
+            motion_cursor: 0,
+            frame: 0,
+            bonus_frames: 0,
+            fps_q: 0,
+            repeat_ctr: 0,
+            debug: false,
+            rng_snap: 0,
+        };
+        let mut input = crate::input::Input {
+            cheat_move: true,
+            touch_move: true,
+            analog: [1.25, -2.5],
+            ..crate::input::Input::default()
+        };
+        t.record_game(&mut g, &mut input);
+        let r = g.rpy.as_ref().unwrap();
+        assert_eq!(r.motion[0].as_ref().unwrap().len(), 2);
+        let bytes = encode_motion(r).unwrap();
+        let mut r2 = Replay::default();
+        assert!(load_motion(&mut r2, &bytes));
+        assert_eq!(r2.motion[0].as_ref().unwrap()[1], Some([1.25, -2.5]));
     }
 }
 #[cfg(test)]

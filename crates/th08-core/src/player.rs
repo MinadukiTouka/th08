@@ -1056,14 +1056,19 @@ impl Player {
         } else {
             (self.sht.speed, self.sht.diag)
         };
-        let (vx, vy) = if inp.analog != [0.0, 0.0] {
+        let (vx, vy) = if inp.analog_active {
             // Port-only touch drag (the TH07 port's scheme): the displacement itself replaces the 8-way key vector, so
             // the player keeps the finger's direction at the shot type's speed instead of the key axes' speeds. The
-            // touch layer already capped it to `speed` / `speed_focus` and applied the focus ratio.
-            let d = [
-                inp.analog[0] * self.speed_mult[0],
-                inp.analog[1] * self.speed_mult[1],
-            ];
+            // touch layer already capped it to `speed` / `speed_focus` and applied the focus ratio, unless cheat
+            // movement (or a replay sidecar) hands over an absolute displacement.
+            let d = if inp.analog_absolute {
+                inp.analog
+            } else {
+                [
+                    inp.analog[0] * self.speed_mult[0],
+                    inp.analog[1] * self.speed_mult[1],
+                ]
+            };
             self.direction = match (d[1] < 0.0, d[1] > 0.0, d[0] < 0.0, d[0] > 0.0) {
                 (true, _, true, _) => 5,
                 (_, true, true, _) => 7,

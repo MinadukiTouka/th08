@@ -137,7 +137,8 @@ pub struct TouchLayout {
 }
 
 impl Default for TouchLayout {
-    // The TH07 port's touch scheme: one Esc button at the top-left (the original's Esc key, long press = port menu);
+    // The TH07 port's touch scheme: one Esc button at the top-right for the default right-handed layout (the
+    // original's Esc key, long press = port menu);
     // movement, shooting and focus are gestures. Hidden controls stay in the list so the layout editor can bring
     // them back.
     fn default() -> Self {
@@ -296,10 +297,10 @@ pub enum TouchMode {
 // Which hand plays: mirrors the Esc button and the bomb bar.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Handed {
-    // Esc top left, bomb bar on the right.
+    // Right-handed: Esc top right, bomb bar on the left.
     #[default]
     Right,
-    // Esc top right, bomb bar on the left.
+    // Left-handed: Esc top left, bomb bar on the right.
     Left,
 }
 
@@ -319,6 +320,8 @@ pub struct TouchConfig {
     // Dev: the desktop mouse acts as one finger (and shows the overlay).
     pub mouse: bool,
     pub movement: Movement,
+    // Port-only: touch drag with no per-frame speed cap (and FOCUS no longer slows it).
+    pub cheat_move: bool,
     // Esc / bomb bar side.
     pub handed: Handed,
     // Drag: game pixels per window pixel scaled to the game picture (1.0 = the player follows the finger 1:1).
@@ -339,6 +342,7 @@ impl Default for TouchConfig {
             mouse: false,
             // TH07 touch scheme: relative drag anywhere, shoot while a finger is down.
             movement: Movement::Drag,
+            cheat_move: false,
             handed: Handed::Right,
             sens: 1.0,
             focus_toggle: false,
@@ -617,8 +621,8 @@ impl TouchSource {
             )
         } else {
             let r = c.w * self.ppm / 2.0;
-            // Left-handed: the single Esc control sits top right instead of top left.
-            let cx = if c.ctl == Ctl::Pause && self.cfg.handed == Handed::Left {
+            // Right-handed: the single Esc control sits top right instead of top left.
+            let cx = if c.ctl == Ctl::Pause && self.cfg.handed == Handed::Right {
                 1.0 - c.x
             } else {
                 c.x
@@ -941,25 +945,31 @@ impl TouchSource {
                     w |= FOCUS;
                 }
                 if self.cfg.movement == Movement::Drag {
-                    // TH07 scheme: hand the drag to the player as an analog displacement; a fast swipe beyond the shot
-                    // type's speed keeps the rest for the next polls instead of dropping it.
-                    let focus = w & FOCUS != 0;
-                    let ratio = if focus && speed[0] != 0.0 { speed[1] / speed[0] } else { 1.0 };
-                    let max = if focus { speed[1] } else { speed[0] };
-                    let want = [self.drag[0] * ratio, self.drag[1] * ratio];
-                    let mag = (want[0] * want[0] + want[1] * want[1]).sqrt();
-                    let d = if mag > max && mag > 0.0 {
-                        [want[0] * max / mag, want[1] * max / mag]
+                    if self.cfg.cheat_move {
+                        // Cheat movement: hand the whole drag to the player, 1:1 and without the per-frame speed cap.
+                        // FOCUS still sets the bit for the shot, but no longer scales the movement.
+                        self.analog = std::mem::take(&mut self.drag);
                     } else {
-                        want
-                    };
-                    if ratio != 0.0 {
-                        self.drag[0] -= d[0] / ratio;
-                        self.drag[1] -= d[1] / ratio;
-                    } else {
-                        self.drag = [0.0; 2];
+                        // TH07 scheme: hand the drag to the player as an analog displacement; a fast swipe beyond the
+                        // shot type's speed keeps the rest for the next polls instead of dropping it.
+                        let focus = w & FOCUS != 0;
+                        let ratio = if focus && speed[0] != 0.0 { speed[1] / speed[0] } else { 1.0 };
+                        let max = if focus { speed[1] } else { speed[0] };
+                        let want = [self.drag[0] * ratio, self.drag[1] * ratio];
+                        let mag = (want[0] * want[0] + want[1] * want[1]).sqrt();
+                        let d = if mag > max && mag > 0.0 {
+                            [want[0] * max / mag, want[1] * max / mag]
+                        } else {
+                            want
+                        };
+                        if ratio != 0.0 {
+                            self.drag[0] -= d[0] / ratio;
+                            self.drag[1] -= d[1] / ratio;
+                        } else {
+                            self.drag = [0.0; 2];
+                        }
+                        self.analog = d;
                     }
-                    self.analog = d;
                 } else {
                     let v = if w & FOCUS != 0 { speed[1] } else { speed[0] };
                     w |= self.steer(pos, [v * mult[0], v * mult[1]]);
@@ -983,13 +993,24 @@ impl TouchSource {
         std::mem::take(&mut self.analog)
     }
 
+    // The cheat-movement switch, so the host can mark the analog as an absolute, uncapped displacement and record it
+    // in the replay's .rpyv sidecar.
+    pub fn cheat_move(&self) -> bool {
+        self.cfg.cheat_move
+    }
+
+    // A movement finger is down (the host uses this to keep a zero cheat-drag from falling back to the keyboard).
+    pub fn touch_move(&self) -> bool {
+        self.fingers.iter().any(|f| f.on == On::Move)
+    }
+
     fn move_finger(&mut self) -> Option<&mut Finger> {
         self.fingers.iter_mut().find(|f| f.on == On::Move)
     }
 
     // Window px → game px (the blit's letterbox scale in the safe rect).
-    // The bomb zone of the fork's touch scheme: the letterbox bar on the side the player's hand is not on (right
-    // by default, left for left-handed players); the other bar is free for the Esc button and for dragging.
+    // The bomb zone of the fork's touch scheme: the letterbox bar on the side the player's hand is not on (left
+    // for right-handed players, right for left-handed players); the other bar is free for the Esc button and dragging.
     fn bomb_zone(&self, p: [f32; 2]) -> bool {
         let scale = self.game_scale();
         let rw = SCREEN[0] * scale;
@@ -998,8 +1019,8 @@ impl TouchSource {
             return false;
         }
         match self.cfg.handed {
-            Handed::Right => p[0] > rx + rw,
-            Handed::Left => p[0] < rx,
+            Handed::Right => p[0] < rx,
+            Handed::Left => p[0] > rx + rw,
         }
     }
 
@@ -1441,6 +1462,41 @@ mod tests {
         assert!(words[10..].iter().all(|&w| w == 0));
         t.touch(1, TouchPhase::Ended, 140.0, 280.0);
         assert_eq!(t.poll(), 0);
+    }
+
+    // Cheat movement hands the whole drag over in one poll: no speed cap and no FOCUS ratio.
+    #[test]
+    fn cheat_drag_is_uncapped() {
+        let mut t = src(TouchConfig {
+            cheat_move: true,
+            ..Default::default()
+        });
+        t.set_scene(play([100.0, 300.0]));
+        t.touch(1, TouchPhase::Started, 100.0, 300.0);
+        t.touch(1, TouchPhase::Moved, 200.0, 300.0);
+        let _ = t.poll();
+        assert_eq!(t.take_analog(), [100.0, 0.0]);
+    }
+
+    // Right-handed puts Esc at the top right and the bomb bar on the left; left-handed mirrors both.
+    #[test]
+    fn handedness_mirrors_esc() {
+        let right = centre(
+            &src(TouchConfig {
+                handed: Handed::Right,
+                ..Default::default()
+            }),
+            Ctl::Pause,
+        );
+        let left = centre(
+            &src(TouchConfig {
+                handed: Handed::Left,
+                ..Default::default()
+            }),
+            Ctl::Pause,
+        );
+        assert!(right[0] > 320.0, "{right:?}");
+        assert!(left[0] < 320.0, "{left:?}");
     }
 
     // Sensitivity 2 doubles the distance; a wall re-anchors the target so reversing acts at once.

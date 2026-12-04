@@ -1145,7 +1145,11 @@ impl MainMenu {
         self.replays = names
             .into_iter()
             .filter_map(|n| {
-                let r = crate::replay::parse(&host.read(&n)?, ver.get()).ok()?;
+                let mut r = crate::replay::parse(&host.read(&n)?, ver.get()).ok()?;
+                // Optional port-only speed sidecar; an original replay simply has none.
+                if let Some(m) = host.read(&format!("{n}v")) {
+                    crate::replay::load_motion(&mut r, &m);
+                }
                 Some((n, r))
             })
             .collect();

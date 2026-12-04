@@ -91,4 +91,6 @@
   <string name="update_notes">更新内容</string>
   <string name="update_download">ダウンロード</string>
   <string name="grant_files_access">ダウンロードへのアクセスを許可</string>
+  <string name="cheat_move_title">チート移動を有効にしますか？</string>
+  <string name="cheat_move_warning">タッチドラッグの速度上限がなくなり、FOCUS でも減速しません。リプレイは .rpy の隣に .rpyv を保存します。.rpy だけをコピーするとリプレイが一致しない場合があります。</string>
 </resources>
