@@ -25,3 +25,4 @@ specs/data/drawlog/demos/*.drawlog.xz
 /packs/
 /thcrap/
 lang_*/
+hs_err_pid*.log

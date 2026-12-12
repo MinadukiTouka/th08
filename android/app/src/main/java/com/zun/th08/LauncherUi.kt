@@ -350,7 +350,9 @@ private fun LazyListScope.groupBlocks(
         val rs = rows.filter { it.e.group == g.id && it.e.key != "language" }
         if (rs.isEmpty()) continue
         item(key = "g:" + g.id + rs.first().e.developer) {
-            Header(g.title(LocalLang.current))
+            val title = g.title(LocalLang.current)
+            // Keep the language section recognizable to non-native readers: "语言 Language".
+            Header(if (g.id == "language" && title != "Language") "$title Language" else title)
             Block { rs.forEach { SettingRow(it, act, showInfo) } }
         }
     }

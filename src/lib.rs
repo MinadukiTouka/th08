@@ -88,22 +88,22 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
     let mut s = settings::Settings::game_environment(dirs);
     launch_once(&mut s);
     let legacy = app.external_data_path().map(|e| e.join("game"));
+    // A full package carries its own data: prefer it over Download/th08 so no storage permission is needed. A public
+    // patch package has no content assets and falls through to the manual folder.
+    if let Some(apk) = sources::ApkAssetSource::new(app.asset_manager()) {
+        log::info!("game files bundled in the APK: {:?}", apk.names_list());
+        app::run_android(app, Some(th08_core::assets::Source::new(apk)), s);
+        // Saves are written before the event loop exits; a second android_main in this process would make
+        // winit fail (RecreationAttempt), so the :game process ends here and the next Play starts a fresh one.
+        std::process::exit(0);
+    }
     let game = if launcher::is_game_dir(manual) {
         log::info!("game folder {} (manual Download/th08)", manual.display());
         Some(manual.to_path_buf())
     } else {
         match imported.iter().find(|d| launcher::is_game_dir(d)) {
         Some(d) => Some(d.clone()),
-        None => {
-            if let Some(apk) = sources::ApkAssetSource::new(app.asset_manager()) {
-                log::info!("game files bundled in the APK: {:?}", apk.names_list());
-                app::run_android(app, Some(th08_core::assets::Source::new(apk)), s);
-                // Saves are written before the event loop exits; a second android_main in this process would make
-                // winit fail (RecreationAttempt), so the :game process ends here and the next Play starts a fresh one.
-                std::process::exit(0);
-            }
-            legacy.filter(|d| launcher::is_game_dir(d)).or(imported)
-        }
+        None => legacy.filter(|d| launcher::is_game_dir(d)).or(imported),
         }
     };
     match game {
