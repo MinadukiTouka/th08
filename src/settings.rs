@@ -513,7 +513,7 @@ pub const ENTRIES: &[Entry] = &[
     Entry {
         key: "language",
         env: "TH08_LANGUAGE",
-        kind: Kind::Enum(&["auto", "ja", "en", "ru"]),
+        kind: Kind::Enum(&["auto", "zh", "ja", "en", "ru", "es", "pt"]),
         default: "auto",
         group: Group::Language,
         label: "Language",
@@ -521,46 +521,53 @@ pub const ENTRIES: &[Entry] = &[
         unit: "",
         words: &[
             ("auto", "System"),
+            ("zh", "中文"),
             ("ja", "日本語"),
             ("en", "English"),
-            ("ru", "中文"),
+            ("ru", "Русский"),
+            ("es", "Español"),
+            ("pt", "Português"),
         ],
         audience: Audience::Player,
         platforms: Platforms::ALL,
         persist: true,
-        help: "language of this screen and the port menu: auto (system language), ja, en or ru",
+        help: "language of this screen and the port menu: auto (system language), zh, ja, en, ru, es or pt",
         set: |s, v| {
             s.language = match v.trim() {
                 "auto" => None,
-                l => Some(crate::i18n::Lang::from_code(l).ok_or("expected auto, ja, en or ru")?),
+                l => Some(
+                    crate::i18n::Lang::from_code(l)
+                        .ok_or("expected auto, zh, ja, en, ru, es or pt")?,
+                ),
             };
             Ok(())
         },
     },
-    // Choices: follow, ja, then the languages of the installed packs (the settings screens add those).
+    // The language of the bundled translation data (a delta archive over the Japanese base).
     Entry {
         key: "game_text",
         env: "TH08_GAME_TEXT",
-        kind: Kind::Enum(&["follow", "ja"]),
-        default: "follow",
+        kind: Kind::Enum(&["ja", "zh", "en"]),
+        default: "ja",
         group: Group::Language,
-        label: "Game text language",
-        summary: "Language of the in-game text",
+        label: "In-game text language",
+        summary: "Language of dialogue and other game text",
         unit: "",
         words: &[
-            ("follow", "Same as the screens"),
             ("ja", "日本語 (original)"),
+            ("zh", "简体中文"),
+            ("en", "English"),
         ],
         audience: Audience::Player,
         platforms: Platforms::ALL,
         persist: true,
-        help: "language of dialogue and other game text: follow (the screen language), ja (original) or the code \
-               of an installed translation (en, ru, de, pt-br…)",
+        help: "language of dialogue and other game text: ja (original), zh (Simplified Chinese) or en (English); \
+               the translation is built into the full package as a delta patch",
         set: |s, v| {
             s.game_text = match v.trim() {
-                "follow" => None,
-                l if is_lang_code(l) => Some(l.to_string()),
-                _ => return Err("expected follow, ja or a language code (en, pt-br…)".into()),
+                "ja" => None,
+                "zh" | "en" => Some(v.trim().to_string()),
+                _ => return Err("expected ja, zh or en".into()),
             };
             Ok(())
         },
@@ -2127,6 +2134,8 @@ impl Settings {
     // The switches the game core reads (`Ctx::core`); the rest stays host / tool side.
     pub fn core(&self) -> th08_core::coreconfig::CoreConfig {
         th08_core::coreconfig::CoreConfig {
+            data_lang: self.game_text.clone().unwrap_or_else(|| "ja".into()),
+            patches: self.dirs.config.as_ref().map(|d| d.join("patches")),
             seed: self.seed,
             stage: self.stage,
             stage_frame: self.stage_frame,

@@ -37,7 +37,7 @@ fn entry_lang(e: &Entry, lang: Lang) -> Value {
 // `summary`: the short row text, `help` the long one; `unit` / `words`: number suffix and display words by value.
 // `platforms`: the screens that show the entry; `persist`: saved to port.cfg (else launch.cfg, one start only).
 fn entry(e: &Entry) -> Value {
-    json!({
+    let mut v = json!({
         "key": e.key,
         "label": e.label,
         "summary": e.summary,
@@ -50,21 +50,25 @@ fn entry(e: &Entry) -> Value {
         "audience": match e.audience { Audience::Player => "player", Audience::Dev => "dev" },
         "platforms": e.platforms.names(),
         "persist": e.persist,
-        "ja": entry_lang(e, Lang::Ja),
-        "ru": entry_lang(e, Lang::Ru),
-    })
+    });
+    for lang in Lang::TRANSLATED {
+        v[lang.code()] = entry_lang(e, lang);
+    }
+    v
 }
 
 fn schema() -> Value {
     let groups: Vec<Value> = Group::ALL
         .iter()
         .map(|&g| {
-            json!({
+            let mut v = json!({
                 "id": g.id(),
                 "title": g.title(),
-                "ja": { "title": i18n::group_title(Lang::Ja, g) },
-                "ru": { "title": i18n::group_title(Lang::Ru, g) },
-            })
+            });
+            for lang in Lang::TRANSLATED {
+                v[lang.code()] = json!({ "title": i18n::group_title(lang, g) });
+            }
+            v
         })
         .collect();
     let entries: Vec<Value> = ENTRIES.iter().map(entry).collect();

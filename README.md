@@ -2,9 +2,9 @@
 
 **语言 / Language / 言語：** [中文](#中文) · [English](#english) · [日本語](#日本語)
 
-> **最新版本 / Latest / 最新版：v1.1.0**（2026-12-05）
-> **下载 / Download / ダウンロード：** [th08-1.1.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.1.0/th08-1.1.0-android-apk.apk)
-> **平台 / Platform / 対応：** Android 8.0+ / arm64-v8a · 约 20 MB · 公开包不含游戏数据 / public APK without game data / 公開 APK にゲームデータは含まれません
+> **最新版本 / Latest / 最新版：v1.2.0**（2026-12-12）
+> **下载 / Download / ダウンロード：** [th08-1.2.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.2.0/th08-1.2.0-android-apk.apk)
+> **平台 / Platform / 対応：** Android 8.0+ / arm64-v8a · 约 42 MB · 公开包含中英差分补丁、不含本体数据 / public APK with zh/en delta patches, no base game data / 公開 APK は中英差分パッチのみ、本体データなし
 > **测试与反馈 QQ 群 / Test & feedback QQ group / テスト・フィードバック QQ グループ：1074127230**
 > 以下中文、English、日本語三个章节都是完整说明 / Each section below is complete / 以下の 3 章はすべて完全版です。
 
@@ -40,7 +40,8 @@ AAudio 音频和输入层编译成 arm64-v8a 原生库，配一个 Kotlin Compos
 - **惯用手切换**：右手（Esc 右上 / B 左侧黑边）或左手（Esc 左上 / B 右侧黑边）
 - **作弊移动（触屏）**：单开关；开启后触屏拖动取消每帧速度上限，Focus 不再减速；分数和回放照常记录，
   回放另存 `.rpyv` 速度文件
-- **中文界面**：启动器、设置界面和移植菜单均为简体中文（复用原俄语槽位；游戏内文本保持原版/翻译包）
+- **多语言界面**：启动器/设置/移植菜单支持中文、日本語、English、Русский、Español、Português，或跟随系统
+- **游戏内文本语言**：内置简体中文 / 英文差分数据补丁，设置里切换；默认日文原版
 - **回放/演示输入锁定**：播放回放或标题待机 demo 时，触摸不会操控自机；回放本身仍正常驱动
 - **60 fps 固定节奏**：在 90 Hz / 120 Hz 屏上请求并锁定 60 Hz
 - 图标取自原版 `th08.exe`；存档、回放、音乐室可用
@@ -52,11 +53,11 @@ AAudio 音频和输入层编译成 arm64-v8a 原生库，配一个 Kotlin Compos
 
 | 文件 | 大小 | SHA256 |
 | --- | --- | --- |
-| [th08-1.1.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.1.0/th08-1.1.0-android-apk.apk) | 20,516,402 B | `4684b84345817dce57ba20d993ac28d89c54708aeef1380ad6e00eca99365e44` |
+| [th08-1.2.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.2.0/th08-1.2.0-android-apk.apk) | 42,742,542 B | `eb4e83f2ddf77493182c4c438b509ff1b08efd1496632ee499fc13f4a740cd47` |
 
 - 发布页：[Releases](https://github.com/MinadukiTouka/th08/releases)
-- 校验文件：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.1.0/SHA256SUMS)
-- **公开包可以自由传播、转载、镜像**；它只含 GPL 代码和自制资源，不含 `th08.dat` / `thbgm.dat`。
+- 校验文件：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.2.0/SHA256SUMS)
+- **公开包可以自由传播、转载、镜像**；它只含 GPL 代码、自制资源和中文/英文差分补丁，不含 `th08.dat` / `thbgm.dat`。
 
 ### 安装
 
@@ -141,7 +142,7 @@ AAudio 音频和输入层编译成 arm64-v8a 原生库，配一个 Kotlin Compos
 - **卸载应用会删除这些文件**（包括存档）。换机、换签名、卸载前，先在启动器里
   「导出存档」，需要时再「导入存档」。
 - 系统 Auto Backup 开启时，会备份 `score.dat`、`th08.cfg`、`port.cfg`、`replay/`，
-  不会备份游戏数据和翻译包。
+  不会备份游戏数据和差分补丁。
 - 启用作弊移动的回放会在 `.rpy` 旁生成 `.rpyv`；导出/导入存档会一起打包。只复制 `.rpy` 时回放退回 8 向。
 
 ### 常见问题
@@ -173,9 +174,9 @@ APK 内以 Stored 方式保存。
 **支持手柄吗？**
 支持。Android 上手柄的 Select 打开移植菜单；触屏和手柄可以同时存在。
 
-**为什么公开包只有 20 MB？**
-因为不含 `th08.dat` / `thbgm.dat`。公开包只含代码和自制资源；游戏数据需要你自己从正版 1.00d 中取出，
-按上面的任一方式加载。
+**为什么公开包是 42 MB？**
+因为它不含 `th08.dat` / `thbgm.dat`，但内置了约 22 MB 的简体中文/英文差分补丁。公开包只含代码、自制资源和
+差分补丁；日文本体数据需要你自己从正版 1.00d 中取出，按上面的任一方式加载。
 
 ### 从源码构建
 
@@ -186,17 +187,18 @@ Windows 宿主（无需 WSL/MSYS）的完整说明见
 - JDK 17、Gradle 9.8.2、Android SDK 36 / build-tools 36.0.0、NDK r27b
 - `ANDROID_HOME` / `ANDROID_NDK_HOME` / `JAVA_HOME`
 
-公开包（无数据，可发布）：
+公开包（无本体数据，内置差分补丁，可发布）：
 
 ```bat
 gradle.bat -p android assembleRelease ^
   -Pth08.abis=arm64-v8a -Pth08.minSdk=26 -Pth08.profile=release ^
   -Pth08.channel=release -Pth08.keystore=path\to\keystore.properties ^
-  -Pth08.versionName=1.1.0 -Pth08.versionCode=486201 ^
+  -Pth08.versionName=1.2.0 -Pth08.versionCode=497556 ^
+  -Pth08.patches=game-data\th08\patches ^
   -Pth08.schemaFile=tools/android/settings_schema.json
 ```
 
-自用包加 `-Pth08.data=<含 th08.dat/thbgm.dat 的目录>`，会把数据作为不压缩 assets 打进 APK；
+自用包再加 `-Pth08.data=<含 th08.dat/thbgm.dat 的目录>`，会把本体数据作为不压缩 assets 打进 APK；
 这种包包含版权数据，仅用于本地自用。
 
 其他说明：
@@ -204,7 +206,7 @@ gradle.bat -p android assembleRelease ^
 - `-Pth08.minify=false` 关闭 R8，低内存机器上更快，但 APK 更大。
 - `-Pth08.profile=dev` 会得到未优化的 `libth08.so`，游戏会变慢；发布务必用 `release`。
 - 只打 `arm64-v8a`；`x86_64` 模拟器需要自行加 ABI，未做验证。
-- 版本号规则：`versionCode` 单调递增；1.1.0 为 `486201`。
+- 版本号规则：`versionCode` 单调递增；1.2.0 为 `497556`。
 
 ### 已验证设备
 
@@ -216,6 +218,14 @@ gradle.bat -p android assembleRelease ^
 触控、高刷、音频、安装体积都必须在真机上验证；模拟器只能做冒烟测试。
 
 ### 更新日志
+
+**1.2.0（2026-12-12）**
+
+- 内置简体中文 / 英文游戏数据差分补丁；设置「游戏内文本的语言」切换，默认日文原版
+- 启动器界面语言：跟随系统 / 中文 / 日本語 / English / Русский / Español / Português
+- 设置页顶部常驻「🌐 Language」入口，当前界面语言看不懂时也能切换
+- 移除 thcrap/thpatch 下载与导入界面
+- 公开包改为内置差分补丁，不含本体游戏数据
 
 **1.1.0（2026-12-05）**
 
@@ -251,13 +261,16 @@ crates/th08-audio/       cpal/AAudio、BGM
 src/platform/touch.rs    触控 overlay
 src/platform/portmenu.rs 移植菜单（egui）
 src/i18n.rs              语言表与 CJK 字体
-i18n/ru.toml             中文（复用 ru 槽）
+i18n/zh.toml             中文
+i18n/ru.toml             俄语
+i18n/es.toml             西班牙语
+i18n/pt.toml             葡萄牙语
 docs/BUILD_WINDOWS.md    Windows 构建说明
 ```
 
 ### 分发说明
 
-- **公开包**（`th08-1.1.0-android-apk.apk`，不含游戏数据）：可以自由传播、转载、镜像，
+- **公开包**（`th08-1.2.0-android-apk.apk`，不含本体游戏数据，内置中英差分补丁）：可以自由传播、转载、镜像，
   保留本仓库链接即可。
 - **内置数据后的 APK**：含原版 `th08.dat` / `thbgm.dat`，属于个人副本，请不要二次分发。
 - 用 MT 管理器改签过的内置数据包不能覆盖安装公开包；用官方 keystore 构建的内置包与公开包同签名，
@@ -277,7 +290,7 @@ docs/BUILD_WINDOWS.md    Windows 构建说明
 - 代码：**GPL-3.0-or-later**（继承上游）；修改后的源码以本仓库形式提供
 - 上游：`kauri-off/th08-rs`（净室重写与 Android 层）；触控方案参考 `some100/th07` 的
   reallyportable 分支（TH07 移植）
-- 翻译：Touhou Patch Center（thpatch.net）及其贡献者，CC BY-SA 4.0
+- 中文/英文游戏文本来自使用者提供的语言版本，仅以差分补丁形式提供
 - 游戏文本/素材：Team Shanghai Alice / ZUN
 
 ### 免责声明
@@ -322,8 +335,9 @@ into arm64-v8a native libraries, with a Kotlin Compose launcher. Package name: *
   bomb on the right bar).
 - **Cheat movement (touch)**: a single switch removes the per-frame drag speed cap and the FOCUS
   slowdown; scores and replays are still saved, with exact movement in a `.rpyv` sidecar.
-- **Chinese UI**: launcher, settings and port menu in Simplified Chinese (the Russian slot is
-  reused; in-game text stays original or uses a translation pack).
+- **Launcher UI languages**: 中文, 日本語, English, Русский, Español, Português, or follow the system.
+- **In-game text language**: bundled Simplified Chinese / English game-data delta patches, switchable in
+  settings; the original Japanese is the default.
 - **Replay/demo input lock**: while a replay or the title attract demo is running, touch cannot
   steer the player; the replay still drives it normally.
 - **Fixed 60 fps pacing**: requests and locks 60 Hz on 90 Hz / 120 Hz displays.
@@ -336,16 +350,16 @@ into arm64-v8a native libraries, with a Kotlin Compose launcher. Package name: *
 
 | File | Size | SHA256 |
 | --- | --- | --- |
-| [th08-1.1.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.1.0/th08-1.1.0-android-apk.apk) | 20,516,402 B | `4684b84345817dce57ba20d993ac28d89c54708aeef1380ad6e00eca99365e44` |
+| [th08-1.2.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.2.0/th08-1.2.0-android-apk.apk) | 42,742,542 B | `eb4e83f2ddf77493182c4c438b509ff1b08efd1496632ee499fc13f4a740cd47` |
 
 - Releases: [github.com/MinadukiTouka/th08/releases](https://github.com/MinadukiTouka/th08/releases)
-- Checksums: [SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.1.0/SHA256SUMS)
-- **The public APK may be freely redistributed, reposted and mirrored.** It contains only GPL
-  code and self-made assets, no `th08.dat` / `thbgm.dat`.
+- Checksums: [SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.2.0/SHA256SUMS)
+- **The public APK may be freely redistributed, reposted and mirrored.** It contains GPL code,
+  self-made assets and the zh/en delta patches, but no `th08.dat` / `thbgm.dat`.
 
 ### Installation
 
-The public APK has no game data. Pick one of the three methods below. The first two need no
+The public APK has no base game data (it does bundle the zh/en delta patches). Pick one of the three methods below. The first two need no
 storage permission.
 
 #### Method 1: add the data to the APK with MT Manager
@@ -438,7 +452,7 @@ entirely by the replay/demo input.
 - **Uninstalling the app deletes them, including saves.** Before changing phones, changing
   signatures or uninstalling, use **Export saves** in the launcher and **Import saves** later.
 - If Android Auto Backup is enabled, it backs up `score.dat`, `th08.cfg`, `port.cfg` and
-  `replay/`; it never backs up game data or translation packs.
+  `replay/`; it never backs up game data or the bundled delta patches.
 - A cheat-movement replay also writes a `.rpyv` next to its `.rpy`; save export/import carries it. Copying only the `.rpy` falls back to 8-way movement.
 
 ### FAQ
@@ -475,10 +489,10 @@ Display & brightness → Screen refresh rate.
 Yes. On Android, the gamepad's Select button opens the port menu; touch and gamepad can be used
 together.
 
-**Why is the public APK only about 20 MB?**
-Because it contains no `th08.dat` / `thbgm.dat`. It contains only code and self-made assets; you
-must supply the game data from your own legitimate v1.00d copy using one of the installation
-methods above.
+**Why is the public APK about 42 MB?**
+Because it contains no `th08.dat` / `thbgm.dat`, but bundles about 22 MB of Simplified Chinese / English
+delta patches. The base Japanese data must come from your own legitimate v1.00d copy, loaded by one of the
+installation methods above.
 
 ### Building from source
 
@@ -489,19 +503,19 @@ The full Windows-host guide (no WSL/MSYS needed) is in
 - JDK 17, Gradle 9.8.2, Android SDK 36 / build-tools 36.0.0, NDK r27b
 - `ANDROID_HOME` / `ANDROID_NDK_HOME` / `JAVA_HOME`
 
-Public build (no data, safe to publish):
+Public build (no base data, delta patches included, safe to publish):
 
 ```bat
 gradle.bat -p android assembleRelease ^
   -Pth08.abis=arm64-v8a -Pth08.minSdk=26 -Pth08.profile=release ^
   -Pth08.channel=release -Pth08.keystore=path\to\keystore.properties ^
-  -Pth08.versionName=1.1.0 -Pth08.versionCode=486201 ^
+  -Pth08.versionName=1.2.0 -Pth08.versionCode=497556 ^
+  -Pth08.patches=game-data\th08\patches ^
   -Pth08.schemaFile=tools/android/settings_schema.json
 ```
 
-For a personal build, add `-Pth08.data=<folder containing th08.dat/thbgm.dat>`; the data is
-bundled as uncompressed assets. Such a build contains copyrighted data and is for local personal
-use only.
+For a personal build, also add `-Pth08.data=<folder containing th08.dat/thbgm.dat>`; the base data is
+bundled as uncompressed assets. Such a build contains copyrighted data and is for local personal use only.
 
 Other notes:
 
@@ -509,7 +523,7 @@ Other notes:
 - `-Pth08.profile=dev` produces an unoptimized `libth08.so` and a slow game; always use `release`
   for releases.
 - Only `arm64-v8a` is built; add another ABI yourself for `x86_64` emulators, untested.
-- `versionCode` must increase monotonically; 1.1.0 is `486201`.
+- `versionCode` must increase monotonically; 1.2.0 is `497556`.
 
 ### Tested devices
 
@@ -522,6 +536,14 @@ Touch, high refresh, audio and install size must be verified on real devices; an
 a smoke test.
 
 ### Changelog
+
+**1.2.0 (2026-12-12)**
+
+- Bundled Simplified Chinese / English game-data delta patches; switch them with **In-game text language** (Japanese by default).
+- Launcher languages: Follow system / 中文 / 日本語 / English / Русский / Español / Português.
+- Added a persistent **🌐 Language** entry at the top of the settings screen, so the language can be changed even when the current text is unreadable.
+- Removed the thcrap/thpatch download and import screen.
+- The public APK now bundles only the delta patches, never the base game data.
 
 **1.1.0 (2026-12-05)**
 
@@ -557,13 +579,16 @@ crates/th08-audio/       cpal/AAudio, BGM
 src/platform/touch.rs    touch overlay
 src/platform/portmenu.rs port menu (egui)
 src/i18n.rs              language tables and CJK font
-i18n/ru.toml             Chinese (reuses the ru slot)
+i18n/zh.toml             Chinese
+i18n/ru.toml             Russian
+i18n/es.toml             Spanish
+i18n/pt.toml             Portuguese
 docs/BUILD_WINDOWS.md    Windows build guide
 ```
 
 ### Distribution
 
-- **Public APK** (`th08-1.1.0-android-apk.apk`, no game data): may be freely redistributed,
+- **Public APK** (`th08-1.2.0-android-apk.apk`, no base game data; bundles the zh/en delta patches): may be freely redistributed,
   reposted and mirrored; keep a link to this repository.
 - **APK with bundled data**: contains the original `th08.dat` / `thbgm.dat`; it is a personal copy,
   please do not redistribute it.
@@ -575,7 +600,8 @@ docs/BUILD_WINDOWS.md    Windows build guide
 
 - Code: **GPL-3.0-or-later** (inherited from upstream); the modified source is this repository.
 - Game data: the copyright of *Touhou 8: Imperishable Night* belongs to Team Shanghai Alice and
-  ZUN. The source and public APK in this repository contain no game data.
+  ZUN. The source and public APK contain no base game data; the public APK bundles only the zh/en
+  delta patches.
 - If a rights holder believes the **code, documentation or public APK** in this repository
   infringes their rights, please email **3658949146@qq.com**; I will remove the relevant content
   after verification.
@@ -587,7 +613,7 @@ docs/BUILD_WINDOWS.md    Windows build guide
   repository.
 - Upstream: `kauri-off/th08-rs` (clean-room rewrite and Android layer); the touch scheme follows
   `some100/th07`'s reallyportable branch (the TH07 port).
-- Translations: Touhou Patch Center (thpatch.net) and its contributors, CC BY-SA 4.0.
+- Chinese/English game text comes from the user-provided language data and is shipped only as a delta patch.
 - Game text/assets: Team Shanghai Alice / ZUN.
 
 ### Disclaimer
@@ -632,8 +658,9 @@ arm64-v8a のネイティブライブラリへコンパイルし、Kotlin Compos
 - **利き手切り替え**：右利き（Esc 右上、ボムは左の黒帯）または左利き（Esc 左上、ボムは右の黒帯）。
 - **チート移動（タッチ）**：単一スイッチ。タッチドラッグの 1 フレーム速度上限をなくし、
   FOCUS でも減速しません。スコアとリプレイは通常どおり保存され、正確な移動は `.rpyv` に記録されます。
-- **中国語 UI**：ランチャー、設定、移植メニューが簡体字中国語（ロシア語スロットを再利用）。
-  ゲーム内テキストは原作のまま、または翻訳パックを使用。
+- **ランチャー UI の言語**：中文、日本語、English、Русский、Español、Português、またはシステムに従う。
+- **ゲーム内テキストの言語**：簡体字中国語 / 英語のゲームデータ差分パッチを同梱し、設定で切り替え。
+  既定は日本語オリジナル。
 - **リプレイ/デモ中の入力ロック**：リプレイ再生中やタイトルのアトラクトデモ中は、タッチで
   自機を操作できません。リプレイ自体は通常どおり自機を動かします。
 - **60 fps 固定**：90 Hz / 120 Hz の画面でも 60 Hz を要求して固定します。
@@ -647,11 +674,11 @@ arm64-v8a のネイティブライブラリへコンパイルし、Kotlin Compos
 
 | ファイル | サイズ | SHA256 |
 | --- | --- | --- |
-| [th08-1.1.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.1.0/th08-1.1.0-android-apk.apk) | 20,516,402 B | `4684b84345817dce57ba20d993ac28d89c54708aeef1380ad6e00eca99365e44` |
+| [th08-1.2.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.2.0/th08-1.2.0-android-apk.apk) | 42,742,542 B | `eb4e83f2ddf77493182c4c438b509ff1b08efd1496632ee499fc13f4a740cd47` |
 
 - リリース：[Releases](https://github.com/MinadukiTouka/th08/releases)
-- チェックサム：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.1.0/SHA256SUMS)
-- **公開 APK は自由に再配布・転載・ミラーできます。** GPL コードと自作アセットのみで、
+- チェックサム：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.2.0/SHA256SUMS)
+- **公開 APK は自由に再配布・転載・ミラーできます。** GPL コード、自作アセット、中英差分パッチのみで、
   `th08.dat` / `thbgm.dat` は含みません。
 
 ### インストール
@@ -752,7 +779,7 @@ Android 11 以降、この権限には実行時ダイアログがなく、シス
   アンインストールの前に、ランチャーの **セーブデータを書き出し** を使い、必要なら後で
   **セーブデータをインポート** してください。
 - Android の Auto Backup が有効な場合、`score.dat`、`th08.cfg`、`port.cfg`、`replay/` が
-  バックアップされます。ゲームデータと翻訳パックはバックアップされません。
+  バックアップされます。ゲームデータと差分パッチはバックアップされません。
 - チート移動のリプレイは `.rpy` の隣に `.rpyv` も保存します。セーブの書き出し/読み込みには両方が含まれます。`.rpy` だけをコピーした場合は 8 方向の移動になります。
 
 ### よくある質問
@@ -789,9 +816,9 @@ APK を編集すると署名が変わるため、公式版に上書きインス�
 使えます。Android ではゲームパッドの Select で移植メニューが開きます。タッチとゲームパッドは
 同時に使えます。
 
-**公開 APK が約 20 MB しかないのはなぜですか？**
-`th08.dat` / `thbgm.dat` を含まないためです。公開 APK はコードと自作アセットだけです。
-ゲームデータは、正規の 1.00d からご自身で用意し、上記のいずれかの方法で読み込んでください。
+**公開 APK が約 42 MB なのはなぜですか？**
+`th08.dat` / `thbgm.dat` を含まない一方、約 22 MB の簡体字中国語 / 英語差分パッチを同梱しているためです。
+日本語の本体データは、正規の 1.00d からご自身で用意し、上記のいずれかの方法で読み込んでください。
 
 ### ソースからビルド
 
@@ -802,19 +829,19 @@ Windows ホスト（WSL/MSYS 不要）の詳細は
 - JDK 17、Gradle 9.8.2、Android SDK 36 / build-tools 36.0.0、NDK r27b
 - `ANDROID_HOME` / `ANDROID_NDK_HOME` / `JAVA_HOME`
 
-公開ビルド（データなし、配布可）：
+公開ビルド（本体データなし・差分パッチ同梱、配布可）：
 
 ```bat
 gradle.bat -p android assembleRelease ^
   -Pth08.abis=arm64-v8a -Pth08.minSdk=26 -Pth08.profile=release ^
   -Pth08.channel=release -Pth08.keystore=path\to\keystore.properties ^
-  -Pth08.versionName=1.1.0 -Pth08.versionCode=486201 ^
+  -Pth08.versionName=1.2.0 -Pth08.versionCode=497556 ^
+  -Pth08.patches=game-data\th08\patches ^
   -Pth08.schemaFile=tools/android/settings_schema.json
 ```
 
-個人用ビルドは `-Pth08.data=<th08.dat/thbgm.dat を含むフォルダ>` を追加すると、データを
-非圧縮 assets として APK に埋め込みます。著作権データを含むため、ローカルの個人利用に
-限定してください。
+個人用ビルドはさらに `-Pth08.data=<th08.dat/thbgm.dat を含むフォルダ>` を追加すると、本体データを
+非圧縮 assets として APK に埋め込みます。著作権データを含むため、ローカルの個人利用に限定してください。
 
 その他：
 
@@ -823,7 +850,7 @@ gradle.bat -p android assembleRelease ^
   必ず `release` を使ってください。
 - `arm64-v8a` のみビルドします。`x86_64` エミュレータ用はご自身で ABI を追加してください
   （未検証）。
-- `versionCode` は単調増加が必要です。1.1.0 は `486201`。
+- `versionCode` は単調増加が必要です。1.2.0 は `497556`。
 
 ### 検証済み端末
 
@@ -836,6 +863,14 @@ gradle.bat -p android assembleRelease ^
 スモークテスト程度に考えてください。
 
 ### 更新履歴
+
+**1.2.0（2026-12-12）**
+
+- 簡体字中国語 / 英語のゲームデータ差分パッチを同梱。設定「ゲーム内テキストの言語」で切り替え、既定は日本語オリジナル。
+- ランチャー UI の言語：システムに従う / 中文 / 日本語 / English / Русский / Español / Português。
+- 設定画面上部に常設の **🌐 Language** 項目を追加。現在の表示言語が読めなくても切り替えできます。
+- thcrap/thpatch のダウンロード・インポート画面を削除。
+- 公開 APK は差分パッチのみを同梱し、本体ゲームデータは含みません。
 
 **1.1.0（2026-12-05）**
 
@@ -872,13 +907,16 @@ crates/th08-audio/       cpal/AAudio、BGM
 src/platform/touch.rs    タッチオーバーレイ
 src/platform/portmenu.rs 移植メニュー（egui）
 src/i18n.rs              言語テーブルと CJK フォント
-i18n/ru.toml             中国語（ru スロットを再利用）
+i18n/zh.toml             中国語
+i18n/ru.toml             ロシア語
+i18n/es.toml             スペイン語
+i18n/pt.toml             ポルトガル語
 docs/BUILD_WINDOWS.md    Windows ビルドガイド
 ```
 
 ### 配布について
 
-- **公開 APK**（`th08-1.1.0-android-apk.apk`、ゲームデータなし）：自由に再配布、転載、
+- **公開 APK**（`th08-1.2.0-android-apk.apk`、本体データなし・中英差分パッチ同梱）：自由に再配布、転載、
   ミラーできます。本リポジトリへのリンクを残してください。
 - **データ内蔵 APK**：原作の `th08.dat` / `thbgm.dat` を含む個人用コピーです。再配布は
   しないでください。
@@ -902,7 +940,7 @@ docs/BUILD_WINDOWS.md    Windows ビルドガイド
 - コード：**GPL-3.0-or-later**（上流から継承）。変更後のソースは本リポジトリで提供します。
 - 上流：`kauri-off/th08-rs`（クリーンルーム実装と Android 層）。タッチ方式は `some100/th07` の
   reallyportable ブランチ（TH07 移植）を参考にしています。
-- 翻訳：Touhou Patch Center（thpatch.net）とその貢献者、CC BY-SA 4.0。
+- 中国語/英語のゲームテキストは使用者が用意した言語データに由来し、差分パッチとしてのみ同梱します。
 - ゲームテキスト/素材：Team Shanghai Alice / ZUN。
 
 ### 免責事項

@@ -1,0 +1,686 @@
+# Brazilian Portuguese launcher / port menu strings (docs/arch/I18N.md §3.1). English source: src/settings.rs
+# ENTRIES and src/i18n.rs UI; same structure as i18n/zh.toml.
+
+[ui]
+title = "th08 — Touhou 8 (porte)"
+play = "Jogar"
+reset = "Restaurar padrões"
+quit = "Sair"
+back = "Voltar"
+developer = "Desenvolvedor"
+developer_hint = "mostra cheats e ferramentas (válido apenas nesta execução, não é salvo)"
+select_folder_first = "selecione primeiro a pasta do jogo"
+fix_values = "corrija os valores marcados em vermelho"
+dev_active = "Configurações de desenvolvedor ativas: {list}"
+cheats_nosave = "Cheats ativados: {list}. Pontuações e replays não serão salvos."
+game_folder = "Pasta do jogo:"
+browse = "Procurar…"
+folder_hint = "pasta com th08.dat ou th08.pak"
+bundled_apk = "incluído no APK"
+bundled = "incluído"
+bundled_note = "Esta versão usa os próprios arquivos do jogo incluídos; a pasta escolhida aqui vale apenas para esta execução."
+no_files = "sem arquivos"
+dat_found = "arquivos do jogo encontrados"
+dat_missing = "arquivos do jogo ausentes: a pasta precisa de th08.dat ou th08.pak e, para a música, de thbgm.dat ou thbgm.pak"
+android_copy = "Copie th08.dat e thbgm.dat (ou th08.pak e thbgm.pak) da pasta do Touhou 8 para {dir}\npor exemplo: adb push th08.dat thbgm.dat {dir}/ — esta tela os detecta automaticamente."
+waiting_touch = "Iniciando o jogo…  toque na tela para abrir as configurações"
+waiting_shift = "Iniciando o jogo…  segure Shift para abrir as configurações"
+loading = "Carregando th08.dat…"
+start_failed = "Não foi possível iniciar o jogo"
+last_failed = "A última execução terminou com um erro:"
+copy_report = "Copiar relatório"
+open_folder = "Abrir pasta"
+dismiss = "Fechar"
+update_available = "A versão {version} está disponível"
+update_notes = "Novidades"
+update_download = "Baixar"
+save_failed = "Não foi possível salvar {name}: {err}"
+not_set = "(não definido)"
+changed = "alterado"
+set_by = "definido por {source}"
+saved = "salvo"
+port_menu = "Menu do porte"
+paused = "o jogo está pausado"
+resume = "Continuar"
+key_back = "Botão Voltar"
+controller = "Controle: {name}"
+no_controller = "nenhum"
+touch_edit = "Layout dos controles de toque"
+touch_hint = "Arraste um botão para movê-lo; o tamanho pode ser ajustado com o gesto de pinça ou com o controle deslizante"
+touch_landscape = "Layout horizontal"
+touch_portrait = "Layout vertical"
+touch_size = "Tamanho"
+touch_opacity = "Opacidade"
+touch_shown = "Exibido"
+touch_reset = "Restaurar layout"
+touch_move = "MOVER"
+touch_shot = "TIRO"
+touch_bomb = "BOMB"
+touch_focus = "FOCO"
+touch_pause = "PAUSA"
+touch_skip = "PULAR"
+touch_auto = "AUTO"
+touch_menu = "MENU"
+touch_ok = "OK"
+touch_back = "VOLTAR"
+touch_next = "PRÓXIMO"
+replay_paused = "Pausado"
+replay_rate = "{rate}×"
+cancel = "Cancelar"
+save = "Salvar"
+
+saves_title = "Dados salvos"
+saves_hint = "Pontuações, replays e opções do jogo em um único zip, junto com suas configurações; antes de importar, os arquivos atuais são salvos em um zip."
+saves_export = "Exportar dados salvos…"
+saves_import = "Importar dados salvos…"
+saves_port_cfg = "Importar também as configurações"
+saves_port_cfg_hint = "linhas do port.cfg do zip; desativado por padrão, pois os caminhos de pasta nele podem não servir para este aparelho"
+saves_exported = "{n} arquivos salvos em {path}"
+saves_imported = "{n} arquivos importados"
+saves_imported_backup = "{n} arquivos importados; os arquivos anteriores estão em {backup}"
+saves_export_failed = "Falha na exportação: {err}"
+saves_import_failed = "Falha na importação, nada foi alterado: {err}"
+
+tr_title = "Traduções"
+tr_installed = "Instaladas:"
+tr_none = "nenhuma tradução instalada: o jogo mostra o texto original em japonês"
+tr_missing = "{code} (não instalada: texto original)"
+tr_server = "Disponíveis no Touhou Patch Center:"
+tr_load = "Mostrar os idiomas"
+tr_loading = "Carregando a lista de idiomas…"
+tr_filter = "filtrar"
+tr_install = "Baixar"
+tr_update = "Atualizar"
+tr_remove = "Remover"
+tr_up_to_date = "atualizado"
+tr_translated = "{pct}% traduzido"
+tr_estimate = "cerca de {pct}% dos textos"
+tr_on_top = "baseado em {base}"
+tr_working = "{lang}: {done} / {total} arquivos"
+tr_building = "{lang}: criando o pacote…"
+tr_done = "{lang} instalado: {pct}% traduzido"
+tr_removed = "{lang} removido"
+tr_failed = "{lang}: {err}"
+tr_needs_data = "selecione primeiro a pasta do jogo: a importação lê th08.dat ou th08.pak"
+tr_attribution = "Traduções por Touhou Patch Center (thpatch.net) e seus colaboradores, CC BY-SA 4.0; o texto do jogo é da Team Shanghai Alice. Os pacotes são criados neste aparelho em {dir}, para uso pessoal."
+tr_site_storage = "o armazenamento do site neste navegador"
+[group]
+common = "Comuns"
+language = "Idioma"
+game_data = "Dados do jogo"
+display = "Tela"
+sound = "Som"
+accessibility = "Acessibilidade"
+touch = "Controles de toque"
+start_game = "Iniciar o jogo"
+cheats = "Cheats e depuração"
+tools = "Gravação e ferramentas"
+
+[entry.game_dir]
+label = "Pasta do jogo"
+summary = "pasta com th08.dat e thbgm.dat"
+help = "pasta do jogo com th08.dat e thbgm.dat (também pode ser passada como primeiro argumento)"
+
+[entry.game_text]
+label = "Idioma do texto do jogo"
+summary = "idioma dos diálogos e outros textos do jogo"
+help = "idioma dos diálogos e outros textos do jogo: ja (original), zh (chinês simplificado) ou en (inglês); a tradução é incluída no pacote full como um patch delta"
+
+[entry.game_text.words]
+ja = "日本語 (original)"
+zh = "简体中文"
+en = "English"
+
+[entry.language]
+label = "Idioma"
+summary = "idioma das telas de configurações"
+help = "idioma desta tela e do menu do porte: auto (idioma do sistema), zh, ja, en, ru, es ou pt"
+
+[entry.language.words]
+auto = "Seguir o sistema"
+zh = "中文"
+ja = "日本語"
+en = "English"
+ru = "Русский"
+es = "Español"
+pt = "Português"
+
+[entry.scale]
+label = "Tamanho da janela"
+summary = "tamanho da janela, em múltiplos inteiros de 640×480"
+help = "tamanho da janela: 640x480 multiplicado por este valor (versão nativa)"
+
+[entry.fullscreen]
+label = "Tela cheia"
+summary = "iniciar em tela cheia"
+help = "iniciar em tela cheia (versão nativa; F11 ou Alt+Enter alterna e salva)"
+
+[entry.vsync]
+label = "Sincronização vertical"
+summary = "sincronizar a imagem com o monitor"
+help = "saída com sincronização vertical (ativada por padrão); a taxa de quadros é controlada à parte"
+
+[entry.screen_margin]
+label = "Margem da tela (dp)"
+summary = "espaço extra nas bordas da tela"
+help = "margem extra em cada borda da tela (dp), para aparelhos em que o notch ou os cantos arredondados não são detectados corretamente"
+unit = " dp"
+
+[entry.screen_margin.words]
+0 = "Nenhuma"
+
+[entry.launcher]
+label = "Mostrar esta tela ao iniciar"
+summary = "mostrar esta tela antes do jogo"
+help = "mostrar esta tela ao iniciar; se desativado, segure Shift ao iniciar o th08 (web: ?launcher=1) para vê-la de novo"
+
+[entry.update_check]
+label = "Verificar atualizações"
+summary = "avisar nesta tela quando houver uma nova versão"
+help = "uma vez por dia, consulta o GitHub a partir desta tela para ver se há uma nova versão; nada além dessa requisição é enviado"
+
+[entry.pause_unfocused]
+label = "Pausar ao perder o foco"
+summary = "abrir o menu do porte ao mudar para outra janela durante uma fase"
+help = "abrir o menu do porte quando a janela ou a aba do navegador perde o foco durante uma fase"
+
+[entry.scale_filter]
+label = "Filtro de escala"
+summary = "como a imagem é esticada até o tamanho da janela"
+help = "escala da janela: smooth (bilinear), sharp (pixels nítidos, bordas suaves) ou nearest"
+
+[entry.scale_filter.words]
+smooth = "Suave"
+sharp = "Nítido"
+nearest = "Pixelizado"
+
+[entry.integer_scale]
+label = "Escala inteira"
+summary = "escalar apenas em múltiplos inteiros de 640×480"
+help = "escalar a imagem para o maior múltiplo inteiro de 640x480 que couber"
+
+[entry.volume_master]
+label = "Volume geral"
+summary = "volume de todo o som do jogo"
+help = "volume geral do porte (porcentagem; a configuração de volume da música do próprio jogo não é afetada)"
+
+[entry.volume_master.words]
+0 = "Desligado"
+
+[entry.volume_bgm]
+label = "Volume da música"
+summary = "volume da música"
+help = "volume da música do porte (porcentagem)"
+
+[entry.volume_bgm.words]
+0 = "Desligado"
+
+[entry.volume_se]
+label = "Volume dos efeitos sonoros"
+summary = "volume dos efeitos sonoros"
+help = "volume dos efeitos sonoros do porte (porcentagem)"
+
+[entry.volume_se.words]
+0 = "Desligado"
+
+[entry.mute_unfocused]
+label = "Silenciar em segundo plano"
+summary = "silenciar enquanto outra janela estiver ativa"
+help = "silenciar quando a janela ou a aba do navegador perde o foco"
+
+[entry.audio_buffer]
+label = "Buffer de áudio"
+summary = "tamanho do buffer de saída; quanto maior, menos estalos"
+help = "buffer de saída de áudio (em quadros, 0 = padrão do dispositivo); aumente se houver estalos"
+unit = " quadros"
+
+[entry.audio_buffer.words]
+0 = "Automático"
+
+[entry.color_filter]
+label = "Filtro de cor"
+summary = "ajustar as cores para daltonismo ou contraste"
+help = "filtro de cor da imagem da janela: off, protan, deutan, tritan (correção para daltonismo) ou high_contrast"
+
+[entry.color_filter.words]
+off = "Desligado"
+protan = "Protanopia"
+deutan = "Deuteranopia"
+tritan = "Tritanopia"
+high_contrast = "Alto contraste"
+
+[entry.brightness]
+label = "Brilho"
+summary = "gama da imagem; quanto maior, mais claras as áreas escuras"
+help = "gama da imagem (porcentagem; 100 = inalterado, mais alto deixa as áreas escuras mais claras)"
+
+[entry.brightness.words]
+100 = "Normal"
+
+[entry.hitboxes]
+label = "Hitboxes"
+summary = "contornos das áreas de colisão (não afeta os replays)"
+help = "mostrar as hitboxes: off, player (hitbox da nave e área de graze) ou all (inclui tiros, lasers e inimigos); no jogo, alterne com F3 ou pelo menu do porte"
+
+[entry.hitboxes.words]
+off = "Desligado"
+player = "Jogador"
+all = "Tudo"
+
+[entry.touch]
+label = "Botões de toque"
+summary = "botões na tela para telas sensíveis ao toque"
+help = "botões de toque: auto (em plataformas de toque), on, off"
+
+[entry.touch.words]
+auto = "Automático"
+on = "Ligado"
+off = "Desligado"
+
+[entry.touch_handed]
+label = "Mão dominante"
+summary = "posição do botão Esc e da área do botão B"
+help = "destro: Esc no canto superior direito e área do botão B na faixa preta à esquerda; canhoto: Esc no canto superior esquerdo e área do botão B na faixa preta à direita"
+
+[entry.touch_handed.words]
+right = "Destro"
+left = "Canhoto"
+
+[entry.touch_move]
+label = "Modo de movimento"
+summary = "como o dedo move a nave"
+help = "modo de movimento: arrastar (a nave segue o dedo) ou joystick flutuante"
+
+[entry.touch_move.words]
+drag = "Arrastar"
+stick = "Joystick flutuante"
+
+[entry.cheat_move]
+label = "Movimento de cheat"
+summary = "arrastar na tela sem limite de velocidade"
+help = "arrastar na tela move 1:1, sem limite de velocidade por quadro; o Focus não desacelera mais. Os replays salvam um arquivo .rpyv ao lado do .rpy"
+
+[entry.touch_sens]
+label = "Sensibilidade ao arrastar, %"
+summary = "quanto a nave se move quando o dedo se move"
+help = "sensibilidade ao arrastar (porcentagem; 100 = a nave se move 1:1 com o dedo na tela do jogo)"
+
+[entry.touch_focus]
+label = "Botão de foco"
+summary = "segurar o botão ou tocar para alternar"
+help = "botão de foco: segurar ou alternar"
+
+[entry.touch_focus.words]
+hold = "Segurar"
+toggle = "Alternar"
+
+[entry.touch_autofire]
+label = "Tiro automático"
+summary = "atirar sem precisar apertar um botão"
+help = "ativar o tiro automático ao iniciar (somente no jogo; o botão AUTO alterna)"
+
+[entry.touch_opacity]
+label = "Opacidade dos botões, %"
+summary = "o quanto os botões da tela aparecem"
+help = "opacidade dos botões de toque (porcentagem)"
+
+[entry.touch_layout]
+label = "Layout dos botões"
+summary = "posições dos botões no editor de layout"
+help = "layout dos botões em cada orientação de tela (vazio = padrão; gravado pelo editor de layout)"
+
+[entry.touch_layout.words]
+"" = "Padrão"
+
+[entry.save_dir]
+label = "Pasta de dados salvos"
+summary = "onde as pontuações e os replays são salvos"
+help = "onde score.dat e os replays são salvos (padrão: pasta de configurações do porte)"
+
+[entry.save_dir.words]
+"" = "Padrão"
+
+[entry.font]
+label = "Fonte dos diálogos"
+summary = "fonte japonesa usada no texto dos diálogos"
+help = "fonte japonesa usada no texto dos diálogos (versão nativa)"
+
+[entry.font.words]
+"" = "Padrão"
+
+[entry.pack]
+label = "Pacote visual"
+summary = "pasta ou zip de um pacote de tradução"
+help = "pacote visual: uma pasta ou .zip, ou o ID de um pacote em <pasta do jogo>/packs ou <pasta de configurações>/packs; vazio = o pacote do idioma do texto do jogo (apenas texto, fontes e imagens)"
+
+[entry.pack.words]
+"" = "Pelo idioma do texto do jogo"
+
+[entry.soundfont]
+label = "SoundFont MIDI"
+summary = "SoundFont usado pela música MIDI"
+help = "SoundFont General MIDI (.sf2) usado quando a música toca em MIDI (versão nativa; padrão: pasta de SoundFonts do sistema)"
+
+[entry.soundfont.words]
+"" = "Padrão"
+
+[entry.seed]
+label = "Semente aleatória"
+summary = "semente de números aleatórios fixa na inicialização"
+help = "semente de números aleatórios fixada na inicialização (0-65535)"
+
+[entry.seed.words]
+"" = "Aleatória"
+
+[entry.stage]
+label = "Começar na fase"
+summary = "pular o menu e começar na fase indicada"
+help = "começar o jogo nessa fase (também aceita stageN[.std], idx:N)"
+
+[entry.stage.words]
+"" = "Desligado"
+1 = "Fase 1"
+2 = "Fase 2"
+3 = "Fase 3"
+4a = "Fase 4A"
+4b = "Fase 4B"
+5 = "Fase 5"
+6a = "Fase final A"
+6b = "Fase final B"
+ex = "Extra"
+
+[entry.stage_frame]
+label = "Quadro inicial da fase"
+summary = "avançar a fase"
+help = "avançar a fase em n quadros no primeiro cálculo"
+unit = " quadros"
+
+[entry.stage_frame.words]
+0 = "Desligado"
+
+[entry.player]
+label = "Tipo de tiro"
+summary = "nave usada ao começar direto numa fase ou num final"
+help = "tipo de tiro para --stage/--ending: 0-11 ou o nome (reimu&yukari, ry, marisa, ...)"
+
+[entry.player.words]
+"" = "Padrão"
+"reimu&yukari" = "Reimu e Yukari"
+"marisa&alice" = "Marisa e Alice"
+"sakuya&remilia" = "Sakuya e Remilia"
+"youmu&yuyuko" = "Youmu e Yuyuko"
+reimu = "Reimu"
+yukari = "Yukari"
+marisa = "Marisa"
+alice = "Alice"
+sakuya = "Sakuya"
+remilia = "Remilia"
+youmu = "Youmu"
+yuyuko = "Yuyuko"
+
+[entry.rank]
+label = "Dificuldade"
+summary = "dificuldade ao começar direto numa fase ou num final"
+help = "dificuldade para --stage/--ending (também aceita e/n/h/l/x, 0-4)"
+
+[entry.rank.words]
+"" = "Padrão"
+easy = "Easy"
+normal = "Normal"
+hard = "Hard"
+lunatic = "Lunatic"
+extra = "Extra"
+
+[entry.power]
+label = "Poder inicial"
+summary = "poder da nave na primeira fase"
+help = "poder da nave na primeira fase"
+
+[entry.power.words]
+"" = "Padrão"
+
+[entry.continues]
+label = "Continues usados"
+summary = "continues contados ao começar um final"
+help = "número de continues usados, para --ending"
+
+[entry.continues.words]
+0 = "Nenhum"
+
+[entry.ending]
+label = "Mostrar final"
+summary = "assistir ao final imediatamente"
+help = "iniciar um final: <shot><a|b|c> (final ruim / final bom 6A / final bom 6B) ou um arquivo .end"
+
+[entry.ending.words]
+"" = "Desligado"
+
+[entry.replay]
+label = "Reproduzir replay"
+summary = "reproduzir um replay ou uma demo"
+help = "reproduzir um arquivo de replay ou uma demo"
+
+[entry.replay.words]
+"" = "Desligado"
+
+[entry.replay_speed]
+label = "Velocidade do replay"
+summary = "velocidade de reprodução deste replay"
+help = "velocidade de reprodução do replay"
+
+[entry.replay_speed.words]
+0 = "Normal"
+1 = "Lenta"
+2 = "Rápida"
+
+[entry.replay_rate]
+label = "Taxa do replay"
+summary = "taxa usada pelo porte ao começar um replay"
+help = "taxa inicial de reprodução dos replays no porte (pode ser alterada com F7 / F8 durante a reprodução)"
+
+[entry.replay_rate.words]
+"1/4" = "¼×"
+"1/2" = "½×"
+"1" = "1×"
+"2" = "2×"
+"4" = "4×"
+"8" = "8×"
+
+[entry.replay_save]
+label = "Salvar replay no slot"
+summary = "salvar a gravação ao fim do jogo"
+help = "salvar a gravação neste slot de replay ao fim do jogo"
+
+[entry.replay_save.words]
+"" = "Desligado"
+
+[entry.input]
+label = "Script de entrada"
+summary = "simular pressionamentos de botões por script"
+help = "arquivo de script de entrada ou a string `frames:mask,...`"
+
+[entry.input.words]
+"" = "Desligado"
+
+[entry.invuln]
+label = "Invencível"
+summary = "a nave não morre"
+help = "a nave não morre"
+
+[entry.unlock]
+label = "Desbloquear tudo"
+summary = "desbloquear todos os itens do menu"
+help = "desbloquear todos os itens do menu"
+
+[entry.enemy_dmg]
+label = "Dano aos inimigos por quadro"
+summary = "causar dano a cada inimigo a cada quadro"
+help = "causar dano a todos os inimigos vulneráveis na tela a cada quadro"
+
+[entry.enemy_dmg.words]
+0 = "Desligado"
+
+[entry.bomb]
+label = "Bomb forçado"
+summary = "usar este Bomb em qualquer tipo de tiro"
+help = "número do Bomb forçado (4 = Dissolve Spell)"
+
+[entry.bomb.words]
+"" = "Desligado"
+4 = "Dissolve Spell"
+
+[entry.clrd]
+label = "Flag de conclusão"
+summary = "marcar o tipo de tiro como concluído"
+help = "definir a flag de concluído desse tipo de tiro em todas as dificuldades"
+
+[entry.clrd.words]
+"" = "Desligado"
+
+[entry.screen_fx]
+label = "Efeitos de tela"
+summary = "disparar efeitos de tela no quadro indicado"
+help = "enfileirar o efeito de tela T no quadro F do jogo"
+
+[entry.screen_fx.words]
+"" = "Desligado"
+
+[entry.shot]
+label = "Captura no quadro indicado"
+summary = "salvar uma captura de tela no quadro indicado e sair"
+help = "salvar /tmp/th08_shot.png nesse quadro e sair (web: parar)"
+
+[entry.shot.words]
+"" = "Desligado"
+
+[entry.shot_size]
+label = "Tamanho da captura"
+summary = "tamanho desta captura de tela"
+help = "tirar a captura de --shot neste tamanho, pela escala da janela"
+
+[entry.shot_size.words]
+"" = "Padrão"
+
+[entry.touch_mouse]
+label = "Mouse como toque"
+summary = "usar o mouse como um dedo"
+help = "usar o mouse como um dedo e mostrar os botões de toque (para testar o toque sem um celular)"
+
+[entry.turbo]
+label = "Turbo"
+summary = "quadros de lógica executados por quadro desenhado"
+help = "executar N quadros de lógica a cada quadro desenhado, sem limite de taxa"
+
+[entry.turbo.words]
+0 = "Desligado"
+
+[entry.slot_test]
+label = "Teste de slot ANM"
+summary = "mostrar uma sprite sheet em grade"
+help = "desenhar as sprites desse slot ANM em uma grade"
+
+[entry.slot_test.words]
+"" = "Desligado"
+
+[entry.anm]
+label = "Visualizador ANM"
+summary = "executar um script de animação em vez do jogo"
+help = "executar um script ANM em vez do jogo"
+
+[entry.anm.words]
+"" = "Desligado"
+
+[entry.anm_int]
+label = "Interrupção ANM"
+summary = "disparar uma interrupção da animação no quadro indicado"
+help = "disparar interrupções de --anm nesses quadros"
+
+[entry.anm_int.words]
+"" = "Desligado"
+
+[entry.anm_pos]
+label = "Posição ANM"
+summary = "posição em que a animação é desenhada"
+help = "desenhar a VM i de --anm no ponto (x + i*dx, y)"
+
+[entry.anm_pos.words]
+"" = "Padrão"
+
+[entry.anm_mode]
+label = "Modo de desenho ANM"
+summary = "forçar o modo de desenho da animação"
+help = "forçar o modo de desenho de --anm"
+
+[entry.anm_mode.words]
+"" = "Desligado"
+
+[entry.se_log]
+label = "Log de efeitos sonoros"
+summary = "registrar os efeitos sonoros a cada quadro"
+help = "registrar os IDs dos efeitos sonoros tocados a cada quadro"
+
+[entry.drawlog]
+label = "Log de desenho"
+summary = "registrar todo o desenho em um log de texto"
+help = "gravar um log de texto do desenho: <path>[,from-to] (logs .xz — ferramentas session / drawrun)"
+
+[entry.drawlog.words]
+"" = "Desligado"
+
+[entry.result_shots]
+label = "Capturas da tela de resultado"
+summary = "capturas da tela de resultado para testes"
+help = "teste: capturar a tela de resultado no quadro indicado"
+
+[entry.result_shots.words]
+"" = "Desligado"
+
+[entry.test_frames]
+label = "Quadros de teste por tipo de tiro"
+summary = "quadros usados por tipo de tiro nos testes de nave"
+help = "teste: quadros por tipo de tiro nos testes de nave por script"
+unit = " quadros"
+
+[entry.session_rng]
+label = "Chamadas de RNG da sessão"
+summary = "registrar as chamadas de números aleatórios nos quadros de menu"
+help = "ferramenta de sessão: origem das chamadas de números aleatórios nesse quadro de menu"
+
+[entry.session_rng.words]
+"" = "Desligado"
+
+[entry.session_dump]
+label = "Dump da sessão"
+summary = "registrar a nave e os itens nos quadros de menu"
+help = "ferramenta de sessão: nave e itens após o cálculo de cada quadro, nos quadros de menu A..B"
+
+[entry.session_dump.words]
+"" = "Desligado"
+
+[entry.session_pb]
+label = "Tiros da nave na sessão"
+summary = "registrar também os tiros da nave"
+help = "ferramenta de sessão: também gerar o dump dos tiros da nave"
+
+[entry.bdump]
+label = "Dump de tiros"
+summary = "registrar inimigos e tiros a cada quadro"
+help = "ferramenta demosync: inimigos e tiros por quadro"
+
+[entry.idump]
+label = "Dump de itens"
+summary = "registrar a nave e os itens a cada quadro"
+help = "ferramenta demosync: nave e itens por quadro"
+
+[entry.edump]
+label = "Dump de efeitos"
+summary = "registrar efeitos de um tipo a cada quadro"
+help = "ferramenta demosync: efeitos desse tipo por quadro"
+
+[entry.edump.words]
+"" = "Desligado"
+
+[entry.sht_dump]
+label = "Dump de arquivos de tiro"
+summary = "gerar um dump de todos os arquivos de tiro analisados"
+help = "teste: gerar um dump de todos os arquivos .sht analisados"

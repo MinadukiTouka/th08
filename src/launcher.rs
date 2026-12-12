@@ -858,7 +858,6 @@ impl Model {
 
     fn group_ui(&mut self, ui: &mut egui::Ui, g: Group, lang: Lang) {
         self.refresh_installed();
-        let extra = self.pack_choices(lang);
         // The game folder row is at the top.
         let dev = self.dev;
         let rows: Vec<usize> = (0..self.rows.len())
@@ -887,19 +886,10 @@ impl Model {
                     .spacing([12.0, 4.0])
                     .show(ui, |ui| {
                         for i in rows {
-                            let x: &[(String, String)] = if self.rows[i].e.key == "game_text" {
-                                &extra
-                            } else {
-                                &[]
-                            };
-                            row_ui(ui, &mut self.rows[i], dev, lang, x);
+                            row_ui(ui, &mut self.rows[i], dev, lang, &[]);
                             ui.end_row();
                         }
                     });
-                if g == Group::Language {
-                    ui.add_space(6.0);
-                    self.translations_ui(ui, lang);
-                }
             });
     }
 
@@ -2021,7 +2011,7 @@ mod tests {
         std::fs::remove_dir_all(&root).unwrap();
     }
 
-    // A save writes absolute paths and drops port.cfg's developer keys; a game_text without its pack stays listed.
+    // A save writes absolute paths and drops port.cfg's developer keys.
     #[test]
     fn save_hygiene_and_missing_pack() {
         let root = std::env::temp_dir().join(format!("th08-launcher-save-{}", std::process::id()));
@@ -2029,7 +2019,7 @@ mod tests {
         std::fs::create_dir_all(&root).unwrap();
         std::fs::write(
             root.join("port.cfg"),
-            "invuln = on\nfuture = 1\ngame_text = de\n",
+            "invuln = on\nfuture = 1\ngame_text = zh\n",
         )
         .unwrap();
         let dirs = settings::PlatformDirs {
@@ -2037,21 +2027,13 @@ mod tests {
             ..Default::default()
         };
         let s = Settings::game_environment(dirs);
-        assert_eq!(s.game_text.as_deref(), Some("de"));
+        assert_eq!(s.game_text.as_deref(), Some("zh"));
         assert!(!s.invuln);
         let mut m = Model::new(&s, Folder::Native);
-        let missing = m.pack_choices(Lang::En);
-        assert_eq!(
-            missing,
-            [(
-                "de".to_string(),
-                "de (not installed: original text)".to_string()
-            )]
-        );
         m.save();
         assert_eq!(
             std::fs::read_to_string(root.join("port.cfg")).unwrap(),
-            "future = 1\ngame_text = de\n"
+            "future = 1\ngame_text = zh\n"
         );
         edit(&mut m, "save_dir", "saves");
         let abs = std::env::current_dir().unwrap().join("saves");

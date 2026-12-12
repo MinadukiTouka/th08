@@ -15,15 +15,16 @@ sealed interface Kind {
 }
 
 // Launcher languages (settings.rs `language`, docs/arch/I18N.md §3.3); English is the table's own text.
-val LANGS = listOf("ja", "en", "ru")
+val LANGS = listOf("zh", "ja", "en", "ru", "es", "pt")
 
-// The `language` value resolved: "auto" (or unknown) = the device locale's language if ja / ru, else en.
+// The `language` value resolved: "auto" (or unknown) = the device locale's language if supported, else en.
 fun resolveLang(pref: String, device: Locale = Locale.getDefault()): String =
     pref.takeIf { it in LANGS } ?: when (device.language) {
+        "zh" -> "zh"
         "ja" -> "ja"
         "ru" -> "ru"
-        // The fork's Chinese texts live in the `ru` slot.
-        "zh" -> "ru"
+        "es" -> "es"
+        "pt" -> "pt"
         else -> "en"
     }
 

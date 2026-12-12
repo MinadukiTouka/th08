@@ -124,22 +124,26 @@ help = "th08.dat と thbgm.dat のあるゲームフォルダ（最初の引数�
 [entry.game_text]
 label = "ゲーム内テキストの言語"
 summary = "ゲーム中のテキストの言語"
-help = "会話などゲーム内テキストの言語: follow（画面の言語に合わせる）、ja（オリジナル）、またはインストール済みの翻訳の言語コード（en、ru、de、pt-br…）"
+help = "会話などゲーム内テキストの言語: ja（オリジナル）、zh（簡体字中国語）、en（英語）。翻訳は完全版に差分パッチとして同梱"
 
 [entry.game_text.words]
-follow = "画面の言語に合わせる"
 ja = "日本語（オリジナル）"
+zh = "简体中文"
+en = "English"
 
 [entry.language]
 label = "言語"
 summary = "設定画面の言語"
-help = "この画面と移植版メニューの言語: auto（システムの言語）、ja、en、ru"
+help = "この画面と移植版メニューの言語: auto（システムの言語）、zh、ja、en、ru、es、pt"
 
 [entry.language.words]
 auto = "システムの言語"
+zh = "中文"
 ja = "日本語"
 en = "English"
-ru = "中文"
+ru = "Русский"
+es = "Español"
+pt = "Português"
 
 [entry.scale]
 label = "ウィンドウサイズ"

@@ -24,16 +24,22 @@ $env:ANDROID_NDK_HOME = "C:\android-sdk\ndk\27.1.12297006"
 $env:JAVA_HOME = "C:\jdk17"
 $env:PATH = "C:\jdk17\bin;C:\android-sdk\platform-tools;$env:PATH"
 
-# Public, data-free APK (release channel, com.zun.th08)
+# Public APK (release channel, com.zun.th08; no base data, zh/en delta patches bundled)
 gradle.bat -p android assembleRelease `
   -Pth08.abis=arm64-v8a -Pth08.minSdk=26 -Pth08.profile=release `
   -Pth08.channel=release -Pth08.keystore=C:\path\keystore.properties `
-  -Pth08.versionName=0.1.3+win.1 -Pth08.versionCode=1
+  -Pth08.versionName=1.2.0 -Pth08.versionCode=497556 `
+  -Pth08.patches=game-data\th08\patches `
+  -Pth08.schemaFile=tools/android/settings_schema.json
 ```
 
 - `-Pth08.data=<folder>` bundles `th08.dat`/`thbgm.dat` from that folder as
   uncompressed assets (the launcher then shows "Included in this app", no import).
   Such an APK contains copyrighted game data: never publish it.
+- `-Pth08.patches=<folder>` bundles `th08_zh.dat`/`th08_en.dat` translation deltas as
+  `assets/patches`; the launcher copies them to `filesDir/patches` and the content
+  loader layers them over the Japanese base. Public packages contain these deltas
+  but never the base data.
 - `-Pth08.minify=false` skips R8; use it on a low-memory host when the release build
   runs out of heap (the APK gets larger).
 - `-Pth08.profile=dev` builds `libth08.so` without optimizations (slow game); keep

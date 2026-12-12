@@ -9,6 +9,10 @@ pub enum Ending {
 
 #[derive(Clone, Debug, Default)]
 pub struct CoreConfig {
+    // Bundled translation delta to layer over th08.dat: "ja" (base), "zh" or "en".
+    pub data_lang: String,
+    // Folder with `th08_<lang>.dat` deltas (the port's config/patches directory).
+    pub patches: Option<std::path::PathBuf>,
     // `TH08_SEED`: fixed boot RNG seed instead of (u16) timeGetTime().
     pub seed: Option<u16>,
     // Debug start: stage index, start frame (ECL / stage fast-forward), shot, difficulty, power, continues.

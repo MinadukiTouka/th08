@@ -7,6 +7,7 @@
 //                   (storeFile relative to the file)                             target/android/debug.keystore)
 //   th08.versionCode (1)   th08.versionName   th08.minSdk (26)   th08.profile (cargo profile, release)
 //   th08.packs + th08.packIds   folder of translation packs + comma list of lang_xx ids to bundle (personal builds)
+//   th08.patches    folder of th08_zh.dat / th08_en.dat translation deltas bundled as assets/patches
 import java.util.Properties
 import javax.inject.Inject
 
@@ -127,11 +128,33 @@ abstract class PackAssets : DefaultTask() {
     }
 }
 
+// Translation deltas (`th08_<lang>.dat`) as assets/patches; the launcher copies them into filesDir/patches.
+abstract class PatchAssets : DefaultTask() {
+    @get:InputFiles abstract val files: ConfigurableFileCollection
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun run() {
+        val root = outputDir.get().asFile
+        root.deleteRecursively()
+        val out = File(root, "patches").also { it.mkdirs() }
+        files.files.forEach { it.copyTo(File(out, it.name.lowercase())) }
+    }
+}
+
 fun packDirs(): List<File> {
     val dir = prop("th08.packs") ?: return emptyList()
     return (prop("th08.packIds") ?: "").split(',').map { it.trim() }.filter { it.isNotEmpty() }.map { id ->
         File(dir, id).also { if (!File(it, "pack.toml").isFile) throw GradleException("no pack.toml in $it") }
     }
+}
+
+fun patchFiles(): List<File> {
+    val dir = prop("th08.patches") ?: return emptyList()
+    return File(dir).listFiles()?.filter {
+        it.isFile && it.name.startsWith("th08_", ignoreCase = true) &&
+            it.name.endsWith(".dat", ignoreCase = true)
+    }.orEmpty().sortedBy { it.name }
 }
 
 // The pack pair when the folder has both packs, else the raw pair.
@@ -243,10 +266,12 @@ androidComponents {
         }
         val data = tasks.register<GameData>("gameData$cap") { files.from(gameFiles(prop("th08.data"))) }
         val packs = tasks.register<PackAssets>("packAssets$cap") { dirs.from(packDirs()) }
+        val patches = tasks.register<PatchAssets>("patchAssets$cap") { files.from(patchFiles()) }
         v.sources.jniLibs?.addGeneratedSourceDirectory(cargo, CargoBuild::outputDir)
         v.sources.assets?.addGeneratedSourceDirectory(schema, SettingsSchema::outputDir)
         v.sources.assets?.addGeneratedSourceDirectory(data, GameData::outputDir)
         v.sources.assets?.addGeneratedSourceDirectory(packs, PackAssets::outputDir)
+        v.sources.assets?.addGeneratedSourceDirectory(patches, PatchAssets::outputDir)
     }
 }
 

@@ -6,9 +6,9 @@
       "group": "game_data",
       "help": "game folder with th08.dat and thbgm.dat (also the first plain argument)",
       "ja": {
-        "help": "th08.dat と thbgm.dat のあるゲームフォルダ（最初の引数でも指定可）",
         "label": "ゲームフォルダ",
         "summary": "th08.dat と thbgm.dat のあるフォルダ",
+        "help": "th08.dat と thbgm.dat のあるゲームフォルダ（最初の引数でも指定可）",
         "unit": "",
         "words": []
       },
@@ -22,54 +22,90 @@
         "desktop"
       ],
       "ru": {
-        "help": "包含 th08.dat 和 thbgm.dat 的游戏文件夹（也可作为第一个普通参数传入）",
-        "label": "游戏文件夹",
-        "summary": "包含 th08.dat 和 thbgm.dat 的文件夹",
+        "label": "Папка игры",
+        "summary": "Папка с th08.dat и thbgm.dat",
+        "help": "папка игры с th08.dat и thbgm.dat (также можно передать первым аргументом)",
         "unit": "",
         "words": []
       },
       "summary": "Folder with th08.dat and thbgm.dat",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "游戏文件夹",
+        "summary": "包含 th08.dat 和 thbgm.dat 的文件夹",
+        "help": "包含 th08.dat 和 thbgm.dat 的游戏文件夹（也可以作为第一个参数传入）",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Carpeta del juego",
+        "summary": "carpeta con th08.dat y thbgm.dat",
+        "help": "carpeta del juego con th08.dat y thbgm.dat (también se puede pasar como primer argumento)",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Pasta do jogo",
+        "summary": "pasta com th08.dat e thbgm.dat",
+        "help": "pasta do jogo com th08.dat e thbgm.dat (também pode ser passada como primeiro argumento)",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "player",
       "default": "auto",
       "group": "language",
-      "help": "language of this screen and the port menu: auto (system language), ja, en or ru",
+      "help": "language of this screen and the port menu: auto (system language), zh, ja, en, ru, es or pt",
       "ja": {
-        "help": "この画面と移植版メニューの言語: auto（システムの言語）、ja、en、ru",
         "label": "言語",
         "summary": "設定画面の言語",
+        "help": "この画面と移植版メニューの言語: auto（システムの言語）、zh、ja、en、ru、es、pt",
         "unit": "",
         "words": [
           {
-            "label": "システムの言語",
-            "value": "auto"
+            "value": "auto",
+            "label": "システムの言語"
           },
           {
-            "label": "日本語",
-            "value": "ja"
+            "value": "zh",
+            "label": "中文"
           },
           {
-            "label": "English",
-            "value": "en"
+            "value": "ja",
+            "label": "日本語"
           },
           {
-            "label": "中文",
-            "value": "ru"
+            "value": "en",
+            "label": "English"
+          },
+          {
+            "value": "ru",
+            "label": "Русский"
+          },
+          {
+            "value": "es",
+            "label": "Español"
+          },
+          {
+            "value": "pt",
+            "label": "Português"
           }
         ]
       },
       "key": "language",
       "kind": {
+        "type": "enum",
         "choices": [
           "auto",
+          "zh",
           "ja",
           "en",
-          "ru"
-        ],
-        "type": "enum"
+          "ru",
+          "es",
+          "pt"
+        ]
       },
       "label": "Language",
       "persist": true,
@@ -79,26 +115,38 @@
         "android"
       ],
       "ru": {
-        "help": "本界面和移植版菜单的语言：auto（跟随系统语言）、ja、en 或 ru",
-        "label": "语言",
-        "summary": "设置界面的语言",
+        "label": "Язык",
+        "summary": "Язык экранов настроек",
+        "help": "язык этого экрана и меню порта: auto (системный язык), zh, ja, en, ru, es или pt",
         "unit": "",
         "words": [
           {
-            "label": "跟随系统",
-            "value": "auto"
+            "value": "auto",
+            "label": "Системный"
           },
           {
-            "label": "日本語",
-            "value": "ja"
+            "value": "zh",
+            "label": "中文"
           },
           {
-            "label": "English",
-            "value": "en"
+            "value": "ja",
+            "label": "日本語"
           },
           {
-            "label": "中文",
-            "value": "ru"
+            "value": "en",
+            "label": "English"
+          },
+          {
+            "value": "ru",
+            "label": "Русский"
+          },
+          {
+            "value": "es",
+            "label": "Español"
+          },
+          {
+            "value": "pt",
+            "label": "Português"
           }
         ]
       },
@@ -106,53 +154,178 @@
       "unit": "",
       "words": [
         {
-          "label": "System",
-          "value": "auto"
+          "value": "auto",
+          "label": "System"
         },
         {
-          "label": "日本語",
-          "value": "ja"
+          "value": "zh",
+          "label": "中文"
         },
         {
-          "label": "English",
-          "value": "en"
+          "value": "ja",
+          "label": "日本語"
         },
         {
-          "label": "中文",
-          "value": "ru"
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "ru",
+          "label": "Русский"
+        },
+        {
+          "value": "es",
+          "label": "Español"
+        },
+        {
+          "value": "pt",
+          "label": "Português"
         }
-      ]
-    },
-    {
-      "audience": "player",
-      "default": "follow",
-      "group": "language",
-      "help": "language of dialogue and other game text: follow (the screen language), ja (original) or the code of an installed translation (en, ru, de, pt-br…)",
-      "ja": {
-        "help": "会話などゲーム内テキストの言語: follow（画面の言語に合わせる）、ja（オリジナル）、またはインストール済みの翻訳の言語コード（en、ru、de、pt-br…）",
-        "label": "ゲーム内テキストの言語",
-        "summary": "ゲーム中のテキストの言語",
+      ],
+      "zh": {
+        "label": "语言",
+        "summary": "设置界面的语言",
+        "help": "此界面和移植菜单的语言：auto（系统语言）、zh、ja、en、ru、es、pt",
         "unit": "",
         "words": [
           {
-            "label": "画面の言語に合わせる",
-            "value": "follow"
+            "value": "auto",
+            "label": "跟随系统"
           },
           {
-            "label": "日本語（オリジナル）",
-            "value": "ja"
+            "value": "zh",
+            "label": "中文"
+          },
+          {
+            "value": "ja",
+            "label": "日本語"
+          },
+          {
+            "value": "en",
+            "label": "English"
+          },
+          {
+            "value": "ru",
+            "label": "Русский"
+          },
+          {
+            "value": "es",
+            "label": "Español"
+          },
+          {
+            "value": "pt",
+            "label": "Português"
+          }
+        ]
+      },
+      "es": {
+        "label": "Idioma",
+        "summary": "idioma de las pantallas de ajustes",
+        "help": "idioma de esta pantalla y del menú del port: auto (idioma del sistema), zh, ja, en, ru, es o pt",
+        "unit": "",
+        "words": [
+          {
+            "value": "auto",
+            "label": "Sistema"
+          },
+          {
+            "value": "zh",
+            "label": "中文"
+          },
+          {
+            "value": "ja",
+            "label": "日本語"
+          },
+          {
+            "value": "en",
+            "label": "English"
+          },
+          {
+            "value": "ru",
+            "label": "Русский"
+          },
+          {
+            "value": "es",
+            "label": "Español"
+          },
+          {
+            "value": "pt",
+            "label": "Português"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Idioma",
+        "summary": "idioma das telas de configurações",
+        "help": "idioma desta tela e do menu do porte: auto (idioma do sistema), zh, ja, en, ru, es ou pt",
+        "unit": "",
+        "words": [
+          {
+            "value": "auto",
+            "label": "Seguir o sistema"
+          },
+          {
+            "value": "zh",
+            "label": "中文"
+          },
+          {
+            "value": "ja",
+            "label": "日本語"
+          },
+          {
+            "value": "en",
+            "label": "English"
+          },
+          {
+            "value": "ru",
+            "label": "Русский"
+          },
+          {
+            "value": "es",
+            "label": "Español"
+          },
+          {
+            "value": "pt",
+            "label": "Português"
+          }
+        ]
+      }
+    },
+    {
+      "audience": "player",
+      "default": "ja",
+      "group": "language",
+      "help": "language of dialogue and other game text: ja (original), zh (Simplified Chinese) or en (English); the translation is built into the full package as a delta patch",
+      "ja": {
+        "label": "ゲーム内テキストの言語",
+        "summary": "ゲーム中のテキストの言語",
+        "help": "会話などゲーム内テキストの言語: ja（オリジナル）、zh（簡体字中国語）、en（英語）。翻訳は完全版に差分パッチとして同梱",
+        "unit": "",
+        "words": [
+          {
+            "value": "ja",
+            "label": "日本語（オリジナル）"
+          },
+          {
+            "value": "zh",
+            "label": "简体中文"
+          },
+          {
+            "value": "en",
+            "label": "English"
           }
         ]
       },
       "key": "game_text",
       "kind": {
+        "type": "enum",
         "choices": [
-          "follow",
-          "ja"
-        ],
-        "type": "enum"
+          "ja",
+          "zh",
+          "en"
+        ]
       },
-      "label": "Game text language",
+      "label": "In-game text language",
       "persist": true,
       "platforms": [
         "desktop",
@@ -160,33 +333,101 @@
         "android"
       ],
       "ru": {
-        "help": "对话等游戏内文本的语言：follow（跟随界面语言）、ja（原文）或已安装翻译的语言代码（en、ru、de、pt-br…）",
-        "label": "游戏文本语言",
-        "summary": "游戏内文本的语言",
+        "label": "Язык текста в игре",
+        "summary": "Язык диалогов и прочего текста игры",
+        "help": "язык диалогов и прочего текста игры: ja (оригинал), zh (упрощённый китайский) или en (английский); перевод встроен в полный пакет как дельта-патч",
         "unit": "",
         "words": [
           {
-            "label": "跟随界面语言",
-            "value": "follow"
+            "value": "ja",
+            "label": "日本語 (оригинал)"
           },
           {
-            "label": "日本語（原文）",
-            "value": "ja"
+            "value": "zh",
+            "label": "简体中文"
+          },
+          {
+            "value": "en",
+            "label": "English"
           }
         ]
       },
-      "summary": "Language of the in-game text",
+      "summary": "Language of dialogue and other game text",
       "unit": "",
       "words": [
         {
-          "label": "Same as the screens",
-          "value": "follow"
+          "value": "ja",
+          "label": "日本語 (original)"
         },
         {
-          "label": "日本語 (original)",
-          "value": "ja"
+          "value": "zh",
+          "label": "简体中文"
+        },
+        {
+          "value": "en",
+          "label": "English"
         }
-      ]
+      ],
+      "zh": {
+        "label": "游戏内文本的语言",
+        "summary": "游戏内对话等文本的语言",
+        "help": "对话及其他游戏内文本的语言：ja（原版）、zh（简体中文）、en（英语）；翻译以差分补丁内置在 full 包",
+        "unit": "",
+        "words": [
+          {
+            "value": "ja",
+            "label": "日本語（原版）"
+          },
+          {
+            "value": "zh",
+            "label": "简体中文"
+          },
+          {
+            "value": "en",
+            "label": "English"
+          }
+        ]
+      },
+      "es": {
+        "label": "Idioma del texto del juego",
+        "summary": "idioma de los diálogos y demás textos del juego",
+        "help": "idioma de los diálogos y demás textos del juego: ja (original), zh (chino simplificado) o en (inglés); la traducción viene incluida en el paquete completo como parche delta",
+        "unit": "",
+        "words": [
+          {
+            "value": "ja",
+            "label": "日本語 (original)"
+          },
+          {
+            "value": "zh",
+            "label": "简体中文"
+          },
+          {
+            "value": "en",
+            "label": "English"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Idioma do texto do jogo",
+        "summary": "idioma dos diálogos e outros textos do jogo",
+        "help": "idioma dos diálogos e outros textos do jogo: ja (original), zh (chinês simplificado) ou en (inglês); a tradução é incluída no pacote full como um patch delta",
+        "unit": "",
+        "words": [
+          {
+            "value": "ja",
+            "label": "日本語 (original)"
+          },
+          {
+            "value": "zh",
+            "label": "简体中文"
+          },
+          {
+            "value": "en",
+            "label": "English"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -194,9 +435,9 @@
       "group": "display",
       "help": "window size 640x480 times this (native)",
       "ja": {
-        "help": "ウィンドウサイズを 640x480 のこの倍率にする（ネイティブ版）",
         "label": "ウィンドウサイズ",
         "summary": "640×480 の何倍で表示するか",
+        "help": "ウィンドウサイズを 640x480 のこの倍率にする（ネイティブ版）",
         "unit": "×",
         "words": []
       },
@@ -212,15 +453,36 @@
         "desktop"
       ],
       "ru": {
-        "help": "窗口大小为 640x480 的该倍数（原生版）",
-        "label": "窗口大小",
-        "summary": "以 640×480 为基准的窗口放大倍数",
+        "label": "Размер окна",
+        "summary": "Размер окна, кратный 640×480",
+        "help": "размер окна: 640x480, умноженный на это значение (нативная версия)",
         "unit": "×",
         "words": []
       },
       "summary": "Window size as a multiple of 640×480",
       "unit": "×",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "窗口大小",
+        "summary": "窗口大小，为 640×480 的整数倍",
+        "help": "窗口大小：640x480 乘以该数值（原生版本）",
+        "unit": "×",
+        "words": []
+      },
+      "es": {
+        "label": "Tamaño de la ventana",
+        "summary": "tamaño de la ventana como múltiplo de 640×480",
+        "help": "tamaño de la ventana: 640x480 multiplicado por este valor (nativo)",
+        "unit": "×",
+        "words": []
+      },
+      "pt": {
+        "label": "Tamanho da janela",
+        "summary": "tamanho da janela, em múltiplos inteiros de 640×480",
+        "help": "tamanho da janela: 640x480 multiplicado por este valor (versão nativa)",
+        "unit": "×",
+        "words": []
+      }
     },
     {
       "audience": "player",
@@ -228,9 +490,9 @@
       "group": "display",
       "help": "start fullscreen (native; F11 or Alt+Enter toggles and saves)",
       "ja": {
-        "help": "フルスクリーンで起動（ネイティブ版。F11 か Alt+Enter で切り替えて保存）",
         "label": "フルスクリーン",
         "summary": "フルスクリーンで起動",
+        "help": "フルスクリーンで起動（ネイティブ版。F11 か Alt+Enter で切り替えて保存）",
         "unit": "",
         "words": []
       },
@@ -244,15 +506,36 @@
         "desktop"
       ],
       "ru": {
-        "help": "以全屏启动（原生版；F11 或 Alt+Enter 可切换并保存）",
-        "label": "全屏",
-        "summary": "以全屏启动",
+        "label": "Полноэкранный режим",
+        "summary": "Запускать в полноэкранном режиме",
+        "help": "запуск в полноэкранном режиме (нативная версия; F11 или Alt+Enter переключают и сохраняют)",
         "unit": "",
         "words": []
       },
       "summary": "Start in fullscreen",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "全屏",
+        "summary": "以全屏启动",
+        "help": "全屏启动（原生版本；F11 或 Alt+Enter 可切换并保存）",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Pantalla completa",
+        "summary": "iniciar en pantalla completa",
+        "help": "iniciar en pantalla completa (nativo; F11 o Alt+Enter lo alternan y se guarda)",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Tela cheia",
+        "summary": "iniciar em tela cheia",
+        "help": "iniciar em tela cheia (versão nativa; F11 ou Alt+Enter alterna e salva)",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "player",
@@ -260,9 +543,9 @@
       "group": "display",
       "help": "present with vsync (default on); frame pacing is separate",
       "ja": {
-        "help": "垂直同期して表示（初期値はオン）。フレームレート制御とは別です",
         "label": "垂直同期",
         "summary": "フレームをディスプレイに同期",
+        "help": "垂直同期して表示（初期値はオン）。フレームレート制御とは別です",
         "unit": "",
         "words": []
       },
@@ -278,15 +561,36 @@
         "android"
       ],
       "ru": {
-        "help": "垂直同步显示（默认开启）；帧率控制是单独的设置",
-        "label": "垂直同步",
-        "summary": "将画面与显示器同步",
+        "label": "Вертикальная синхронизация",
+        "summary": "Синхронизировать кадры с дисплеем",
+        "help": "вывод с вертикальной синхронизацией (по умолчанию включено); ограничение частоты кадров настраивается отдельно",
         "unit": "",
         "words": []
       },
       "summary": "Sync frames to the display",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "垂直同步",
+        "summary": "将画面与显示器同步",
+        "help": "垂直同步输出（默认开启）；帧率另行控制",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Sincronización vertical",
+        "summary": "sincronizar los fotogramas con la pantalla",
+        "help": "presentar con sincronización vertical (activada de forma predeterminada); el ritmo de fotogramas es independiente",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Sincronização vertical",
+        "summary": "sincronizar a imagem com o monitor",
+        "help": "saída com sincronização vertical (ativada por padrão); a taxa de quadros é controlada à parte",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "player",
@@ -294,14 +598,14 @@
       "group": "display",
       "help": "extra margin on every screen edge in dp, for phones whose cutout / corner insets are wrong",
       "ja": {
-        "help": "画面の各辺に追加する余白 (dp)。ノッチや角の領域が正しく取れない端末向け",
         "label": "画面の余白 (dp)",
         "summary": "画面の端に空けておく余白",
+        "help": "画面の各辺に追加する余白 (dp)。ノッチや角の領域が正しく取れない端末向け",
         "unit": " dp",
         "words": [
           {
-            "label": "なし",
-            "value": "0"
+            "value": "0",
+            "label": "なし"
           }
         ]
       },
@@ -318,14 +622,14 @@
         "android"
       ],
       "ru": {
-        "help": "在每个屏幕边缘额外留出的边距（单位 dp），适用于刘海或圆角区域识别异常的机型",
-        "label": "屏幕边距 (dp)",
-        "summary": "屏幕边缘额外留出的空白",
+        "label": "Отступ по краям экрана (dp)",
+        "summary": "Дополнительное свободное место по краям экрана",
+        "help": "дополнительный отступ по каждому краю экрана в dp — для телефонов, где вырез или скругления определяются неверно",
         "unit": " dp",
         "words": [
           {
-            "label": "关闭",
-            "value": "0"
+            "value": "0",
+            "label": "Выкл."
           }
         ]
       },
@@ -336,7 +640,43 @@
           "label": "Off",
           "value": "0"
         }
-      ]
+      ],
+      "zh": {
+        "label": "屏幕边缘留白（dp）",
+        "summary": "屏幕边缘额外的空白区域",
+        "help": "每个屏幕边缘额外的留白（dp），适用于刘海或圆角识别不准确的手机",
+        "unit": " dp",
+        "words": [
+          {
+            "value": "0",
+            "label": "无"
+          }
+        ]
+      },
+      "es": {
+        "label": "Margen de pantalla (dp)",
+        "summary": "espacio adicional despejado en los bordes de la pantalla",
+        "help": "margen adicional en cada borde de la pantalla en dp, para móviles cuyos recortes o esquinas no se detectan bien",
+        "unit": " dp",
+        "words": [
+          {
+            "value": "0",
+            "label": "Ninguno"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Margem da tela (dp)",
+        "summary": "espaço extra nas bordas da tela",
+        "help": "margem extra em cada borda da tela (dp), para aparelhos em que o notch ou os cantos arredondados não são detectados corretamente",
+        "unit": " dp",
+        "words": [
+          {
+            "value": "0",
+            "label": "Nenhuma"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -344,9 +684,9 @@
       "group": "display",
       "help": "show this screen at start; when off, hold Shift while th08 starts (web: ?launcher=1) to see it again",
       "ja": {
-        "help": "起動時にこの画面を表示する。オフの場合、th08 の起動中に Shift を押し続ける（Web 版: ?launcher=1）と再び表示されます",
         "label": "起動時にこの画面を表示",
         "summary": "ゲーム開始前にこの画面を表示",
+        "help": "起動時にこの画面を表示する。オフの場合、th08 の起動中に Shift を押し続ける（Web 版: ?launcher=1）と再び表示されます",
         "unit": "",
         "words": []
       },
@@ -361,15 +701,36 @@
         "web"
       ],
       "ru": {
-        "help": "启动时显示本界面；关闭后，在 th08 启动时按住 Shift（Web 版：?launcher=1）可再次打开",
-        "label": "启动时显示本界面",
-        "summary": "开始游戏前显示本界面",
+        "label": "Показывать этот экран при запуске",
+        "summary": "Показывать этот экран перед запуском игры",
+        "help": "показывать этот экран при запуске; если выключено, удерживайте Shift при запуске th08 (в веб-версии: ?launcher=1), чтобы увидеть его снова",
         "unit": "",
         "words": []
       },
       "summary": "Show this screen before the game starts",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "启动时显示此界面",
+        "summary": "在游戏前显示此界面",
+        "help": "启动时显示此界面；若关闭，启动 th08 时按住 Shift（网页：?launcher=1）即可再次看到",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Mostrar esta pantalla al iniciar",
+        "summary": "mostrar esta pantalla antes de que empiece el juego",
+        "help": "mostrar esta pantalla al iniciar; si se desactiva, mantén pulsado Shift mientras arranca th08 (web: ?launcher=1) para volver a verla",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Mostrar esta tela ao iniciar",
+        "summary": "mostrar esta tela antes do jogo",
+        "help": "mostrar esta tela ao iniciar; se desativado, segure Shift ao iniciar o th08 (web: ?launcher=1) para vê-la de novo",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "player",
@@ -377,9 +738,9 @@
       "group": "display",
       "help": "ask GitHub at most once a day, from this screen only, whether a newer release exists; nothing is sent but the request itself",
       "ja": {
-        "help": "この画面からのみ、1日1回まで GitHub に新しいリリースがあるか問い合わせます。リクエスト以外は何も送信しません",
         "label": "アップデートを確認",
         "summary": "新しいバージョンが出たらこの画面に表示します",
+        "help": "この画面からのみ、1日1回まで GitHub に新しいリリースがあるか問い合わせます。リクエスト以外は何も送信しません",
         "unit": "",
         "words": []
       },
@@ -394,15 +755,36 @@
         "android"
       ],
       "ru": {
-        "help": "仅在本界面、每天最多一次向 GitHub 查询是否有新版本；除请求本身外不会发送任何内容",
-        "label": "检查更新",
-        "summary": "有新版本时在本界面提示",
+        "label": "Проверять обновления",
+        "summary": "Показывать на этом экране, когда выходит новая версия",
+        "help": "не чаще раза в день и только с этого экрана запрашивать у GitHub наличие новой версии; кроме самого запроса ничего не отправляется",
         "unit": "",
         "words": []
       },
       "summary": "Show on this screen when a newer version is out",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "检查更新",
+        "summary": "在此界面提示有新版本",
+        "help": "每天一次，仅从此界面向 GitHub 查询是否有新版本；除该请求外不会发送任何内容",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Buscar actualizaciones",
+        "summary": "mostrar en esta pantalla cuando hay una versión nueva",
+        "help": "preguntar a GitHub, como máximo una vez al día y solo desde esta pantalla, si hay una versión nueva; no se envía nada aparte de la propia petición",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Verificar atualizações",
+        "summary": "avisar nesta tela quando houver uma nova versão",
+        "help": "uma vez por dia, consulta o GitHub a partir desta tela para ver se há uma nova versão; nada além dessa requisição é enviado",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "player",
@@ -410,9 +792,9 @@
       "group": "display",
       "help": "open the port menu when the window, browser tab or Android app loses focus during a stage (notification shade, split screen)",
       "ja": {
-        "help": "ステージ中にウィンドウやブラウザのタブがフォーカスを失ったらポートメニューを開く",
         "label": "フォーカスを失ったら一時停止",
         "summary": "ステージ中に別のウィンドウへ切り替えるとポートメニューを開く",
+        "help": "ステージ中にウィンドウやブラウザのタブがフォーカスを失ったらポートメニューを開く",
         "unit": "",
         "words": []
       },
@@ -428,15 +810,36 @@
         "android"
       ],
       "ru": {
-        "help": "关卡中窗口、浏览器标签页或安卓应用失去焦点时（下拉通知栏、分屏）打开移植版菜单",
-        "label": "失去焦点时暂停",
-        "summary": "关卡中切到其他窗口时打开移植版菜单",
+        "label": "Пауза при потере фокуса",
+        "summary": "Открывать меню порта при переключении на другое окно во время уровня",
+        "help": "открывать меню порта, когда окно, вкладка браузера или приложение Android теряют фокус во время уровня (шторка уведомлений, разделённый экран)",
         "unit": "",
         "words": []
       },
       "summary": "Open the port menu when you switch away in a stage",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "失焦时暂停",
+        "summary": "关卡中切换到其他窗口时打开移植菜单",
+        "help": "关卡中窗口或浏览器标签页失去焦点时打开移植菜单",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Pausar al perder el foco",
+        "summary": "abrir el menú del port cuando cambias de ventana en una fase",
+        "help": "abrir el menú del port cuando la ventana, la pestaña del navegador o la aplicación de Android pierden el foco durante una fase (panel de notificaciones, pantalla dividida)",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Pausar ao perder o foco",
+        "summary": "abrir o menu do porte ao mudar para outra janela durante uma fase",
+        "help": "abrir o menu do porte quando a janela ou a aba do navegador perde o foco durante uma fase",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "player",
@@ -444,22 +847,22 @@
       "group": "display",
       "help": "window scaling: smooth (bilinear), sharp (crisp pixels with smooth edges) or nearest",
       "ja": {
-        "help": "ウィンドウの拡大方法: smooth（バイリニア）、sharp（くっきりしたピクセルと滑らかな境目）、nearest",
         "label": "拡大フィルタ",
         "summary": "画面をウィンドウに合わせて拡大する方法",
+        "help": "ウィンドウの拡大方法: smooth（バイリニア）、sharp（くっきりしたピクセルと滑らかな境目）、nearest",
         "unit": "",
         "words": [
           {
-            "label": "スムーズ",
-            "value": "smooth"
+            "value": "smooth",
+            "label": "スムーズ"
           },
           {
-            "label": "シャープ",
-            "value": "sharp"
+            "value": "sharp",
+            "label": "シャープ"
           },
           {
-            "label": "ドット",
-            "value": "nearest"
+            "value": "nearest",
+            "label": "ドット"
           }
         ]
       },
@@ -480,22 +883,22 @@
         "android"
       ],
       "ru": {
-        "help": "窗口缩放方式：smooth（双线性）、sharp（像素清晰、边缘平滑）或 nearest",
-        "label": "缩放滤镜",
-        "summary": "画面缩放到窗口的方式",
+        "label": "Фильтр масштабирования",
+        "summary": "Как изображение растягивается до размера окна",
+        "help": "масштабирование окна: smooth (билинейное), sharp (чёткие пиксели со сглаженными краями) или nearest",
         "unit": "",
         "words": [
           {
-            "label": "平滑",
-            "value": "smooth"
+            "value": "smooth",
+            "label": "Сглаженный"
           },
           {
-            "label": "锐利",
-            "value": "sharp"
+            "value": "sharp",
+            "label": "Чёткий"
           },
           {
-            "label": "像素化",
-            "value": "nearest"
+            "value": "nearest",
+            "label": "Пиксельный"
           }
         ]
       },
@@ -514,7 +917,67 @@
           "label": "Pixelated",
           "value": "nearest"
         }
-      ]
+      ],
+      "zh": {
+        "label": "缩放滤镜",
+        "summary": "画面如何拉伸到窗口大小",
+        "help": "窗口缩放：smooth（双线性）、sharp（清晰像素，边缘平滑）或 nearest",
+        "unit": "",
+        "words": [
+          {
+            "value": "smooth",
+            "label": "平滑"
+          },
+          {
+            "value": "sharp",
+            "label": "清晰"
+          },
+          {
+            "value": "nearest",
+            "label": "像素化"
+          }
+        ]
+      },
+      "es": {
+        "label": "Filtro de escalado",
+        "summary": "cómo se escala la imagen a la ventana",
+        "help": "escalado de la ventana: smooth (bilineal), sharp (píxeles nítidos con bordes suaves) o nearest",
+        "unit": "",
+        "words": [
+          {
+            "value": "smooth",
+            "label": "Suave"
+          },
+          {
+            "value": "sharp",
+            "label": "Nítido"
+          },
+          {
+            "value": "nearest",
+            "label": "Pixelado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Filtro de escala",
+        "summary": "como a imagem é esticada até o tamanho da janela",
+        "help": "escala da janela: smooth (bilinear), sharp (pixels nítidos, bordas suaves) ou nearest",
+        "unit": "",
+        "words": [
+          {
+            "value": "smooth",
+            "label": "Suave"
+          },
+          {
+            "value": "sharp",
+            "label": "Nítido"
+          },
+          {
+            "value": "nearest",
+            "label": "Pixelizado"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -522,9 +985,9 @@
       "group": "display",
       "help": "scale the picture by the largest whole multiple of 640x480 that fits",
       "ja": {
-        "help": "収まる最大の 640x480 の整数倍で画面を拡大する",
         "label": "整数倍拡大",
         "summary": "640×480 の整数倍だけで拡大",
+        "help": "収まる最大の 640x480 の整数倍で画面を拡大する",
         "unit": "",
         "words": []
       },
@@ -540,15 +1003,36 @@
         "android"
       ],
       "ru": {
-        "help": "按能容纳的最大 640x480 整数倍缩放画面",
-        "label": "整数倍缩放",
-        "summary": "只按 640×480 的整数倍缩放",
+        "label": "Целочисленное масштабирование",
+        "summary": "Масштабировать только на целые кратные 640×480",
+        "help": "масштабировать изображение до наибольшего целого кратного 640x480, которое помещается",
         "unit": "",
         "words": []
       },
       "summary": "Scale only by whole multiples of 640×480",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "整数倍缩放",
+        "summary": "仅按 640×480 的整数倍缩放",
+        "help": "将画面缩放到可容纳的最大 640x480 整数倍",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Escalado entero",
+        "summary": "escalar solo por múltiplos enteros de 640×480",
+        "help": "escalar la imagen al mayor múltiplo entero de 640x480 que quepa",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Escala inteira",
+        "summary": "escalar apenas em múltiplos inteiros de 640×480",
+        "help": "escalar a imagem para o maior múltiplo inteiro de 640x480 que couber",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "player",
@@ -556,14 +1040,14 @@
       "group": "sound",
       "help": "port master volume in percent (the game's own BGM volume option stays as it is)",
       "ja": {
-        "help": "ポートの全体音量（パーセント）。ゲーム自身の BGM 音量設定はそのまま",
         "label": "全体音量",
         "summary": "ゲームの音すべての音量",
+        "help": "ポートの全体音量（パーセント）。ゲーム自身の BGM 音量設定はそのまま",
         "unit": "%",
         "words": [
           {
-            "label": "オフ",
-            "value": "0"
+            "value": "0",
+            "label": "オフ"
           }
         ]
       },
@@ -581,14 +1065,14 @@
         "android"
       ],
       "ru": {
-        "help": "移植版的总音量（百分比，游戏自带的 BGM 音量设置保持不变）",
-        "label": "总音量",
-        "summary": "游戏所有声音的音量",
+        "label": "Общая громкость",
+        "summary": "Громкость всех звуков игры",
+        "help": "общая громкость порта в процентах (собственная настройка громкости музыки в игре не меняется)",
         "unit": "%",
         "words": [
           {
-            "label": "关闭",
-            "value": "0"
+            "value": "0",
+            "label": "Выкл."
           }
         ]
       },
@@ -599,7 +1083,43 @@
           "label": "Off",
           "value": "0"
         }
-      ]
+      ],
+      "zh": {
+        "label": "总音量",
+        "summary": "游戏全部声音的音量",
+        "help": "移植版的总音量（百分比；游戏自身的音乐音量设置不受影响）",
+        "unit": "%",
+        "words": [
+          {
+            "value": "0",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Volumen general",
+        "summary": "volumen de todo el sonido del juego",
+        "help": "volumen general del port en porcentaje (la opción de volumen de la música del propio juego no cambia)",
+        "unit": "%",
+        "words": [
+          {
+            "value": "0",
+            "label": "Apagado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Volume geral",
+        "summary": "volume de todo o som do jogo",
+        "help": "volume geral do porte (porcentagem; a configuração de volume da música do próprio jogo não é afetada)",
+        "unit": "%",
+        "words": [
+          {
+            "value": "0",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -607,14 +1127,14 @@
       "group": "sound",
       "help": "port music volume in percent",
       "ja": {
-        "help": "ポートの BGM 音量（パーセント）",
         "label": "BGM 音量",
         "summary": "音楽の音量",
+        "help": "ポートの BGM 音量（パーセント）",
         "unit": "%",
         "words": [
           {
-            "label": "オフ",
-            "value": "0"
+            "value": "0",
+            "label": "オフ"
           }
         ]
       },
@@ -632,14 +1152,14 @@
         "android"
       ],
       "ru": {
-        "help": "移植版的音乐音量（百分比）",
-        "label": "音乐音量",
-        "summary": "音乐的音量",
+        "label": "Громкость музыки",
+        "summary": "Громкость музыки",
+        "help": "громкость музыки порта в процентах",
         "unit": "%",
         "words": [
           {
-            "label": "关闭",
-            "value": "0"
+            "value": "0",
+            "label": "Выкл."
           }
         ]
       },
@@ -650,7 +1170,43 @@
           "label": "Off",
           "value": "0"
         }
-      ]
+      ],
+      "zh": {
+        "label": "音乐音量",
+        "summary": "音乐的音量",
+        "help": "移植版的音乐音量（百分比）",
+        "unit": "%",
+        "words": [
+          {
+            "value": "0",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Volumen de la música",
+        "summary": "volumen de la música",
+        "help": "volumen de la música del port en porcentaje",
+        "unit": "%",
+        "words": [
+          {
+            "value": "0",
+            "label": "Apagado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Volume da música",
+        "summary": "volume da música",
+        "help": "volume da música do porte (porcentagem)",
+        "unit": "%",
+        "words": [
+          {
+            "value": "0",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -658,14 +1214,14 @@
       "group": "sound",
       "help": "port sound effect volume in percent",
       "ja": {
-        "help": "ポートの効果音音量（パーセント）",
         "label": "効果音音量",
         "summary": "効果音の音量",
+        "help": "ポートの効果音音量（パーセント）",
         "unit": "%",
         "words": [
           {
-            "label": "オフ",
-            "value": "0"
+            "value": "0",
+            "label": "オフ"
           }
         ]
       },
@@ -683,14 +1239,14 @@
         "android"
       ],
       "ru": {
-        "help": "移植版的音效音量（百分比）",
-        "label": "音效音量",
-        "summary": "音效的音量",
+        "label": "Громкость эффектов",
+        "summary": "Громкость звуковых эффектов",
+        "help": "громкость звуковых эффектов порта в процентах",
         "unit": "%",
         "words": [
           {
-            "label": "关闭",
-            "value": "0"
+            "value": "0",
+            "label": "Выкл."
           }
         ]
       },
@@ -701,7 +1257,43 @@
           "label": "Off",
           "value": "0"
         }
-      ]
+      ],
+      "zh": {
+        "label": "音效音量",
+        "summary": "音效的音量",
+        "help": "移植版的音效音量（百分比）",
+        "unit": "%",
+        "words": [
+          {
+            "value": "0",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Volumen de los efectos",
+        "summary": "volumen de los efectos de sonido",
+        "help": "volumen de los efectos de sonido del port en porcentaje",
+        "unit": "%",
+        "words": [
+          {
+            "value": "0",
+            "label": "Apagado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Volume dos efeitos sonoros",
+        "summary": "volume dos efeitos sonoros",
+        "help": "volume dos efeitos sonoros do porte (porcentagem)",
+        "unit": "%",
+        "words": [
+          {
+            "value": "0",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -709,9 +1301,9 @@
       "group": "sound",
       "help": "mute the sound while the window or browser tab is not focused",
       "ja": {
-        "help": "ウィンドウやブラウザのタブにフォーカスがない間は音を消す",
         "label": "非アクティブ時にミュート",
         "summary": "別のウィンドウがアクティブな間は音を消す",
+        "help": "ウィンドウやブラウザのタブにフォーカスがない間は音を消す",
         "unit": "",
         "words": []
       },
@@ -726,15 +1318,36 @@
         "web"
       ],
       "ru": {
-        "help": "窗口或浏览器标签页未获得焦点时静音",
-        "label": "失去焦点时静音",
-        "summary": "其他窗口处于活动状态时静音",
+        "label": "Отключать звук при потере фокуса",
+        "summary": "Отключать звук, пока активно другое окно",
+        "help": "отключать звук, пока окно или вкладка браузера не в фокусе",
         "unit": "",
         "words": []
       },
       "summary": "Silence the game while another window is active",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "后台静音",
+        "summary": "其他窗口处于活动状态时静音",
+        "help": "窗口或浏览器标签页失去焦点时静音",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Silenciar al perder el foco",
+        "summary": "silenciar el juego mientras otra ventana está activa",
+        "help": "silenciar el sonido mientras la ventana o la pestaña del navegador no tienen el foco",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Silenciar em segundo plano",
+        "summary": "silenciar enquanto outra janela estiver ativa",
+        "help": "silenciar quando a janela ou a aba do navegador perde o foco",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "player",
@@ -742,14 +1355,14 @@
       "group": "sound",
       "help": "audio output buffer in frames (0 = the device default); raise it if the sound crackles",
       "ja": {
-        "help": "音声出力バッファ（フレーム数、0 = デバイスの既定値）。音が途切れるときは大きくする",
         "label": "オーディオバッファ",
         "summary": "出力バッファの大きさ。大きくすると音切れが減る",
+        "help": "音声出力バッファ（フレーム数、0 = デバイスの既定値）。音が途切れるときは大きくする",
         "unit": " フレーム",
         "words": [
           {
-            "label": "自動",
-            "value": "0"
+            "value": "0",
+            "label": "自動"
           }
         ]
       },
@@ -766,14 +1379,14 @@
         "web"
       ],
       "ru": {
-        "help": "音频输出缓冲区大小（单位：帧，0 = 设备默认值）；声音爆音时请调大",
-        "label": "音频缓冲",
-        "summary": "输出缓冲区大小，调大可减少爆音",
-        "unit": " 帧",
+        "label": "Аудиобуфер",
+        "summary": "Размер выходного буфера; больше — меньше треска",
+        "help": "буфер аудиовыхода в кадрах (0 = значение устройства по умолчанию); увеличьте его, если звук трещит",
+        "unit": " кадров",
         "words": [
           {
-            "label": "自动",
-            "value": "0"
+            "value": "0",
+            "label": "Авто"
           }
         ]
       },
@@ -784,7 +1397,43 @@
           "label": "Auto",
           "value": "0"
         }
-      ]
+      ],
+      "zh": {
+        "label": "音频缓冲",
+        "summary": "输出缓冲区大小；越大越不容易出现爆音",
+        "help": "音频输出缓冲（以帧为单位，0 = 设备默认值）；若出现爆音请调大",
+        "unit": " 帧",
+        "words": [
+          {
+            "value": "0",
+            "label": "自动"
+          }
+        ]
+      },
+      "es": {
+        "label": "Búfer de audio",
+        "summary": "tamaño del búfer de salida; cuanto mayor, menos chasquidos",
+        "help": "búfer de salida de audio en fotogramas (0 = el valor predeterminado del dispositivo); auméntalo si el sonido chasquea",
+        "unit": " fotogramas",
+        "words": [
+          {
+            "value": "0",
+            "label": "Automático"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Buffer de áudio",
+        "summary": "tamanho do buffer de saída; quanto maior, menos estalos",
+        "help": "buffer de saída de áudio (em quadros, 0 = padrão do dispositivo); aumente se houver estalos",
+        "unit": " quadros",
+        "words": [
+          {
+            "value": "0",
+            "label": "Automático"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -792,30 +1441,30 @@
       "group": "accessibility",
       "help": "colour filter on the window picture: off, protan, deutan, tritan (colour-vision correction) or high_contrast",
       "ja": {
-        "help": "ウィンドウ画面のカラーフィルタ: off、protan、deutan、tritan（色覚補正）、high_contrast",
         "label": "カラーフィルタ",
         "summary": "色覚やコントラストに合わせて色を調整",
+        "help": "ウィンドウ画面のカラーフィルタ: off、protan、deutan、tritan（色覚補正）、high_contrast",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": "off"
+            "value": "off",
+            "label": "オフ"
           },
           {
-            "label": "1 型色覚",
-            "value": "protan"
+            "value": "protan",
+            "label": "1 型色覚"
           },
           {
-            "label": "2 型色覚",
-            "value": "deutan"
+            "value": "deutan",
+            "label": "2 型色覚"
           },
           {
-            "label": "3 型色覚",
-            "value": "tritan"
+            "value": "tritan",
+            "label": "3 型色覚"
           },
           {
-            "label": "ハイコントラスト",
-            "value": "high_contrast"
+            "value": "high_contrast",
+            "label": "ハイコントラスト"
           }
         ]
       },
@@ -838,30 +1487,30 @@
         "android"
       ],
       "ru": {
-        "help": "窗口画面的颜色滤镜：off、protan、deutan、tritan（色觉校正）或 high_contrast",
-        "label": "颜色滤镜",
-        "summary": "根据色觉或对比度调整颜色",
+        "label": "Цветовой фильтр",
+        "summary": "Цвета с поправкой на цветовое зрение или контраст",
+        "help": "цветовой фильтр изображения в окне: off, protan, deutan, tritan (коррекция цветового зрения) или high_contrast",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": "off"
+            "value": "off",
+            "label": "Выкл."
           },
           {
-            "label": "红色盲",
-            "value": "protan"
+            "value": "protan",
+            "label": "Протанопия"
           },
           {
-            "label": "绿色盲",
-            "value": "deutan"
+            "value": "deutan",
+            "label": "Дейтеранопия"
           },
           {
-            "label": "蓝色盲",
-            "value": "tritan"
+            "value": "tritan",
+            "label": "Тританопия"
           },
           {
-            "label": "高对比度",
-            "value": "high_contrast"
+            "value": "high_contrast",
+            "label": "Высокий контраст"
           }
         ]
       },
@@ -888,7 +1537,91 @@
           "label": "High contrast",
           "value": "high_contrast"
         }
-      ]
+      ],
+      "zh": {
+        "label": "颜色滤镜",
+        "summary": "针对色觉或对比度调整颜色",
+        "help": "窗口画面的颜色滤镜：off、protan、deutan、tritan（色觉矫正）或 high_contrast",
+        "unit": "",
+        "words": [
+          {
+            "value": "off",
+            "label": "关闭"
+          },
+          {
+            "value": "protan",
+            "label": "红色盲"
+          },
+          {
+            "value": "deutan",
+            "label": "绿色盲"
+          },
+          {
+            "value": "tritan",
+            "label": "蓝色盲"
+          },
+          {
+            "value": "high_contrast",
+            "label": "高对比度"
+          }
+        ]
+      },
+      "es": {
+        "label": "Filtro de color",
+        "summary": "colores ajustados para la visión del color o el contraste",
+        "help": "filtro de color de la imagen de la ventana: off, protan, deutan, tritan (corrección de la visión del color) o high_contrast",
+        "unit": "",
+        "words": [
+          {
+            "value": "off",
+            "label": "Desactivado"
+          },
+          {
+            "value": "protan",
+            "label": "Protanopía"
+          },
+          {
+            "value": "deutan",
+            "label": "Deuteranopía"
+          },
+          {
+            "value": "tritan",
+            "label": "Tritanopía"
+          },
+          {
+            "value": "high_contrast",
+            "label": "Alto contraste"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Filtro de cor",
+        "summary": "ajustar as cores para daltonismo ou contraste",
+        "help": "filtro de cor da imagem da janela: off, protan, deutan, tritan (correção para daltonismo) ou high_contrast",
+        "unit": "",
+        "words": [
+          {
+            "value": "off",
+            "label": "Desligado"
+          },
+          {
+            "value": "protan",
+            "label": "Protanopia"
+          },
+          {
+            "value": "deutan",
+            "label": "Deuteranopia"
+          },
+          {
+            "value": "tritan",
+            "label": "Tritanopia"
+          },
+          {
+            "value": "high_contrast",
+            "label": "Alto contraste"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -896,14 +1629,14 @@
       "group": "accessibility",
       "help": "picture gamma in percent (100 = unchanged; higher brightens dark areas)",
       "ja": {
-        "help": "画面のガンマ（パーセント、100 = 変更なし。上げると暗い所が明るくなる）",
         "label": "明るさ",
         "summary": "画面のガンマ。上げると暗い所が明るくなる",
+        "help": "画面のガンマ（パーセント、100 = 変更なし。上げると暗い所が明るくなる）",
         "unit": "%",
         "words": [
           {
-            "label": "標準",
-            "value": "100"
+            "value": "100",
+            "label": "標準"
           }
         ]
       },
@@ -921,14 +1654,14 @@
         "android"
       ],
       "ru": {
-        "help": "画面伽马值（百分比，100 = 不变；调高可提亮暗部）",
-        "label": "亮度",
-        "summary": "画面伽马值，调高可提亮暗部",
+        "label": "Яркость",
+        "summary": "Гамма изображения; больше — тёмные участки ярче",
+        "help": "гамма изображения в процентах (100 = без изменений; больше — тёмные участки ярче)",
         "unit": "%",
         "words": [
           {
-            "label": "标准",
-            "value": "100"
+            "value": "100",
+            "label": "Норма"
           }
         ]
       },
@@ -939,7 +1672,43 @@
           "label": "Normal",
           "value": "100"
         }
-      ]
+      ],
+      "zh": {
+        "label": "亮度",
+        "summary": "画面伽马；越高暗部越亮",
+        "help": "画面伽马（百分比；100 = 不变，越高暗部越亮）",
+        "unit": "%",
+        "words": [
+          {
+            "value": "100",
+            "label": "普通"
+          }
+        ]
+      },
+      "es": {
+        "label": "Brillo",
+        "summary": "gamma de la imagen; cuanto más alta, más se aclaran las zonas oscuras",
+        "help": "gamma de la imagen en porcentaje (100 = sin cambios; cuanto más alta, más se aclaran las zonas oscuras)",
+        "unit": "%",
+        "words": [
+          {
+            "value": "100",
+            "label": "Normal"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Brilho",
+        "summary": "gama da imagem; quanto maior, mais claras as áreas escuras",
+        "help": "gama da imagem (porcentagem; 100 = inalterado, mais alto deixa as áreas escuras mais claras)",
+        "unit": "%",
+        "words": [
+          {
+            "value": "100",
+            "label": "Normal"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -947,22 +1716,22 @@
       "group": "accessibility",
       "help": "hitbox viewer: off, player (the player's hit box and graze area) or all (plus bullets, lasers and enemies); F3 or the port menu switches it in the game",
       "ja": {
-        "help": "当たり判定ビューア: off、player（自機の当たり判定とグレイズ範囲）、all（弾・レーザー・敵も）。ゲーム中は F3 か移植版メニューで切り替え",
         "label": "当たり判定表示",
         "summary": "当たり判定の形を表示（リプレイは変わらない）",
+        "help": "当たり判定ビューア: off、player（自機の当たり判定とグレイズ範囲）、all（弾・レーザー・敵も）。ゲーム中は F3 か移植版メニューで切り替え",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": "off"
+            "value": "off",
+            "label": "オフ"
           },
           {
-            "label": "自機",
-            "value": "player"
+            "value": "player",
+            "label": "自機"
           },
           {
-            "label": "すべて",
-            "value": "all"
+            "value": "all",
+            "label": "すべて"
           }
         ]
       },
@@ -983,22 +1752,22 @@
         "android"
       ],
       "ru": {
-        "help": "判定框显示：off、player（自机判定和擦弹范围）或 all（再加上弹幕、激光和敌人）；游戏中可用 F3 或移植版菜单切换",
-        "label": "判定框显示",
-        "summary": "显示碰撞判定轮廓（不影响录像）",
+        "label": "Хитбоксы",
+        "summary": "Показывать контуры зон столкновений (реплеи не меняются)",
+        "help": "просмотр хитбоксов: off, player (хитбокс игрока и зона грейза) или all (ещё пули, лазеры и враги); в игре переключается по F3 или через меню порта",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": "off"
+            "value": "off",
+            "label": "Выкл."
           },
           {
-            "label": "自机",
-            "value": "player"
+            "value": "player",
+            "label": "Игрок"
           },
           {
-            "label": "全部",
-            "value": "all"
+            "value": "all",
+            "label": "Все"
           }
         ]
       },
@@ -1017,7 +1786,67 @@
           "label": "All",
           "value": "all"
         }
-      ]
+      ],
+      "zh": {
+        "label": "判定",
+        "summary": "碰撞区域轮廓（回放不受影响）",
+        "help": "显示判定：off、player（自机判定与擦弹范围）或 all（还包括子弹、激光和敌人）；游戏中可用 F3 或移植菜单切换",
+        "unit": "",
+        "words": [
+          {
+            "value": "off",
+            "label": "关闭"
+          },
+          {
+            "value": "player",
+            "label": "自机"
+          },
+          {
+            "value": "all",
+            "label": "全部"
+          }
+        ]
+      },
+      "es": {
+        "label": "Zonas de colisión",
+        "summary": "delinear las formas de colisión (las repeticiones no cambian)",
+        "help": "visor de zonas de colisión: off, player (la zona de colisión del jugador y su área de roce) o all (además balas, láseres y enemigos); en el juego lo alterna F3 o el menú del port",
+        "unit": "",
+        "words": [
+          {
+            "value": "off",
+            "label": "Desactivado"
+          },
+          {
+            "value": "player",
+            "label": "Jugador"
+          },
+          {
+            "value": "all",
+            "label": "Todo"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Hitboxes",
+        "summary": "contornos das áreas de colisão (não afeta os replays)",
+        "help": "mostrar as hitboxes: off, player (hitbox da nave e área de graze) ou all (inclui tiros, lasers e inimigos); no jogo, alterne com F3 ou pelo menu do porte",
+        "unit": "",
+        "words": [
+          {
+            "value": "off",
+            "label": "Desligado"
+          },
+          {
+            "value": "player",
+            "label": "Jogador"
+          },
+          {
+            "value": "all",
+            "label": "Tudo"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -1025,22 +1854,22 @@
       "group": "touch",
       "help": "touch overlay: auto (touch platforms), on, off",
       "ja": {
-        "help": "タッチオーバーレイ: auto（タッチ対応の環境で表示）、on、off",
         "label": "タッチオーバーレイ",
         "summary": "タッチ画面用の画面上ボタン",
+        "help": "タッチオーバーレイ: auto（タッチ対応の環境で表示）、on、off",
         "unit": "",
         "words": [
           {
-            "label": "自動",
-            "value": "auto"
+            "value": "auto",
+            "label": "自動"
           },
           {
-            "label": "オン",
-            "value": "on"
+            "value": "on",
+            "label": "オン"
           },
           {
-            "label": "オフ",
-            "value": "off"
+            "value": "off",
+            "label": "オフ"
           }
         ]
       },
@@ -1061,22 +1890,22 @@
         "android"
       ],
       "ru": {
-        "help": "触屏按键：auto（触屏平台自动显示）、on、off",
-        "label": "触屏按键",
-        "summary": "触屏用的屏幕按键",
+        "label": "Сенсорный оверлей",
+        "summary": "Экранные кнопки для сенсорных экранов",
+        "help": "сенсорный оверлей: auto (на сенсорных платформах), on, off",
         "unit": "",
         "words": [
           {
-            "label": "自动",
-            "value": "auto"
+            "value": "auto",
+            "label": "Авто"
           },
           {
-            "label": "开启",
-            "value": "on"
+            "value": "on",
+            "label": "Вкл."
           },
           {
-            "label": "关闭",
-            "value": "off"
+            "value": "off",
+            "label": "Выкл."
           }
         ]
       },
@@ -1095,7 +1924,67 @@
           "label": "Off",
           "value": "off"
         }
-      ]
+      ],
+      "zh": {
+        "label": "触控按钮",
+        "summary": "适用于触摸屏的屏幕按钮",
+        "help": "触控按钮：auto（在触控平台上）、on、off",
+        "unit": "",
+        "words": [
+          {
+            "value": "auto",
+            "label": "自动"
+          },
+          {
+            "value": "on",
+            "label": "开启"
+          },
+          {
+            "value": "off",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Superposición táctil",
+        "summary": "botones en pantalla para dispositivos táctiles",
+        "help": "superposición táctil: auto (en plataformas táctiles), on, off",
+        "unit": "",
+        "words": [
+          {
+            "value": "auto",
+            "label": "Automático"
+          },
+          {
+            "value": "on",
+            "label": "Activado"
+          },
+          {
+            "value": "off",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Botões de toque",
+        "summary": "botões na tela para telas sensíveis ao toque",
+        "help": "botões de toque: auto (em plataformas de toque), on, off",
+        "unit": "",
+        "words": [
+          {
+            "value": "auto",
+            "label": "Automático"
+          },
+          {
+            "value": "on",
+            "label": "Ligado"
+          },
+          {
+            "value": "off",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -1103,18 +1992,18 @@
       "group": "touch",
       "help": "movement: drag (the player follows the finger's movement) or a floating stick",
       "ja": {
-        "help": "移動方法: ドラッグ（自機が指の動きについてくる）またはフローティングスティック",
         "label": "移動方法",
         "summary": "指で自機を動かす方法",
+        "help": "移動方法: ドラッグ（自機が指の動きについてくる）またはフローティングスティック",
         "unit": "",
         "words": [
           {
-            "label": "ドラッグ",
-            "value": "drag"
+            "value": "drag",
+            "label": "ドラッグ"
           },
           {
-            "label": "フローティングスティック",
-            "value": "stick"
+            "value": "stick",
+            "label": "フローティングスティック"
           }
         ]
       },
@@ -1134,18 +2023,18 @@
         "android"
       ],
       "ru": {
-        "help": "移动方式：drag（自机跟随手指移动）或浮动摇杆",
-        "label": "移动方式",
-        "summary": "手指控制自机移动的方式",
+        "label": "Движение",
+        "summary": "Как палец перемещает игрока",
+        "help": "движение: drag (игрок следует за пальцем) или плавающий стик",
         "unit": "",
         "words": [
           {
-            "label": "拖动",
-            "value": "drag"
+            "value": "drag",
+            "label": "Перетаскивание"
           },
           {
-            "label": "浮动摇杆",
-            "value": "stick"
+            "value": "stick",
+            "label": "Плавающий стик"
           }
         ]
       },
@@ -1160,7 +2049,55 @@
           "label": "Floating stick",
           "value": "stick"
         }
-      ]
+      ],
+      "zh": {
+        "label": "移动方式",
+        "summary": "手指如何移动自机",
+        "help": "移动方式：拖动（自机跟随手指移动）或浮动摇杆",
+        "unit": "",
+        "words": [
+          {
+            "value": "drag",
+            "label": "拖动"
+          },
+          {
+            "value": "stick",
+            "label": "浮动摇杆"
+          }
+        ]
+      },
+      "es": {
+        "label": "Movimiento",
+        "summary": "cómo mueve el dedo al jugador",
+        "help": "movimiento: arrastrar (el jugador sigue el movimiento del dedo) o un joystick flotante",
+        "unit": "",
+        "words": [
+          {
+            "value": "drag",
+            "label": "Arrastrar"
+          },
+          {
+            "value": "stick",
+            "label": "Joystick flotante"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Modo de movimento",
+        "summary": "como o dedo move a nave",
+        "help": "modo de movimento: arrastar (a nave segue o dedo) ou joystick flutuante",
+        "unit": "",
+        "words": [
+          {
+            "value": "drag",
+            "label": "Arrastar"
+          },
+          {
+            "value": "stick",
+            "label": "Joystick flutuante"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -1168,18 +2105,18 @@
       "group": "common",
       "help": "right: Esc at the top right and the bomb bar on the left; left: Esc at the top left and the bomb bar on the right (for left-handed players)",
       "ja": {
-        "help": "右利き: Esc は右上、ボム帯は左側。左利き: Esc は左上、ボム帯は右側",
         "label": "利き手",
         "summary": "Esc ボタンとボム帯の位置",
+        "help": "右利き: Esc は右上、ボム帯は左側。左利き: Esc は左上、ボム帯は右側",
         "unit": "",
         "words": [
           {
-            "label": "右利き",
-            "value": "right"
+            "value": "right",
+            "label": "右利き"
           },
           {
-            "label": "左利き",
-            "value": "left"
+            "value": "left",
+            "label": "左利き"
           }
         ]
       },
@@ -1199,18 +2136,18 @@
         "android"
       ],
       "ru": {
-        "help": "右手：Esc 在右上，B 判定区在左侧黑边；左手：Esc 在左上，B 判定区在右侧黑边",
-        "label": "惯用手",
-        "summary": "Esc 按钮与 B 判定区的位置",
+        "label": "Ведущая рука",
+        "summary": "Сторона кнопки Esc и полосы Bomb",
+        "help": "right: Esc справа сверху, полоса Bomb слева; left: Esc слева сверху, полоса Bomb справа (для левшей)",
         "unit": "",
         "words": [
           {
-            "label": "右手",
-            "value": "right"
+            "value": "right",
+            "label": "Правша"
           },
           {
-            "label": "左手",
-            "value": "left"
+            "value": "left",
+            "label": "Левша"
           }
         ]
       },
@@ -1225,7 +2162,55 @@
           "label": "Left",
           "value": "left"
         }
-      ]
+      ],
+      "zh": {
+        "label": "惯用手",
+        "summary": "Esc 按钮与 B 判定区的位置",
+        "help": "右手：Esc 在右上，B 判定区在左侧黑边；左手：Esc 在左上，B 判定区在右侧黑边",
+        "unit": "",
+        "words": [
+          {
+            "value": "right",
+            "label": "右手"
+          },
+          {
+            "value": "left",
+            "label": "左手"
+          }
+        ]
+      },
+      "es": {
+        "label": "Mano dominante",
+        "summary": "lado del botón Esc y de la barra de bombas",
+        "help": "diestro: Esc arriba a la derecha y la barra de bombas a la izquierda; zurdo: Esc arriba a la izquierda y la barra de bombas a la derecha (para jugadores zurdos)",
+        "unit": "",
+        "words": [
+          {
+            "value": "right",
+            "label": "Diestro"
+          },
+          {
+            "value": "left",
+            "label": "Zurdo"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Mão dominante",
+        "summary": "posição do botão Esc e da área do botão B",
+        "help": "destro: Esc no canto superior direito e área do botão B na faixa preta à esquerda; canhoto: Esc no canto superior esquerdo e área do botão B na faixa preta à direita",
+        "unit": "",
+        "words": [
+          {
+            "value": "right",
+            "label": "Destro"
+          },
+          {
+            "value": "left",
+            "label": "Canhoto"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -1233,9 +2218,9 @@
       "group": "common",
       "help": "touch drag moves the player 1:1 with no per-frame speed limit; FOCUS no longer slows movement. Replays store the exact movement in a .rpyv file next to the .rpy",
       "ja": {
-        "help": "タッチドラッグを 1:1 で動かし、1 フレームの速度上限をなくします。FOCUS では減速しません。リプレイは .rpy の隣に .rpyv を保存します",
         "label": "チート移動",
         "summary": "速度上限なしのタッチドラッグ",
+        "help": "タッチドラッグを 1:1 で動かし、1 フレームの速度上限をなくします。FOCUS では減速しません。リプレイは .rpy の隣に .rpyv を保存します",
         "unit": "",
         "words": []
       },
@@ -1251,15 +2236,36 @@
         "android"
       ],
       "ru": {
-        "help": "触屏拖动 1:1 移动，不限制每帧速度；Focus 不再减速。回放会在 .rpy 旁保存 .rpyv 速度文件",
-        "label": "作弊移动",
-        "summary": "触屏拖动取消速度上限",
+        "label": "Движение с читом",
+        "summary": "Сенсорное перетаскивание без ограничения скорости",
+        "help": "сенсорное перетаскивание двигает игрока 1:1 без ограничения скорости за кадр; FOCUS больше не замедляет движение. Реплеи сохраняют точное движение в файл .rpyv рядом с .rpy",
         "unit": "",
         "words": []
       },
       "summary": "Touch drag without the speed cap",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "作弊移动",
+        "summary": "触屏拖动取消速度上限",
+        "help": "触屏拖动 1:1 移动，不限制每帧速度；Focus 不再减速。回放会在 .rpy 旁保存 .rpyv 速度文件",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Movimiento con trampa",
+        "summary": "arrastre táctil sin límite de velocidad",
+        "help": "el arrastre táctil mueve al jugador 1:1 sin límite de velocidad por fotograma; FOCUS ya no ralentiza el movimiento. Las repeticiones guardan el movimiento exacto en un archivo .rpyv junto al .rpy",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Movimento de cheat",
+        "summary": "arrastar na tela sem limite de velocidade",
+        "help": "arrastar na tela move 1:1, sem limite de velocidade por quadro; o Focus não desacelera mais. Os replays salvam um arquivo .rpyv ao lado do .rpy",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "player",
@@ -1267,9 +2273,9 @@
       "group": "touch",
       "help": "drag sensitivity in percent (100 = the player follows the finger 1:1 on the game picture)",
       "ja": {
-        "help": "ドラッグ感度（パーセント）。100 = ゲーム画面上で自機が指と 1:1 で動く",
         "label": "ドラッグ感度 %",
         "summary": "指の動きに対する自機の移動量",
+        "help": "ドラッグ感度（パーセント）。100 = ゲーム画面上で自機が指と 1:1 で動く",
         "unit": "%",
         "words": []
       },
@@ -1287,15 +2293,36 @@
         "android"
       ],
       "ru": {
-        "help": "拖动灵敏度（百分比，100 = 自机在游戏画面上与手指 1:1 移动）",
-        "label": "拖动灵敏度 %",
-        "summary": "手指移动时自机的位移量",
+        "label": "Чувствительность перетаскивания %",
+        "summary": "Насколько далеко игрок движется при движении пальца",
+        "help": "чувствительность перетаскивания в процентах (100 = игрок следует за пальцем 1:1 по игровому изображению)",
         "unit": "%",
         "words": []
       },
       "summary": "How far the player moves per finger move",
       "unit": "%",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "拖动灵敏度，%",
+        "summary": "手指移动时自机移动的幅度",
+        "help": "拖动灵敏度（百分比；100 = 自机按游戏画面与手指 1:1 移动）",
+        "unit": "%",
+        "words": []
+      },
+      "es": {
+        "label": "Sensibilidad al arrastre %",
+        "summary": "cuánto se mueve el jugador por cada movimiento del dedo",
+        "help": "sensibilidad al arrastre en porcentaje (100 = el jugador sigue el dedo 1:1 sobre la imagen del juego)",
+        "unit": "%",
+        "words": []
+      },
+      "pt": {
+        "label": "Sensibilidade ao arrastar, %",
+        "summary": "quanto a nave se move quando o dedo se move",
+        "help": "sensibilidade ao arrastar (porcentagem; 100 = a nave se move 1:1 com o dedo na tela do jogo)",
+        "unit": "%",
+        "words": []
+      }
     },
     {
       "audience": "player",
@@ -1303,18 +2330,18 @@
       "group": "touch",
       "help": "FOCUS button: held, or a toggle",
       "ja": {
-        "help": "低速（FOCUS）ボタン: 押している間だけ、または切り替え",
         "label": "低速ボタン",
         "summary": "押している間だけ低速か、タップで切り替えか",
+        "help": "低速（FOCUS）ボタン: 押している間だけ、または切り替え",
         "unit": "",
         "words": [
           {
-            "label": "押している間",
-            "value": "hold"
+            "value": "hold",
+            "label": "押している間"
           },
           {
-            "label": "切り替え",
-            "value": "toggle"
+            "value": "toggle",
+            "label": "切り替え"
           }
         ]
       },
@@ -1334,18 +2361,18 @@
         "android"
       ],
       "ru": {
-        "help": "FOCUS（低速）按钮：按住生效，或点击切换",
-        "label": "低速按钮",
-        "summary": "按住按钮或点击切换低速",
+        "label": "Кнопка фокуса",
+        "summary": "Удерживать кнопку или переключать фокус нажатием",
+        "help": "кнопка FOCUS: удержание или переключение",
         "unit": "",
         "words": [
           {
-            "label": "按住",
-            "value": "hold"
+            "value": "hold",
+            "label": "Удержание"
           },
           {
-            "label": "切换",
-            "value": "toggle"
+            "value": "toggle",
+            "label": "Переключение"
           }
         ]
       },
@@ -1360,7 +2387,55 @@
           "label": "Toggle",
           "value": "toggle"
         }
-      ]
+      ],
+      "zh": {
+        "label": "低速按钮",
+        "summary": "按住按钮或点按切换",
+        "help": "低速按钮：按住或切换",
+        "unit": "",
+        "words": [
+          {
+            "value": "hold",
+            "label": "按住"
+          },
+          {
+            "value": "toggle",
+            "label": "切换"
+          }
+        ]
+      },
+      "es": {
+        "label": "Botón de enfoque",
+        "summary": "mantener el botón o tocar para cambiar el enfoque",
+        "help": "botón FOCUS: mantener pulsado o alternar",
+        "unit": "",
+        "words": [
+          {
+            "value": "hold",
+            "label": "Mantener pulsado"
+          },
+          {
+            "value": "toggle",
+            "label": "Alternar"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Botão de foco",
+        "summary": "segurar o botão ou tocar para alternar",
+        "help": "botão de foco: segurar ou alternar",
+        "unit": "",
+        "words": [
+          {
+            "value": "hold",
+            "label": "Segurar"
+          },
+          {
+            "value": "toggle",
+            "label": "Alternar"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -1368,9 +2443,9 @@
       "group": "touch",
       "help": "auto-fire at start (in play only; the AUTO button toggles it)",
       "ja": {
-        "help": "開始時にオートショットを有効にする（プレイ中のみ。AUTO ボタンで切り替え）",
         "label": "オートショット",
         "summary": "ボタンを押さなくてもショットを撃つ",
+        "help": "開始時にオートショットを有効にする（プレイ中のみ。AUTO ボタンで切り替え）",
         "unit": "",
         "words": []
       },
@@ -1386,15 +2461,36 @@
         "android"
       ],
       "ru": {
-        "help": "开始时自动射击（仅在游戏中生效；AUTO 按钮可切换）",
-        "label": "自动射击",
-        "summary": "无需按住按钮即可射击",
+        "label": "Автострельба",
+        "summary": "Стрелять, не удерживая кнопку",
+        "help": "автострельба при старте (только в игре; кнопка AUTO переключает её)",
         "unit": "",
         "words": []
       },
       "summary": "Shoot without holding a button",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "自动射击",
+        "summary": "无需按键即可射击",
+        "help": "启动时自动射击（仅限游戏内；「自动」按钮可切换）",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Disparo automático",
+        "summary": "disparar sin mantener un botón",
+        "help": "disparo automático al empezar (solo en partida; el botón AUTO lo alterna)",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Tiro automático",
+        "summary": "atirar sem precisar apertar um botão",
+        "help": "ativar o tiro automático ao iniciar (somente no jogo; o botão AUTO alterna)",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "player",
@@ -1402,9 +2498,9 @@
       "group": "touch",
       "help": "overlay opacity in percent",
       "ja": {
-        "help": "オーバーレイの不透明度（パーセント）",
         "label": "オーバーレイの不透明度 %",
         "summary": "画面上ボタンの見えやすさ",
+        "help": "オーバーレイの不透明度（パーセント）",
         "unit": "%",
         "words": []
       },
@@ -1422,15 +2518,36 @@
         "android"
       ],
       "ru": {
-        "help": "触屏按键的不透明度（百分比）",
-        "label": "按键不透明度 %",
-        "summary": "屏幕按键的可见程度",
+        "label": "Прозрачность оверлея %",
+        "summary": "Насколько заметны экранные кнопки",
+        "help": "прозрачность оверлея в процентах",
         "unit": "%",
         "words": []
       },
       "summary": "How visible the on-screen buttons are",
       "unit": "%",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "按钮不透明度，%",
+        "summary": "屏幕按钮的明显程度",
+        "help": "触控按钮的不透明度（百分比）",
+        "unit": "%",
+        "words": []
+      },
+      "es": {
+        "label": "Opacidad de la superposición %",
+        "summary": "lo visibles que son los botones en pantalla",
+        "help": "opacidad de la superposición en porcentaje",
+        "unit": "%",
+        "words": []
+      },
+      "pt": {
+        "label": "Opacidade dos botões, %",
+        "summary": "o quanto os botões da tela aparecem",
+        "help": "opacidade dos botões de toque (porcentagem)",
+        "unit": "%",
+        "words": []
+      }
     },
     {
       "audience": "player",
@@ -1438,14 +2555,14 @@
       "group": "touch",
       "help": "overlay layout per orientation (empty = default; written by the layout editor)",
       "ja": {
-        "help": "画面の向きごとのオーバーレイ配置（空 = 初期配置。レイアウトエディタが書き込みます）",
         "label": "オーバーレイの配置",
         "summary": "レイアウトエディタで決めたボタン位置",
+        "help": "画面の向きごとのオーバーレイ配置（空 = 初期配置。レイアウトエディタが書き込みます）",
         "unit": "",
         "words": [
           {
-            "label": "初期設定",
-            "value": ""
+            "value": "",
+            "label": "初期設定"
           }
         ]
       },
@@ -1458,14 +2575,14 @@
       "persist": true,
       "platforms": [],
       "ru": {
-        "help": "各屏幕方向下的按键布局（留空 = 默认布局；由布局编辑器写入）",
-        "label": "按键布局",
-        "summary": "由布局编辑器设定的按键位置",
+        "label": "Раскладка оверлея",
+        "summary": "Положение кнопок из редактора раскладки",
+        "help": "раскладка оверлея для каждой ориентации (пусто = по умолчанию; записывается редактором раскладки)",
         "unit": "",
         "words": [
           {
-            "label": "默认",
-            "value": ""
+            "value": "",
+            "label": "По умолчанию"
           }
         ]
       },
@@ -1476,7 +2593,43 @@
           "label": "Default",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "按钮布局",
+        "summary": "布局编辑器中的按钮位置",
+        "help": "各屏幕方向下的按钮布局（留空 = 默认；由布局编辑器写入）",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "默认"
+          }
+        ]
+      },
+      "es": {
+        "label": "Disposición de la superposición",
+        "summary": "posiciones de los botones del editor de disposición",
+        "help": "disposición de la superposición según la orientación (vacío = la de fábrica; la escribe el editor de disposición)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Predeterminada"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Layout dos botões",
+        "summary": "posições dos botões no editor de layout",
+        "help": "layout dos botões em cada orientação de tela (vazio = padrão; gravado pelo editor de layout)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Padrão"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -1484,14 +2637,14 @@
       "group": "game_data",
       "help": "where score.dat and replays are saved (default: the port config dir)",
       "ja": {
-        "help": "score.dat とリプレイの保存先（初期値: 移植版の設定フォルダ）",
         "label": "セーブフォルダ",
         "summary": "スコアとリプレイの保存先",
+        "help": "score.dat とリプレイの保存先（初期値: 移植版の設定フォルダ）",
         "unit": "",
         "words": [
           {
-            "label": "初期設定",
-            "value": ""
+            "value": "",
+            "label": "初期設定"
           }
         ]
       },
@@ -1505,14 +2658,14 @@
         "desktop"
       ],
       "ru": {
-        "help": "score.dat 和录像的保存位置（默认：移植版配置目录）",
-        "label": "存档文件夹",
-        "summary": "分数和录像的保存位置",
+        "label": "Папка сохранений",
+        "summary": "Куда сохраняются результаты и реплеи",
+        "help": "куда сохраняются score.dat и реплеи (по умолчанию: папка настроек порта)",
         "unit": "",
         "words": [
           {
-            "label": "默认",
-            "value": ""
+            "value": "",
+            "label": "По умолчанию"
           }
         ]
       },
@@ -1523,7 +2676,43 @@
           "label": "Default",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "存档文件夹",
+        "summary": "分数和回放的保存位置",
+        "help": "score.dat 和回放的保存位置（默认：移植设置文件夹）",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "默认"
+          }
+        ]
+      },
+      "es": {
+        "label": "Carpeta de guardado",
+        "summary": "dónde se guardan las puntuaciones y las repeticiones",
+        "help": "dónde se guardan score.dat y las repeticiones (de forma predeterminada: la carpeta de configuración del port)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Predeterminada"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Pasta de dados salvos",
+        "summary": "onde as pontuações e os replays são salvos",
+        "help": "onde score.dat e os replays são salvos (padrão: pasta de configurações do porte)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Padrão"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -1531,14 +2720,14 @@
       "group": "game_data",
       "help": "Japanese font for dialogue text (native)",
       "ja": {
-        "help": "会話テキスト用の日本語フォント（ネイティブ版）",
         "label": "会話フォント",
         "summary": "会話テキスト用の日本語フォント",
+        "help": "会話テキスト用の日本語フォント（ネイティブ版）",
         "unit": "",
         "words": [
           {
-            "label": "初期設定",
-            "value": ""
+            "value": "",
+            "label": "初期設定"
           }
         ]
       },
@@ -1552,14 +2741,14 @@
         "desktop"
       ],
       "ru": {
-        "help": "用于对话文本的日文字体（原生版）",
-        "label": "对话字体",
-        "summary": "对话文本使用的日文字体",
+        "label": "Шрифт диалогов",
+        "summary": "Японский шрифт для текста диалогов",
+        "help": "японский шрифт для текста диалогов (нативная версия)",
         "unit": "",
         "words": [
           {
-            "label": "默认",
-            "value": ""
+            "value": "",
+            "label": "По умолчанию"
           }
         ]
       },
@@ -1570,7 +2759,43 @@
           "label": "Default",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "对话字体",
+        "summary": "对话文本使用的日文字体",
+        "help": "对话文本使用的日文字体（原生版本）",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "默认"
+          }
+        ]
+      },
+      "es": {
+        "label": "Fuente de los diálogos",
+        "summary": "fuente japonesa para el texto de los diálogos",
+        "help": "fuente japonesa para el texto de los diálogos (nativo)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Predeterminada"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Fonte dos diálogos",
+        "summary": "fonte japonesa usada no texto dos diálogos",
+        "help": "fonte japonesa usada no texto dos diálogos (versão nativa)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Padrão"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -1578,14 +2803,14 @@
       "group": "tools",
       "help": "presentation pack to mount: a folder or .zip, or a pack id in <game folder>/packs or <config folder>/packs; empty = the pack of the game text language (texts, fonts, images only)",
       "ja": {
-        "help": "読み込む表示パック：フォルダか .zip、または <ゲームフォルダ>/packs か <設定フォルダ>/packs 内のパック ID。空欄 = ゲームテキストの言語のパック（テキスト・フォント・画像のみ）",
         "label": "表示パック",
         "summary": "翻訳パックのフォルダまたは zip",
+        "help": "読み込む表示パック：フォルダか .zip、または <ゲームフォルダ>/packs か <設定フォルダ>/packs 内のパック ID。空欄 = ゲームテキストの言語のパック（テキスト・フォント・画像のみ）",
         "unit": "",
         "words": [
           {
-            "label": "ゲームテキストの言語",
-            "value": ""
+            "value": "",
+            "label": "ゲームテキストの言語"
           }
         ]
       },
@@ -1599,14 +2824,14 @@
         "desktop"
       ],
       "ru": {
-        "help": "要加载的显示资源包：文件夹或 .zip，或 <游戏文件夹>/packs、<配置文件夹>/packs 中的资源包 ID；留空 = 与游戏文本语言对应的资源包（仅含文本、字体和图片）",
-        "label": "显示资源包",
-        "summary": "翻译资源包的文件夹或 zip",
+        "label": "Пакет оформления",
+        "summary": "Папка или zip пакета перевода",
+        "help": "подключаемый пакет оформления: папка или .zip, либо ID пакета в <папка игры>/packs или <папка настроек>/packs; пусто = пакет языка текста игры (только тексты, шрифты и изображения)",
         "unit": "",
         "words": [
           {
-            "label": "跟随游戏文本语言",
-            "value": ""
+            "value": "",
+            "label": "По языку текста игры"
           }
         ]
       },
@@ -1617,7 +2842,43 @@
           "label": "By game text language",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "外观包",
+        "summary": "翻译包的文件夹或 zip",
+        "help": "外观包：文件夹或 .zip，也可以是 <游戏文件夹>/packs 或 <设置文件夹>/packs 中的包 ID；留空 = 游戏文本语言对应的包（仅文本、字体和图片）",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "按游戏文本语言"
+          }
+        ]
+      },
+      "es": {
+        "label": "Paquete visual",
+        "summary": "carpeta o zip de un paquete de traducción",
+        "help": "paquete visual que montar: una carpeta o un .zip, o el ID de un paquete en <carpeta del juego>/packs o <carpeta de configuración>/packs; vacío = el paquete del idioma del texto del juego (solo textos, fuentes e imágenes)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Según el idioma del texto del juego"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Pacote visual",
+        "summary": "pasta ou zip de um pacote de tradução",
+        "help": "pacote visual: uma pasta ou .zip, ou o ID de um pacote em <pasta do jogo>/packs ou <pasta de configurações>/packs; vazio = o pacote do idioma do texto do jogo (apenas texto, fontes e imagens)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Pelo idioma do texto do jogo"
+          }
+        ]
+      }
     },
     {
       "audience": "player",
@@ -1625,14 +2886,14 @@
       "group": "game_data",
       "help": "General MIDI SoundFont (.sf2) for music mode MIDI (native; default: system soundfonts dirs)",
       "ja": {
-        "help": "音楽を MIDI にしたときに使う General MIDI サウンドフォント (.sf2)（ネイティブ版。初期値: システムのサウンドフォントフォルダ）",
         "label": "MIDI サウンドフォント",
         "summary": "MIDI 音楽用のサウンドフォント",
+        "help": "音楽を MIDI にしたときに使う General MIDI サウンドフォント (.sf2)（ネイティブ版。初期値: システムのサウンドフォントフォルダ）",
         "unit": "",
         "words": [
           {
-            "label": "初期設定",
-            "value": ""
+            "value": "",
+            "label": "初期設定"
           }
         ]
       },
@@ -1646,14 +2907,14 @@
         "desktop"
       ],
       "ru": {
-        "help": "音乐以 MIDI 模式播放时使用的 General MIDI 音色库（.sf2）（原生版；默认：系统音色库目录）",
-        "label": "MIDI 音色库",
-        "summary": "MIDI 音乐使用的音色库",
+        "label": "MIDI SoundFont",
+        "summary": "SoundFont для музыки MIDI",
+        "help": "General MIDI SoundFont (.sf2) для режима MIDI в музыке (нативная версия; по умолчанию: системные папки SoundFont)",
         "unit": "",
         "words": [
           {
-            "label": "默认",
-            "value": ""
+            "value": "",
+            "label": "По умолчанию"
           }
         ]
       },
@@ -1664,7 +2925,43 @@
           "label": "Default",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "MIDI SoundFont",
+        "summary": "MIDI 音乐使用的 SoundFont",
+        "help": "用于 MIDI 模式音乐的 General MIDI SoundFont（.sf2）（原生版本；默认：系统 SoundFont 文件夹）",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "默认"
+          }
+        ]
+      },
+      "es": {
+        "label": "SoundFont de MIDI",
+        "summary": "SoundFont para la música MIDI",
+        "help": "SoundFont General MIDI (.sf2) para la música en modo MIDI (nativo; de forma predeterminada: los directorios de soundfonts del sistema)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Predeterminado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "SoundFont MIDI",
+        "summary": "SoundFont usado pela música MIDI",
+        "help": "SoundFont General MIDI (.sf2) usado quando a música toca em MIDI (versão nativa; padrão: pasta de SoundFonts do sistema)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Padrão"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -1672,14 +2969,14 @@
       "group": "start_game",
       "help": "fixed boot RNG seed (0-65535)",
       "ja": {
-        "help": "起動時の乱数シードを固定する (0-65535)",
         "label": "乱数シード",
         "summary": "起動時の乱数シードを固定",
+        "help": "起動時の乱数シードを固定する (0-65535)",
         "unit": "",
         "words": [
           {
-            "label": "ランダム",
-            "value": ""
+            "value": "",
+            "label": "ランダム"
           }
         ]
       },
@@ -1697,14 +2994,14 @@
         "android"
       ],
       "ru": {
-        "help": "固定启动时的随机数种子 (0-65535)",
-        "label": "随机种子",
-        "summary": "固定启动时的随机种子",
+        "label": "Сид ГПСЧ",
+        "summary": "Фиксированный сид случайных чисел при запуске",
+        "help": "фиксированный сид ГПСЧ при запуске (0-65535)",
         "unit": "",
         "words": [
           {
-            "label": "随机",
-            "value": ""
+            "value": "",
+            "label": "Случайный"
           }
         ]
       },
@@ -1715,7 +3012,43 @@
           "label": "Random",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "随机数种子",
+        "summary": "启动时固定的随机数种子",
+        "help": "启动时固定的随机数种子（0-65535）",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "随机"
+          }
+        ]
+      },
+      "es": {
+        "label": "Semilla aleatoria",
+        "summary": "semilla aleatoria fija al iniciar",
+        "help": "semilla aleatoria fija al iniciar (0-65535)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Aleatoria"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Semente aleatória",
+        "summary": "semente de números aleatórios fixa na inicialização",
+        "help": "semente de números aleatórios fixada na inicialização (0-65535)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Aleatória"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -1723,50 +3056,50 @@
       "group": "start_game",
       "help": "start a game at that stage (also stageN[.std], idx:N)",
       "ja": {
-        "help": "そのステージからゲームを開始（stageN[.std]、idx:N も可）",
         "label": "開始ステージ",
         "summary": "メニューを飛ばしてステージから開始",
+        "help": "そのステージからゲームを開始（stageN[.std]、idx:N も可）",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           },
           {
-            "label": "Stage 1",
-            "value": "1"
+            "value": "1",
+            "label": "Stage 1"
           },
           {
-            "label": "Stage 2",
-            "value": "2"
+            "value": "2",
+            "label": "Stage 2"
           },
           {
-            "label": "Stage 3",
-            "value": "3"
+            "value": "3",
+            "label": "Stage 3"
           },
           {
-            "label": "Stage 4A",
-            "value": "4a"
+            "value": "4a",
+            "label": "Stage 4A"
           },
           {
-            "label": "Stage 4B",
-            "value": "4b"
+            "value": "4b",
+            "label": "Stage 4B"
           },
           {
-            "label": "Stage 5",
-            "value": "5"
+            "value": "5",
+            "label": "Stage 5"
           },
           {
-            "label": "Final A",
-            "value": "6a"
+            "value": "6a",
+            "label": "Final A"
           },
           {
-            "label": "Final B",
-            "value": "6b"
+            "value": "6b",
+            "label": "Final B"
           },
           {
-            "label": "Extra",
-            "value": "ex"
+            "value": "ex",
+            "label": "Extra"
           }
         ]
       },
@@ -1793,50 +3126,50 @@
         "android"
       ],
       "ru": {
-        "help": "从该关卡开始游戏（也可用 stageN[.std]、idx:N）",
-        "label": "起始关卡",
-        "summary": "跳过菜单，直接从关卡开始",
+        "label": "Старт с уровня",
+        "summary": "Пропустить меню и начать с уровня",
+        "help": "начать игру с этого уровня (также stageN[.std], idx:N)",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           },
           {
-            "label": "第 1 关",
-            "value": "1"
+            "value": "1",
+            "label": "Уровень 1"
           },
           {
-            "label": "第 2 关",
-            "value": "2"
+            "value": "2",
+            "label": "Уровень 2"
           },
           {
-            "label": "第 3 关",
-            "value": "3"
+            "value": "3",
+            "label": "Уровень 3"
           },
           {
-            "label": "第 4A 关",
-            "value": "4a"
+            "value": "4a",
+            "label": "Уровень 4A"
           },
           {
-            "label": "第 4B 关",
-            "value": "4b"
+            "value": "4b",
+            "label": "Уровень 4B"
           },
           {
-            "label": "第 5 关",
-            "value": "5"
+            "value": "5",
+            "label": "Уровень 5"
           },
           {
-            "label": "最终 A",
-            "value": "6a"
+            "value": "6a",
+            "label": "Финал A"
           },
           {
-            "label": "最终 B",
-            "value": "6b"
+            "value": "6b",
+            "label": "Финал B"
           },
           {
-            "label": "Extra",
-            "value": "ex"
+            "value": "ex",
+            "label": "Extra"
           }
         ]
       },
@@ -1883,7 +3216,151 @@
           "label": "Extra",
           "value": "ex"
         }
-      ]
+      ],
+      "zh": {
+        "label": "从关卡开始",
+        "summary": "跳过菜单，从指定关卡开始",
+        "help": "从该关卡开始游戏（也可用 stageN[.std]、idx:N）",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          },
+          {
+            "value": "1",
+            "label": "关卡 1"
+          },
+          {
+            "value": "2",
+            "label": "关卡 2"
+          },
+          {
+            "value": "3",
+            "label": "关卡 3"
+          },
+          {
+            "value": "4a",
+            "label": "关卡 4A"
+          },
+          {
+            "value": "4b",
+            "label": "关卡 4B"
+          },
+          {
+            "value": "5",
+            "label": "关卡 5"
+          },
+          {
+            "value": "6a",
+            "label": "最终关 A"
+          },
+          {
+            "value": "6b",
+            "label": "最终关 B"
+          },
+          {
+            "value": "ex",
+            "label": "Extra"
+          }
+        ]
+      },
+      "es": {
+        "label": "Empezar en una fase",
+        "summary": "saltar los menús y empezar en una fase",
+        "help": "empezar una partida en esa fase (también stageN[.std], idx:N)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          },
+          {
+            "value": "1",
+            "label": "Fase 1"
+          },
+          {
+            "value": "2",
+            "label": "Fase 2"
+          },
+          {
+            "value": "3",
+            "label": "Fase 3"
+          },
+          {
+            "value": "4a",
+            "label": "Fase 4A"
+          },
+          {
+            "value": "4b",
+            "label": "Fase 4B"
+          },
+          {
+            "value": "5",
+            "label": "Fase 5"
+          },
+          {
+            "value": "6a",
+            "label": "Final A"
+          },
+          {
+            "value": "6b",
+            "label": "Final B"
+          },
+          {
+            "value": "ex",
+            "label": "Extra"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Começar na fase",
+        "summary": "pular o menu e começar na fase indicada",
+        "help": "começar o jogo nessa fase (também aceita stageN[.std], idx:N)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          },
+          {
+            "value": "1",
+            "label": "Fase 1"
+          },
+          {
+            "value": "2",
+            "label": "Fase 2"
+          },
+          {
+            "value": "3",
+            "label": "Fase 3"
+          },
+          {
+            "value": "4a",
+            "label": "Fase 4A"
+          },
+          {
+            "value": "4b",
+            "label": "Fase 4B"
+          },
+          {
+            "value": "5",
+            "label": "Fase 5"
+          },
+          {
+            "value": "6a",
+            "label": "Fase final A"
+          },
+          {
+            "value": "6b",
+            "label": "Fase final B"
+          },
+          {
+            "value": "ex",
+            "label": "Extra"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -1891,14 +3368,14 @@
       "group": "start_game",
       "help": "fast-forward the stage n frames on its first calc",
       "ja": {
-        "help": "最初の処理でステージを n フレーム早送りする",
         "label": "ステージ開始フレーム",
         "summary": "ステージの途中まで早送り",
+        "help": "最初の処理でステージを n フレーム早送りする",
         "unit": " フレーム",
         "words": [
           {
-            "label": "オフ",
-            "value": "0"
+            "value": "0",
+            "label": "オフ"
           }
         ]
       },
@@ -1916,14 +3393,14 @@
         "android"
       ],
       "ru": {
-        "help": "在首次计算时将关卡快进 n 帧",
-        "label": "关卡起始帧",
-        "summary": "快进到关卡中途",
-        "unit": " 帧",
+        "label": "Начальный кадр уровня",
+        "summary": "Перемотать вперёд внутри уровня",
+        "help": "при первом расчёте промотать уровень на n кадров вперёд",
+        "unit": " кадров",
         "words": [
           {
-            "label": "关闭",
-            "value": "0"
+            "value": "0",
+            "label": "Выкл."
           }
         ]
       },
@@ -1934,7 +3411,43 @@
           "label": "Off",
           "value": "0"
         }
-      ]
+      ],
+      "zh": {
+        "label": "关卡起始帧",
+        "summary": "将关卡快进",
+        "help": "首次计算时将关卡快进 n 帧",
+        "unit": " 帧",
+        "words": [
+          {
+            "value": "0",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Fotograma inicial de la fase",
+        "summary": "avanzar rápidamente dentro de la fase",
+        "help": "avanzar la fase n fotogramas en su primer cálculo",
+        "unit": " fotogramas",
+        "words": [
+          {
+            "value": "0",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Quadro inicial da fase",
+        "summary": "avançar a fase",
+        "help": "avançar a fase em n quadros no primeiro cálculo",
+        "unit": " quadros",
+        "words": [
+          {
+            "value": "0",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -1942,62 +3455,62 @@
       "group": "start_game",
       "help": "shot type 0-11 or a name (reimu&yukari, ry, marisa, ...) for --stage/--ending",
       "ja": {
-        "help": "--stage/--ending で使う自機: 0-11 または名前（reimu&yukari、ry、marisa など）",
         "label": "自機",
         "summary": "ステージやエンディングを直接始めるときの自機",
+        "help": "--stage/--ending で使う自機: 0-11 または名前（reimu&yukari、ry、marisa など）",
         "unit": "",
         "words": [
           {
-            "label": "初期設定",
-            "value": ""
+            "value": "",
+            "label": "初期設定"
           },
           {
-            "label": "霊夢＆紫（幻想の結界チーム）",
-            "value": "reimu&yukari"
+            "value": "reimu&yukari",
+            "label": "霊夢＆紫（幻想の結界チーム）"
           },
           {
-            "label": "魔理沙＆アリス（禁呪の詠唱チーム）",
-            "value": "marisa&alice"
+            "value": "marisa&alice",
+            "label": "魔理沙＆アリス（禁呪の詠唱チーム）"
           },
           {
-            "label": "咲夜＆レミリア（夢幻の紅魔チーム）",
-            "value": "sakuya&remilia"
+            "value": "sakuya&remilia",
+            "label": "咲夜＆レミリア（夢幻の紅魔チーム）"
           },
           {
-            "label": "妖夢＆幽々子（幽冥の住人チーム）",
-            "value": "youmu&yuyuko"
+            "value": "youmu&yuyuko",
+            "label": "妖夢＆幽々子（幽冥の住人チーム）"
           },
           {
-            "label": "博麗 霊夢",
-            "value": "reimu"
+            "value": "reimu",
+            "label": "博麗 霊夢"
           },
           {
-            "label": "八雲 紫",
-            "value": "yukari"
+            "value": "yukari",
+            "label": "八雲 紫"
           },
           {
-            "label": "霧雨 魔理沙",
-            "value": "marisa"
+            "value": "marisa",
+            "label": "霧雨 魔理沙"
           },
           {
-            "label": "アリス・マーガトロイド",
-            "value": "alice"
+            "value": "alice",
+            "label": "アリス・マーガトロイド"
           },
           {
-            "label": "十六夜 咲夜",
-            "value": "sakuya"
+            "value": "sakuya",
+            "label": "十六夜 咲夜"
           },
           {
-            "label": "レミリア・スカーレット",
-            "value": "remilia"
+            "value": "remilia",
+            "label": "レミリア・スカーレット"
           },
           {
-            "label": "魂魄 妖夢",
-            "value": "youmu"
+            "value": "youmu",
+            "label": "魂魄 妖夢"
           },
           {
-            "label": "西行寺 幽々子",
-            "value": "yuyuko"
+            "value": "yuyuko",
+            "label": "西行寺 幽々子"
           }
         ]
       },
@@ -2027,62 +3540,62 @@
         "android"
       ],
       "ru": {
-        "help": "--stage/--ending 使用的自机组合：0-11 或名称（reimu&yukari、ry、marisa 等）",
-        "label": "自机组合",
-        "summary": "直接开始关卡或结局时使用的自机组合",
+        "label": "Тип стрельбы",
+        "summary": "Тип стрельбы при прямом запуске уровня или концовки",
+        "help": "тип стрельбы 0-11 или имя (reimu&yukari, ry, marisa, ...) для --stage/--ending",
         "unit": "",
         "words": [
           {
-            "label": "默认",
-            "value": ""
+            "value": "",
+            "label": "По умолчанию"
           },
           {
-            "label": "灵梦＆紫",
-            "value": "reimu&yukari"
+            "value": "reimu&yukari",
+            "label": "Рэйму и Юкари"
           },
           {
-            "label": "魔理沙＆爱丽丝",
-            "value": "marisa&alice"
+            "value": "marisa&alice",
+            "label": "Мариса и Алиса"
           },
           {
-            "label": "咲夜＆蕾米莉亚",
-            "value": "sakuya&remilia"
+            "value": "sakuya&remilia",
+            "label": "Сакуя и Ремилия"
           },
           {
-            "label": "妖梦＆幽幽子",
-            "value": "youmu&yuyuko"
+            "value": "youmu&yuyuko",
+            "label": "Ёму и Ююко"
           },
           {
-            "label": "灵梦",
-            "value": "reimu"
+            "value": "reimu",
+            "label": "Рэйму"
           },
           {
-            "label": "紫",
-            "value": "yukari"
+            "value": "yukari",
+            "label": "Юкари"
           },
           {
-            "label": "魔理沙",
-            "value": "marisa"
+            "value": "marisa",
+            "label": "Мариса"
           },
           {
-            "label": "爱丽丝",
-            "value": "alice"
+            "value": "alice",
+            "label": "Алиса"
           },
           {
-            "label": "咲夜",
-            "value": "sakuya"
+            "value": "sakuya",
+            "label": "Сакуя"
           },
           {
-            "label": "蕾米莉亚",
-            "value": "remilia"
+            "value": "remilia",
+            "label": "Ремилия"
           },
           {
-            "label": "妖梦",
-            "value": "youmu"
+            "value": "youmu",
+            "label": "Ёму"
           },
           {
-            "label": "幽幽子",
-            "value": "yuyuko"
+            "value": "yuyuko",
+            "label": "Ююко"
           }
         ]
       },
@@ -2141,7 +3654,187 @@
           "label": "Yuyuko",
           "value": "yuyuko"
         }
-      ]
+      ],
+      "zh": {
+        "label": "射击类型",
+        "summary": "直接开始关卡或结局时使用的自机",
+        "help": "用于 --stage/--ending 的射击类型：0-11 或名称（reimu&yukari、ry、marisa、...）",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "默认"
+          },
+          {
+            "value": "reimu&yukari",
+            "label": "灵梦与紫"
+          },
+          {
+            "value": "marisa&alice",
+            "label": "魔理沙与爱丽丝"
+          },
+          {
+            "value": "sakuya&remilia",
+            "label": "咲夜与蕾米莉亚"
+          },
+          {
+            "value": "youmu&yuyuko",
+            "label": "妖梦与幽幽子"
+          },
+          {
+            "value": "reimu",
+            "label": "灵梦"
+          },
+          {
+            "value": "yukari",
+            "label": "紫"
+          },
+          {
+            "value": "marisa",
+            "label": "魔理沙"
+          },
+          {
+            "value": "alice",
+            "label": "爱丽丝"
+          },
+          {
+            "value": "sakuya",
+            "label": "咲夜"
+          },
+          {
+            "value": "remilia",
+            "label": "蕾米莉亚"
+          },
+          {
+            "value": "youmu",
+            "label": "妖梦"
+          },
+          {
+            "value": "yuyuko",
+            "label": "幽幽子"
+          }
+        ]
+      },
+      "es": {
+        "label": "Tipo de disparo",
+        "summary": "tipo de disparo para empezar directamente una fase o un final",
+        "help": "tipo de disparo 0-11 o un nombre (reimu&yukari, ry, marisa, ...) para --stage/--ending",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Predeterminado"
+          },
+          {
+            "value": "reimu&yukari",
+            "label": "Reimu y Yukari"
+          },
+          {
+            "value": "marisa&alice",
+            "label": "Marisa y Alice"
+          },
+          {
+            "value": "sakuya&remilia",
+            "label": "Sakuya y Remilia"
+          },
+          {
+            "value": "youmu&yuyuko",
+            "label": "Youmu y Yuyuko"
+          },
+          {
+            "value": "reimu",
+            "label": "Reimu"
+          },
+          {
+            "value": "yukari",
+            "label": "Yukari"
+          },
+          {
+            "value": "marisa",
+            "label": "Marisa"
+          },
+          {
+            "value": "alice",
+            "label": "Alice"
+          },
+          {
+            "value": "sakuya",
+            "label": "Sakuya"
+          },
+          {
+            "value": "remilia",
+            "label": "Remilia"
+          },
+          {
+            "value": "youmu",
+            "label": "Youmu"
+          },
+          {
+            "value": "yuyuko",
+            "label": "Yuyuko"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Tipo de tiro",
+        "summary": "nave usada ao começar direto numa fase ou num final",
+        "help": "tipo de tiro para --stage/--ending: 0-11 ou o nome (reimu&yukari, ry, marisa, ...)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Padrão"
+          },
+          {
+            "value": "reimu&yukari",
+            "label": "Reimu e Yukari"
+          },
+          {
+            "value": "marisa&alice",
+            "label": "Marisa e Alice"
+          },
+          {
+            "value": "sakuya&remilia",
+            "label": "Sakuya e Remilia"
+          },
+          {
+            "value": "youmu&yuyuko",
+            "label": "Youmu e Yuyuko"
+          },
+          {
+            "value": "reimu",
+            "label": "Reimu"
+          },
+          {
+            "value": "yukari",
+            "label": "Yukari"
+          },
+          {
+            "value": "marisa",
+            "label": "Marisa"
+          },
+          {
+            "value": "alice",
+            "label": "Alice"
+          },
+          {
+            "value": "sakuya",
+            "label": "Sakuya"
+          },
+          {
+            "value": "remilia",
+            "label": "Remilia"
+          },
+          {
+            "value": "youmu",
+            "label": "Youmu"
+          },
+          {
+            "value": "yuyuko",
+            "label": "Yuyuko"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -2149,34 +3842,34 @@
       "group": "start_game",
       "help": "difficulty for --stage/--ending (also e/n/h/l/x, 0-4)",
       "ja": {
-        "help": "--stage/--ending の難易度（e/n/h/l/x、0-4 も可）",
         "label": "難易度",
         "summary": "ステージやエンディングを直接始めるときの難易度",
+        "help": "--stage/--ending の難易度（e/n/h/l/x、0-4 も可）",
         "unit": "",
         "words": [
           {
-            "label": "初期設定",
-            "value": ""
+            "value": "",
+            "label": "初期設定"
           },
           {
-            "label": "Easy",
-            "value": "easy"
+            "value": "easy",
+            "label": "Easy"
           },
           {
-            "label": "Normal",
-            "value": "normal"
+            "value": "normal",
+            "label": "Normal"
           },
           {
-            "label": "Hard",
-            "value": "hard"
+            "value": "hard",
+            "label": "Hard"
           },
           {
-            "label": "Lunatic",
-            "value": "lunatic"
+            "value": "lunatic",
+            "label": "Lunatic"
           },
           {
-            "label": "Extra",
-            "value": "extra"
+            "value": "extra",
+            "label": "Extra"
           }
         ]
       },
@@ -2199,34 +3892,34 @@
         "android"
       ],
       "ru": {
-        "help": "--stage/--ending 的难度（也可用 e/n/h/l/x、0-4）",
-        "label": "难度",
-        "summary": "直接开始关卡或结局时的难度",
+        "label": "Сложность",
+        "summary": "Сложность при прямом запуске уровня или концовки",
+        "help": "сложность для --stage/--ending (также e/n/h/l/x, 0-4)",
         "unit": "",
         "words": [
           {
-            "label": "默认",
-            "value": ""
+            "value": "",
+            "label": "По умолчанию"
           },
           {
-            "label": "简单",
-            "value": "easy"
+            "value": "easy",
+            "label": "Easy"
           },
           {
-            "label": "普通",
-            "value": "normal"
+            "value": "normal",
+            "label": "Normal"
           },
           {
-            "label": "困难",
-            "value": "hard"
+            "value": "hard",
+            "label": "Hard"
           },
           {
-            "label": "狂气",
-            "value": "lunatic"
+            "value": "lunatic",
+            "label": "Lunatic"
           },
           {
-            "label": "Extra",
-            "value": "extra"
+            "value": "extra",
+            "label": "Extra"
           }
         ]
       },
@@ -2257,7 +3950,103 @@
           "label": "Extra",
           "value": "extra"
         }
-      ]
+      ],
+      "zh": {
+        "label": "难度",
+        "summary": "直接开始关卡或结局时的难度",
+        "help": "用于 --stage/--ending 的难度（也可用 e/n/h/l/x、0-4）",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "默认"
+          },
+          {
+            "value": "easy",
+            "label": "Easy"
+          },
+          {
+            "value": "normal",
+            "label": "Normal"
+          },
+          {
+            "value": "hard",
+            "label": "Hard"
+          },
+          {
+            "value": "lunatic",
+            "label": "Lunatic"
+          },
+          {
+            "value": "extra",
+            "label": "Extra"
+          }
+        ]
+      },
+      "es": {
+        "label": "Dificultad",
+        "summary": "dificultad para empezar directamente una fase o un final",
+        "help": "dificultad para --stage/--ending (también e/n/h/l/x, 0-4)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Predeterminada"
+          },
+          {
+            "value": "easy",
+            "label": "Easy"
+          },
+          {
+            "value": "normal",
+            "label": "Normal"
+          },
+          {
+            "value": "hard",
+            "label": "Hard"
+          },
+          {
+            "value": "lunatic",
+            "label": "Lunatic"
+          },
+          {
+            "value": "extra",
+            "label": "Extra"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Dificuldade",
+        "summary": "dificuldade ao começar direto numa fase ou num final",
+        "help": "dificuldade para --stage/--ending (também aceita e/n/h/l/x, 0-4)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Padrão"
+          },
+          {
+            "value": "easy",
+            "label": "Easy"
+          },
+          {
+            "value": "normal",
+            "label": "Normal"
+          },
+          {
+            "value": "hard",
+            "label": "Hard"
+          },
+          {
+            "value": "lunatic",
+            "label": "Lunatic"
+          },
+          {
+            "value": "extra",
+            "label": "Extra"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -2265,14 +4054,14 @@
       "group": "start_game",
       "help": "player power at the first stage",
       "ja": {
-        "help": "最初のステージでの自機のパワー",
         "label": "開始時のパワー",
         "summary": "最初のステージでのパワー",
+        "help": "最初のステージでの自機のパワー",
         "unit": "",
         "words": [
           {
-            "label": "初期設定",
-            "value": ""
+            "value": "",
+            "label": "初期設定"
           }
         ]
       },
@@ -2290,14 +4079,14 @@
         "android"
       ],
       "ru": {
-        "help": "第一关时的自机火力值",
-        "label": "初始火力",
-        "summary": "第一关时的自机火力",
+        "label": "Начальная сила",
+        "summary": "Сила игрока на первом уровне",
+        "help": "сила игрока на первом уровне",
         "unit": "",
         "words": [
           {
-            "label": "默认",
-            "value": ""
+            "value": "",
+            "label": "По умолчанию"
           }
         ]
       },
@@ -2308,7 +4097,43 @@
           "label": "Default",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "初始火力",
+        "summary": "第一关时自机的火力",
+        "help": "第一关时自机的火力",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "默认"
+          }
+        ]
+      },
+      "es": {
+        "label": "Potencia inicial",
+        "summary": "potencia del jugador en la primera fase",
+        "help": "potencia del jugador en la primera fase",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Predeterminada"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Poder inicial",
+        "summary": "poder da nave na primeira fase",
+        "help": "poder da nave na primeira fase",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Padrão"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -2316,14 +4141,14 @@
       "group": "start_game",
       "help": "continues used, for --ending",
       "ja": {
-        "help": "使用したコンティニュー回数（--ending 用）",
         "label": "使用コンティニュー数",
         "summary": "エンディング開始時に数えるコンティニュー回数",
+        "help": "使用したコンティニュー回数（--ending 用）",
         "unit": "",
         "words": [
           {
-            "label": "なし",
-            "value": "0"
+            "value": "0",
+            "label": "なし"
           }
         ]
       },
@@ -2341,14 +4166,14 @@
         "android"
       ],
       "ru": {
-        "help": "--ending 使用的续关次数",
-        "label": "已用续关数",
-        "summary": "开始结局时计入的续关次数",
+        "label": "Использовано продолжений",
+        "summary": "Продолжения, учитываемые при запуске концовки",
+        "help": "использованные продолжения, для --ending",
         "unit": "",
         "words": [
           {
-            "label": "无",
-            "value": "0"
+            "value": "0",
+            "label": "Нет"
           }
         ]
       },
@@ -2359,7 +4184,43 @@
           "label": "None",
           "value": "0"
         }
-      ]
+      ],
+      "zh": {
+        "label": "已使用续关次数",
+        "summary": "开始结局时计入的续关次数",
+        "help": "已使用的续关次数，用于 --ending",
+        "unit": "",
+        "words": [
+          {
+            "value": "0",
+            "label": "无"
+          }
+        ]
+      },
+      "es": {
+        "label": "Continuaciones usadas",
+        "summary": "continuaciones contadas al empezar un final",
+        "help": "continuaciones usadas, para --ending",
+        "unit": "",
+        "words": [
+          {
+            "value": "0",
+            "label": "Ninguna"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Continues usados",
+        "summary": "continues contados ao começar um final",
+        "help": "número de continues usados, para --ending",
+        "unit": "",
+        "words": [
+          {
+            "value": "0",
+            "label": "Nenhum"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -2367,14 +4228,14 @@
       "group": "start_game",
       "help": "start an ending: <shot><a|b|c> (bad / good 6A / good 6B) or a .end file",
       "ja": {
-        "help": "エンディングを開始: <shot><a|b|c>（バッド / 6A グッド / 6B グッド）または .end ファイル",
         "label": "エンディング再生",
         "summary": "エンディングを直接見る",
+        "help": "エンディングを開始: <shot><a|b|c>（バッド / 6A グッド / 6B グッド）または .end ファイル",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -2391,14 +4252,14 @@
         "android"
       ],
       "ru": {
-        "help": "开始播放结局：<shot><a|b|c>（BAD / 6A GOOD / 6B GOOD）或 .end 文件",
-        "label": "播放结局",
-        "summary": "直接观看结局",
+        "label": "Воспроизвести концовку",
+        "summary": "Посмотреть концовку сразу",
+        "help": "запустить концовку: <shot><a|b|c> (плохая / хорошая 6A / хорошая 6B) или файл .end",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -2409,7 +4270,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "显示结局",
+        "summary": "立即观看结局",
+        "help": "启动结局：<shot><a|b|c>（坏结局 / 好结局 6A / 好结局 6B）或 .end 文件",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Ver un final",
+        "summary": "ver un final directamente",
+        "help": "empezar un final: <shot><a|b|c> (malo / bueno 6A / bueno 6B) o un archivo .end",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Mostrar final",
+        "summary": "assistir ao final imediatamente",
+        "help": "iniciar um final: <shot><a|b|c> (final ruim / final bom 6A / final bom 6B) ou um arquivo .end",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -2417,14 +4314,14 @@
       "group": "start_game",
       "help": "play a replay file or an attract demo",
       "ja": {
-        "help": "リプレイファイルまたはデモプレイを再生",
         "label": "リプレイ再生",
         "summary": "リプレイファイルかデモを再生",
+        "help": "リプレイファイルまたはデモプレイを再生",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -2441,14 +4338,14 @@
         "android"
       ],
       "ru": {
-        "help": "播放录像文件或演示动画",
-        "label": "播放录像",
-        "summary": "播放录像文件或演示",
+        "label": "Воспроизвести реплей",
+        "summary": "Воспроизвести файл реплея или демо",
+        "help": "воспроизвести файл реплея или демо-заставку",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -2459,7 +4356,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "播放回放",
+        "summary": "播放回放或演示文件",
+        "help": "播放回放或演示文件",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Reproducir una repetición",
+        "summary": "reproducir un archivo de repetición o una demostración",
+        "help": "reproducir un archivo de repetición o una demostración de atracción",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Reproduzir replay",
+        "summary": "reproduzir um replay ou uma demo",
+        "help": "reproduzir um arquivo de replay ou uma demo",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -2467,22 +4400,22 @@
       "group": "start_game",
       "help": "replay playback speed",
       "ja": {
-        "help": "リプレイの再生速度",
         "label": "リプレイ速度",
         "summary": "そのリプレイの再生速度",
+        "help": "リプレイの再生速度",
         "unit": "",
         "words": [
           {
-            "label": "通常",
-            "value": "0"
+            "value": "0",
+            "label": "通常"
           },
           {
-            "label": "スロー",
-            "value": "1"
+            "value": "1",
+            "label": "スロー"
           },
           {
-            "label": "早送り",
-            "value": "2"
+            "value": "2",
+            "label": "早送り"
           }
         ]
       },
@@ -2500,22 +4433,22 @@
         "android"
       ],
       "ru": {
-        "help": "录像的播放速度",
-        "label": "录像速度",
-        "summary": "该录像的播放速度",
+        "label": "Скорость реплея",
+        "summary": "Скорость воспроизведения этого реплея",
+        "help": "скорость воспроизведения реплея",
         "unit": "",
         "words": [
           {
-            "label": "正常",
-            "value": "0"
+            "value": "0",
+            "label": "Обычная"
           },
           {
-            "label": "慢放",
-            "value": "1"
+            "value": "1",
+            "label": "Медленная"
           },
           {
-            "label": "快进",
-            "value": "2"
+            "value": "2",
+            "label": "Быстрая"
           }
         ]
       },
@@ -2534,7 +4467,67 @@
           "label": "Fast",
           "value": "2"
         }
-      ]
+      ],
+      "zh": {
+        "label": "回放速度",
+        "summary": "此回放的播放速度",
+        "help": "回放的播放速度",
+        "unit": "",
+        "words": [
+          {
+            "value": "0",
+            "label": "正常"
+          },
+          {
+            "value": "1",
+            "label": "慢速"
+          },
+          {
+            "value": "2",
+            "label": "快速"
+          }
+        ]
+      },
+      "es": {
+        "label": "Velocidad de la repetición",
+        "summary": "velocidad de reproducción de esa repetición",
+        "help": "velocidad de reproducción de la repetición",
+        "unit": "",
+        "words": [
+          {
+            "value": "0",
+            "label": "Normal"
+          },
+          {
+            "value": "1",
+            "label": "Lenta"
+          },
+          {
+            "value": "2",
+            "label": "Rápida"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Velocidade do replay",
+        "summary": "velocidade de reprodução deste replay",
+        "help": "velocidade de reprodução do replay",
+        "unit": "",
+        "words": [
+          {
+            "value": "0",
+            "label": "Normal"
+          },
+          {
+            "value": "1",
+            "label": "Lenta"
+          },
+          {
+            "value": "2",
+            "label": "Rápida"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -2542,34 +4535,34 @@
       "group": "start_game",
       "help": "port replay transport rate at the start of playback (F7 / F8 change it while it plays)",
       "ja": {
-        "help": "ポートのリプレイ再生倍率の初期値（再生中は F7 / F8 で変更）",
         "label": "リプレイ再生倍率",
         "summary": "リプレイを始める時の再生倍率",
+        "help": "ポートのリプレイ再生倍率の初期値（再生中は F7 / F8 で変更）",
         "unit": "×",
         "words": [
           {
-            "label": "¼×",
-            "value": "1/4"
+            "value": "1/4",
+            "label": "¼×"
           },
           {
-            "label": "½×",
-            "value": "1/2"
+            "value": "1/2",
+            "label": "½×"
           },
           {
-            "label": "1×",
-            "value": "1"
+            "value": "1",
+            "label": "1×"
           },
           {
-            "label": "2×",
-            "value": "2"
+            "value": "2",
+            "label": "2×"
           },
           {
-            "label": "4×",
-            "value": "4"
+            "value": "4",
+            "label": "4×"
           },
           {
-            "label": "8×",
-            "value": "8"
+            "value": "8",
+            "label": "8×"
           }
         ]
       },
@@ -2593,34 +4586,34 @@
         "android"
       ],
       "ru": {
-        "help": "移植版开始播放录像时的倍速（播放中可用 F7 / F8 调整）",
-        "label": "录像倍速",
-        "summary": "移植版开始播放录像时的倍速",
+        "label": "Темп реплея",
+        "summary": "Начальный темп воспроизведения реплея в порте",
+        "help": "начальный темп воспроизведения реплея в порте (F7 / F8 меняют его во время игры)",
         "unit": "×",
         "words": [
           {
-            "label": "¼×",
-            "value": "1/4"
+            "value": "1/4",
+            "label": "¼×"
           },
           {
-            "label": "½×",
-            "value": "1/2"
+            "value": "1/2",
+            "label": "½×"
           },
           {
-            "label": "1×",
-            "value": "1"
+            "value": "1",
+            "label": "1×"
           },
           {
-            "label": "2×",
-            "value": "2"
+            "value": "2",
+            "label": "2×"
           },
           {
-            "label": "4×",
-            "value": "4"
+            "value": "4",
+            "label": "4×"
           },
           {
-            "label": "8×",
-            "value": "8"
+            "value": "8",
+            "label": "8×"
           }
         ]
       },
@@ -2651,7 +4644,103 @@
           "label": "8×",
           "value": "8"
         }
-      ]
+      ],
+      "zh": {
+        "label": "回放速率",
+        "summary": "移植版开始回放时使用的速率",
+        "help": "移植版回放的初始播放速率（播放期间可用 F7 / F8 更改）",
+        "unit": "×",
+        "words": [
+          {
+            "value": "1/4",
+            "label": "¼×"
+          },
+          {
+            "value": "1/2",
+            "label": "½×"
+          },
+          {
+            "value": "1",
+            "label": "1×"
+          },
+          {
+            "value": "2",
+            "label": "2×"
+          },
+          {
+            "value": "4",
+            "label": "4×"
+          },
+          {
+            "value": "8",
+            "label": "8×"
+          }
+        ]
+      },
+      "es": {
+        "label": "Factor de reproducción",
+        "summary": "factor de reproducción del port con el que empieza una repetición",
+        "help": "factor de reproducción del port al empezar (F7 / F8 lo cambian mientras se reproduce)",
+        "unit": "×",
+        "words": [
+          {
+            "value": "1/4",
+            "label": "¼×"
+          },
+          {
+            "value": "1/2",
+            "label": "½×"
+          },
+          {
+            "value": "1",
+            "label": "1×"
+          },
+          {
+            "value": "2",
+            "label": "2×"
+          },
+          {
+            "value": "4",
+            "label": "4×"
+          },
+          {
+            "value": "8",
+            "label": "8×"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Taxa do replay",
+        "summary": "taxa usada pelo porte ao começar um replay",
+        "help": "taxa inicial de reprodução dos replays no porte (pode ser alterada com F7 / F8 durante a reprodução)",
+        "unit": "×",
+        "words": [
+          {
+            "value": "1/4",
+            "label": "¼×"
+          },
+          {
+            "value": "1/2",
+            "label": "½×"
+          },
+          {
+            "value": "1",
+            "label": "1×"
+          },
+          {
+            "value": "2",
+            "label": "2×"
+          },
+          {
+            "value": "4",
+            "label": "4×"
+          },
+          {
+            "value": "8",
+            "label": "8×"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -2659,14 +4748,14 @@
       "group": "tools",
       "help": "save the recording to that replay slot when the game ends",
       "ja": {
-        "help": "ゲーム終了時に記録をそのリプレイスロットに保存",
         "label": "リプレイ保存スロット",
         "summary": "ゲーム終了時に記録を保存",
+        "help": "ゲーム終了時に記録をそのリプレイスロットに保存",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -2683,14 +4772,14 @@
         "android"
       ],
       "ru": {
-        "help": "游戏结束时将本次录像保存到该录像槽位",
-        "label": "保存录像到槽位",
-        "summary": "游戏结束时保存本次录像",
+        "label": "Сохранить реплей в слот",
+        "summary": "Сохранять запись по окончании игры",
+        "help": "по окончании игры сохранить запись в этот слот реплея",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -2701,7 +4790,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "保存回放到槽位",
+        "summary": "游戏结束后保存录像",
+        "help": "游戏结束后将录像保存到此回放槽位",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Guardar la repetición en una ranura",
+        "summary": "guardar la grabación al terminar la partida",
+        "help": "guardar la grabación en esa ranura de repetición al terminar la partida",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Salvar replay no slot",
+        "summary": "salvar a gravação ao fim do jogo",
+        "help": "salvar a gravação neste slot de replay ao fim do jogo",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -2709,14 +4834,14 @@
       "group": "tools",
       "help": "input script file or inline `frames:mask,...`",
       "ja": {
-        "help": "入力スクリプトファイル、または直接 `frames:mask,...`",
         "label": "入力スクリプト",
         "summary": "スクリプトによるボタン入力",
+        "help": "入力スクリプトファイル、または直接 `frames:mask,...`",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -2732,14 +4857,14 @@
         "android"
       ],
       "ru": {
-        "help": "输入脚本文件，或直接写 `frames:mask,...`",
-        "label": "输入脚本",
-        "summary": "按脚本模拟按键输入",
+        "label": "Скрипт ввода",
+        "summary": "Заданные скриптом нажатия кнопок",
+        "help": "файл скрипта ввода или строка `frames:mask,...`",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -2750,7 +4875,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "输入脚本",
+        "summary": "按脚本模拟按键",
+        "help": "输入脚本文件或 `frames:mask,...` 字符串",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Script de entrada",
+        "summary": "pulsaciones de botones programadas",
+        "help": "archivo de script de entrada o `frames:mask,...` en línea",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Script de entrada",
+        "summary": "simular pressionamentos de botões por script",
+        "help": "arquivo de script de entrada ou a string `frames:mask,...`",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -2758,9 +4919,9 @@
       "group": "cheats",
       "help": "the player can't die",
       "ja": {
-        "help": "自機がやられなくなる",
         "label": "無敵",
         "summary": "自機がやられない",
+        "help": "自機がやられなくなる",
         "unit": "",
         "words": []
       },
@@ -2776,15 +4937,36 @@
         "android"
       ],
       "ru": {
-        "help": "自机不会死亡",
-        "label": "无敌",
-        "summary": "自机不会死亡",
+        "label": "Неуязвимость",
+        "summary": "Игрок не может погибнуть",
+        "help": "игрок не может погибнуть",
         "unit": "",
         "words": []
       },
       "summary": "The player can't die",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "无敌",
+        "summary": "自机不会死亡",
+        "help": "自机不会死亡",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Invulnerable",
+        "summary": "el jugador no puede morir",
+        "help": "el jugador no puede morir",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Invencível",
+        "summary": "a nave não morre",
+        "help": "a nave não morre",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "dev",
@@ -2792,9 +4974,9 @@
       "group": "cheats",
       "help": "unlock everything in the menus",
       "ja": {
-        "help": "メニューの項目をすべて解放する",
         "label": "すべて解放",
         "summary": "メニューの項目をすべて解放",
+        "help": "メニューの項目をすべて解放する",
         "unit": "",
         "words": []
       },
@@ -2810,15 +4992,36 @@
         "android"
       ],
       "ru": {
-        "help": "解锁菜单中的全部内容",
-        "label": "解锁全部",
-        "summary": "解锁菜单中的全部内容",
+        "label": "Открыть всё",
+        "summary": "Открыть всё в меню",
+        "help": "открыть всё в меню",
         "unit": "",
         "words": []
       },
       "summary": "Unlock everything in the menus",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "全部解锁",
+        "summary": "解锁菜单中的全部内容",
+        "help": "解锁所有菜单项",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Desbloquear todo",
+        "summary": "desbloquear todo en los menús",
+        "help": "desbloquear todo en los menús",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Desbloquear tudo",
+        "summary": "desbloquear todos os itens do menu",
+        "help": "desbloquear todos os itens do menu",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "dev",
@@ -2826,14 +5029,14 @@
       "group": "cheats",
       "help": "damage per frame to every on-screen shootable enemy",
       "ja": {
-        "help": "画面内の撃てる敵すべてに毎フレーム与えるダメージ",
         "label": "毎フレームの敵ダメージ",
         "summary": "すべての敵に毎フレーム与えるダメージ",
+        "help": "画面内の撃てる敵すべてに毎フレーム与えるダメージ",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": "0"
+            "value": "0",
+            "label": "オフ"
           }
         ]
       },
@@ -2851,14 +5054,14 @@
         "android"
       ],
       "ru": {
-        "help": "每帧对画面内所有可射击敌人造成的伤害",
-        "label": "每帧对敌伤害",
-        "summary": "每帧对每个敌人造成的伤害",
+        "label": "Урон врагам за кадр",
+        "summary": "Урон, наносимый каждому врагу за кадр",
+        "help": "урон за кадр каждому врагу на экране, который можно поразить",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": "0"
+            "value": "0",
+            "label": "Выкл."
           }
         ]
       },
@@ -2869,7 +5072,43 @@
           "label": "Off",
           "value": "0"
         }
-      ]
+      ],
+      "zh": {
+        "label": "每帧对敌伤害",
+        "summary": "每帧对每个敌人造成伤害",
+        "help": "每帧对屏幕上所有可受伤敌人造成伤害",
+        "unit": "",
+        "words": [
+          {
+            "value": "0",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Daño a enemigos por fotograma",
+        "summary": "daño infligido a cada enemigo en cada fotograma",
+        "help": "daño por fotograma a cada enemigo disparable de la pantalla",
+        "unit": "",
+        "words": [
+          {
+            "value": "0",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Dano aos inimigos por quadro",
+        "summary": "causar dano a cada inimigo a cada quadro",
+        "help": "causar dano a todos os inimigos vulneráveis na tela a cada quadro",
+        "unit": "",
+        "words": [
+          {
+            "value": "0",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -2877,18 +5116,18 @@
       "group": "cheats",
       "help": "force the bomb index (4 = dissolve spell)",
       "ja": {
-        "help": "ボム番号を固定する（4 = ディゾルブスペル）",
         "label": "ボム固定",
         "summary": "すべての自機でこのボムを使う",
+        "help": "ボム番号を固定する（4 = ディゾルブスペル）",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           },
           {
-            "label": "ディゾルブスペル",
-            "value": "4"
+            "value": "4",
+            "label": "ディゾルブスペル"
           }
         ]
       },
@@ -2906,18 +5145,18 @@
         "android"
       ],
       "ru": {
-        "help": "强制指定符卡编号（4 = Dissolve Spell）",
-        "label": "强制符卡",
-        "summary": "所有机体都使用该符卡",
+        "label": "Принудительная бомба",
+        "summary": "Использовать эту бомбу для всех типов стрельбы",
+        "help": "принудительный номер бомбы (4 = Dissolve Spell)",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           },
           {
-            "label": "Dissolve Spell",
-            "value": "4"
+            "value": "4",
+            "label": "Dissolve Spell"
           }
         ]
       },
@@ -2932,7 +5171,55 @@
           "label": "Dissolve spell",
           "value": "4"
         }
-      ]
+      ],
+      "zh": {
+        "label": "强制 Bomb",
+        "summary": "任意射击类型都使用此 Bomb",
+        "help": "强制使用的 Bomb 编号（4 = Dissolve Spell）",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          },
+          {
+            "value": "4",
+            "label": "Dissolve Spell"
+          }
+        ]
+      },
+      "es": {
+        "label": "Bomba forzada",
+        "summary": "usar esta bomba con todos los tipos de disparo",
+        "help": "forzar el índice de bomba (4 = Dissolve Spell)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          },
+          {
+            "value": "4",
+            "label": "Dissolve Spell"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Bomb forçado",
+        "summary": "usar este Bomb em qualquer tipo de tiro",
+        "help": "número do Bomb forçado (4 = Dissolve Spell)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          },
+          {
+            "value": "4",
+            "label": "Dissolve Spell"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -2940,14 +5227,14 @@
       "group": "cheats",
       "help": "set that shot's clear masks on every difficulty",
       "ja": {
-        "help": "その自機のクリアフラグを全難易度に設定する",
         "label": "クリアフラグ",
         "summary": "自機をクリア済みにする",
+        "help": "その自機のクリアフラグを全難易度に設定する",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -2964,14 +5251,14 @@
         "android"
       ],
       "ru": {
-        "help": "在所有难度下设置该机体的通关标记",
-        "label": "通关标记",
-        "summary": "将机体组合标记为已通关",
+        "label": "Флаги прохождения",
+        "summary": "Отметить тип стрельбы как пройденный",
+        "help": "установить флаги прохождения этого типа стрельбы на всех сложностях",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -2982,7 +5269,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "通关标记",
+        "summary": "将射击类型标记为已通关",
+        "help": "在所有难度下设置该射击类型的通关标记",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Marcas de completado",
+        "summary": "marcar un tipo de disparo como completado",
+        "help": "poner las marcas de completado de ese disparo en todas las dificultades",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Flag de conclusão",
+        "summary": "marcar o tipo de tiro como concluído",
+        "help": "definir a flag de concluído desse tipo de tiro em todas as dificuldades",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -2990,14 +5313,14 @@
       "group": "cheats",
       "help": "queue screen effect T at game frame F",
       "ja": {
-        "help": "ゲームフレーム F で画面エフェクト T を予約する",
         "label": "画面エフェクト",
         "summary": "指定フレームで画面エフェクトを再生",
+        "help": "ゲームフレーム F で画面エフェクト T を予約する",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -3014,14 +5337,14 @@
         "android"
       ],
       "ru": {
-        "help": "在游戏第 F 帧排入画面特效 T",
-        "label": "画面特效",
-        "summary": "在指定帧播放画面特效",
+        "label": "Экранный эффект",
+        "summary": "Воспроизвести экранный эффект на кадре",
+        "help": "поставить экранный эффект T в очередь на кадре игры F",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -3032,7 +5355,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "画面特效",
+        "summary": "在指定帧触发画面特效",
+        "help": "在游戏帧 F 将画面特效 T 加入队列",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Efecto de pantalla",
+        "summary": "activar un efecto de pantalla en un fotograma",
+        "help": "encolar el efecto de pantalla T en el fotograma de juego F",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Efeitos de tela",
+        "summary": "disparar efeitos de tela no quadro indicado",
+        "help": "enfileirar o efeito de tela T no quadro F do jogo",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -3040,14 +5399,14 @@
       "group": "tools",
       "help": "save /tmp/th08_shot.png at that frame and exit (web: freeze)",
       "ja": {
-        "help": "そのフレームで /tmp/th08_shot.png を保存して終了（Web 版: 停止）",
         "label": "スクリーンショットのフレーム",
         "summary": "指定フレームでスクリーンショットを保存して終了",
+        "help": "そのフレームで /tmp/th08_shot.png を保存して終了（Web 版: 停止）",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -3064,14 +5423,14 @@
         "web"
       ],
       "ru": {
-        "help": "在指定帧保存 /tmp/th08_shot.png 并退出（Web 版：暂停）",
-        "label": "截图帧",
-        "summary": "在指定帧保存截图并退出",
+        "label": "Снимок экрана на кадре",
+        "summary": "Сохранить снимок экрана на кадре и выйти",
+        "help": "сохранить /tmp/th08_shot.png на этом кадре и выйти (в веб-версии: остановка)",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -3082,7 +5441,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "指定帧截图",
+        "summary": "在指定帧保存截图并退出",
+        "help": "在该帧保存 /tmp/th08_shot.png 并退出（网页：停止）",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Captura en un fotograma",
+        "summary": "guardar una captura en un fotograma y salir",
+        "help": "guardar /tmp/th08_shot.png en ese fotograma y salir (web: congelar)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Captura no quadro indicado",
+        "summary": "salvar uma captura de tela no quadro indicado e sair",
+        "help": "salvar /tmp/th08_shot.png nesse quadro e sair (web: parar)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -3090,14 +5485,14 @@
       "group": "tools",
       "help": "send --shot through the window's scaling blit at that size",
       "ja": {
-        "help": "--shot をウィンドウの拡大転送を通してこのサイズで撮る",
         "label": "スクリーンショットのサイズ",
         "summary": "そのスクリーンショットのサイズ",
+        "help": "--shot をウィンドウの拡大転送を通してこのサイズで撮る",
         "unit": "",
         "words": [
           {
-            "label": "初期設定",
-            "value": ""
+            "value": "",
+            "label": "初期設定"
           }
         ]
       },
@@ -3113,14 +5508,14 @@
         "web"
       ],
       "ru": {
-        "help": "以该尺寸经窗口缩放绘制输出 --shot 截图",
-        "label": "截图尺寸",
-        "summary": "该截图的尺寸",
+        "label": "Размер снимка экрана",
+        "summary": "Размер этого снимка",
+        "help": "провести --shot через масштабирование окна с этим размером",
         "unit": "",
         "words": [
           {
-            "label": "默认",
-            "value": ""
+            "value": "",
+            "label": "По умолчанию"
           }
         ]
       },
@@ -3131,7 +5526,43 @@
           "label": "Default",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "截图尺寸",
+        "summary": "此截图的尺寸",
+        "help": "通过窗口缩放输出以该尺寸进行 --shot 截图",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "默认"
+          }
+        ]
+      },
+      "es": {
+        "label": "Tamaño de la captura",
+        "summary": "tamaño de esa captura",
+        "help": "enviar --shot a través del escalado de la ventana con ese tamaño",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Predeterminado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Tamanho da captura",
+        "summary": "tamanho desta captura de tela",
+        "help": "tirar a captura de --shot neste tamanho, pela escala da janela",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Padrão"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -3139,9 +5570,9 @@
       "group": "tools",
       "help": "the mouse acts as one finger and the touch overlay is shown (test touch without a phone)",
       "ja": {
-        "help": "マウスを 1 本の指として扱い、タッチオーバーレイを表示する（端末なしでタッチを試す）",
         "label": "マウスをタッチとして使う",
         "summary": "マウスを指として使う",
+        "help": "マウスを 1 本の指として扱い、タッチオーバーレイを表示する（端末なしでタッチを試す）",
         "unit": "",
         "words": []
       },
@@ -3155,15 +5586,36 @@
         "desktop"
       ],
       "ru": {
-        "help": "鼠标作为单指操作并显示触屏按键（无需手机即可测试触屏）",
-        "label": "鼠标模拟触屏",
-        "summary": "把鼠标当作手指使用",
+        "label": "Мышь как палец",
+        "summary": "Использовать мышь как палец",
+        "help": "мышь работает как один палец, и показывается сенсорный оверлей (проверка сенсора без телефона)",
         "unit": "",
         "words": []
       },
       "summary": "Use the mouse as a finger",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "鼠标模拟触摸",
+        "summary": "将鼠标当作手指使用",
+        "help": "鼠标作为单指使用，并显示触控按钮（无需手机即可测试触摸）",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Ratón como toque",
+        "summary": "usar el ratón como un dedo",
+        "help": "el ratón actúa como un dedo y se muestra la superposición táctil (probar el toque sin un móvil)",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Mouse como toque",
+        "summary": "usar o mouse como um dedo",
+        "help": "usar o mouse como um dedo e mostrar os botões de toque (para testar o toque sem um celular)",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "dev",
@@ -3171,14 +5623,14 @@
       "group": "tools",
       "help": "N logic frames per drawn frame, no frame pacing",
       "ja": {
-        "help": "描画 1 フレームごとに N フレーム処理する。フレームレート制御なし",
         "label": "ターボ",
         "summary": "描画 1 フレームあたりの処理フレーム数",
+        "help": "描画 1 フレームごとに N フレーム処理する。フレームレート制御なし",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": "0"
+            "value": "0",
+            "label": "オフ"
           }
         ]
       },
@@ -3195,14 +5647,14 @@
         "android"
       ],
       "ru": {
-        "help": "每绘制一帧处理 N 个逻辑帧，不做帧率控制",
-        "label": "加速",
-        "summary": "每绘制一帧所处理的逻辑帧数",
+        "label": "Турбо",
+        "summary": "Логических кадров на отрисованный кадр",
+        "help": "N логических кадров на отрисованный кадр, без ограничения частоты",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": "0"
+            "value": "0",
+            "label": "Выкл."
           }
         ]
       },
@@ -3213,7 +5665,43 @@
           "label": "Off",
           "value": "0"
         }
-      ]
+      ],
+      "zh": {
+        "label": "加速",
+        "summary": "每个绘制帧运行的逻辑帧数",
+        "help": "每个绘制帧运行 N 个逻辑帧，不限制速率",
+        "unit": "",
+        "words": [
+          {
+            "value": "0",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Turbo",
+        "summary": "fotogramas de lógica por fotograma dibujado",
+        "help": "N fotogramas de lógica por fotograma dibujado, sin limitación de fotogramas",
+        "unit": "",
+        "words": [
+          {
+            "value": "0",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Turbo",
+        "summary": "quadros de lógica executados por quadro desenhado",
+        "help": "executar N quadros de lógica a cada quadro desenhado, sem limite de taxa",
+        "unit": "",
+        "words": [
+          {
+            "value": "0",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -3221,14 +5709,14 @@
       "group": "tools",
       "help": "draw that ANM slot's sprites in a grid",
       "ja": {
-        "help": "その ANM スロットのスプライトを格子状に描く",
         "label": "ANM スロットテスト",
         "summary": "スプライトシート 1 枚を格子状に表示",
+        "help": "その ANM スロットのスプライトを格子状に描く",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -3245,14 +5733,14 @@
         "web"
       ],
       "ru": {
-        "help": "以网格绘制该 ANM 槽位的精灵",
-        "label": "ANM 槽位测试",
-        "summary": "以网格显示一张精灵图集",
+        "label": "Тест слота ANM",
+        "summary": "Показать один спрайт-лист сеткой",
+        "help": "нарисовать спрайты этого слота ANM сеткой",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -3263,7 +5751,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "ANM 槽位测试",
+        "summary": "以网格显示一张精灵图",
+        "help": "以网格绘制该 ANM 槽位的精灵",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Prueba de ranura ANM",
+        "summary": "mostrar una hoja de sprites en una cuadrícula",
+        "help": "dibujar en una cuadrícula los sprites de esa ranura ANM",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Teste de slot ANM",
+        "summary": "mostrar uma sprite sheet em grade",
+        "help": "desenhar as sprites desse slot ANM em uma grade",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -3271,14 +5795,14 @@
       "group": "tools",
       "help": "run ANM scripts live instead of the game",
       "ja": {
-        "help": "ゲームの代わりに ANM スクリプトを実行する",
         "label": "ANM ビューア",
         "summary": "ゲームの代わりにアニメーションスクリプトを実行",
+        "help": "ゲームの代わりに ANM スクリプトを実行する",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -3294,14 +5818,14 @@
         "web"
       ],
       "ru": {
-        "help": "代替游戏实时运行 ANM 脚本",
-        "label": "ANM 查看器",
-        "summary": "代替游戏运行动画脚本",
+        "label": "Просмотр ANM",
+        "summary": "Запускать скрипты анимации вместо игры",
+        "help": "запускать скрипты ANM вместо игры",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -3312,7 +5836,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "ANM 查看器",
+        "summary": "运行动画脚本而非游戏",
+        "help": "运行 ANM 脚本而非游戏",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Visor ANM",
+        "summary": "ejecutar scripts de animación en lugar del juego",
+        "help": "ejecutar scripts ANM en directo en lugar del juego",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Visualizador ANM",
+        "summary": "executar um script de animação em vez do jogo",
+        "help": "executar um script ANM em vez do jogo",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -3320,14 +5880,14 @@
       "group": "tools",
       "help": "--anm interrupts at those frames",
       "ja": {
-        "help": "--anm でそのフレームに割り込みを送る",
         "label": "ANM 割り込み",
         "summary": "指定フレームでのアニメーション割り込み",
+        "help": "--anm でそのフレームに割り込みを送る",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -3343,14 +5903,14 @@
         "web"
       ],
       "ru": {
-        "help": "--anm 在这些帧触发中断",
-        "label": "ANM 中断",
-        "summary": "在指定帧触发动画中断",
+        "label": "Прерывания ANM",
+        "summary": "Прерывания анимации на заданных кадрах",
+        "help": "прерывания --anm на этих кадрах",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -3361,7 +5921,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "ANM 中断",
+        "summary": "在指定帧触发动画中断",
+        "help": "在这些帧触发 --anm 中断",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Interrupciones ANM",
+        "summary": "interrupciones de animación en fotogramas",
+        "help": "interrupciones de --anm en esos fotogramas",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Interrupção ANM",
+        "summary": "disparar uma interrupção da animação no quadro indicado",
+        "help": "disparar interrupções de --anm nesses quadros",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -3369,14 +5965,14 @@
       "group": "tools",
       "help": "--anm VM i at (x + i*dx, y)",
       "ja": {
-        "help": "--anm の VM i を (x + i*dx, y) に置く",
         "label": "ANM 表示位置",
         "summary": "アニメーションを描く位置",
+        "help": "--anm の VM i を (x + i*dx, y) に置く",
         "unit": "",
         "words": [
           {
-            "label": "初期設定",
-            "value": ""
+            "value": "",
+            "label": "初期設定"
           }
         ]
       },
@@ -3392,14 +5988,14 @@
         "web"
       ],
       "ru": {
-        "help": "--anm 的 VM i 位于 (x + i*dx, y)",
-        "label": "ANM 显示位置",
-        "summary": "动画的绘制位置",
+        "label": "Позиции ANM",
+        "summary": "Где рисуются анимации",
+        "help": "VM i из --anm в точке (x + i*dx, y)",
         "unit": "",
         "words": [
           {
-            "label": "默认",
-            "value": ""
+            "value": "",
+            "label": "По умолчанию"
           }
         ]
       },
@@ -3410,7 +6006,43 @@
           "label": "Default",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "ANM 位置",
+        "summary": "动画的绘制位置",
+        "help": "在点 (x + i*dx, y) 处绘制 --anm 的 VM i",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "默认"
+          }
+        ]
+      },
+      "es": {
+        "label": "Posiciones ANM",
+        "summary": "dónde se dibujan las animaciones",
+        "help": "VM i de --anm en (x + i*dx, y)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Predeterminada"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Posição ANM",
+        "summary": "posição em que a animação é desenhada",
+        "help": "desenhar a VM i de --anm no ponto (x + i*dx, y)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Padrão"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -3418,14 +6050,14 @@
       "group": "tools",
       "help": "--anm forced draw mode",
       "ja": {
-        "help": "--anm の描画モードを固定する",
         "label": "ANM 描画モード",
         "summary": "アニメーションの描画モードを固定",
+        "help": "--anm の描画モードを固定する",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -3442,14 +6074,14 @@
         "web"
       ],
       "ru": {
-        "help": "--anm 强制使用的绘制模式",
-        "label": "ANM 绘制模式",
-        "summary": "强制指定动画的绘制模式",
+        "label": "Режим отрисовки ANM",
+        "summary": "Принудительный режим отрисовки анимаций",
+        "help": "принудительный режим отрисовки --anm",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -3460,7 +6092,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "ANM 绘制模式",
+        "summary": "强制指定动画的绘制模式",
+        "help": "为 --anm 强制指定绘制模式",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Modo de dibujo ANM",
+        "summary": "modo de dibujo forzado para las animaciones",
+        "help": "modo de dibujo forzado de --anm",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Modo de desenho ANM",
+        "summary": "forçar o modo de desenho da animação",
+        "help": "forçar o modo de desenho de --anm",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -3468,9 +6136,9 @@
       "group": "tools",
       "help": "log each frame's flushed sound effect ids",
       "ja": {
-        "help": "フレームごとに鳴らした効果音 ID を記録する",
         "label": "効果音ログ",
         "summary": "毎フレームの効果音を記録",
+        "help": "フレームごとに鳴らした効果音 ID を記録する",
         "unit": "",
         "words": []
       },
@@ -3485,15 +6153,36 @@
         "android"
       ],
       "ru": {
-        "help": "记录每帧输出的音效 ID",
-        "label": "记录音效",
-        "summary": "记录每帧播放的音效",
+        "label": "Журнал звуковых эффектов",
+        "summary": "Записывать звуковые эффекты каждого кадра",
+        "help": "записывать ID звуковых эффектов, выданных на каждом кадре",
         "unit": "",
         "words": []
       },
       "summary": "Log the sound effects of each frame",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "音效日志",
+        "summary": "记录每帧的音效",
+        "help": "记录每帧输出的音效 ID",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Registrar los efectos de sonido",
+        "summary": "registrar los efectos de sonido de cada fotograma",
+        "help": "registrar los ID de los efectos de sonido emitidos en cada fotograma",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Log de efeitos sonoros",
+        "summary": "registrar os efeitos sonoros a cada quadro",
+        "help": "registrar os IDs dos efeitos sonoros tocados a cada quadro",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "dev",
@@ -3501,14 +6190,14 @@
       "group": "tools",
       "help": "write a plain-text draw log: <path>[,from-to] (.xz logs: session / drawrun tools)",
       "ja": {
-        "help": "テキスト形式の描画ログを書く: <path>[,from-to]（.xz ログは session / drawrun ツール）",
         "label": "描画ログ",
         "summary": "すべての描画をテキストで記録",
+        "help": "テキスト形式の描画ログを書く: <path>[,from-to]（.xz ログは session / drawrun ツール）",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -3524,14 +6213,14 @@
         "web"
       ],
       "ru": {
-        "help": "写出纯文本绘制日志：<path>[,from-to]（.xz 日志由 session / drawrun 工具处理）",
-        "label": "绘制日志",
-        "summary": "以文本记录所有绘制",
+        "label": "Журнал отрисовки",
+        "summary": "Записывать текстовый журнал всех отрисовок",
+        "help": "записать текстовый журнал отрисовки: <path>[,from-to] (журналы .xz: инструменты session / drawrun)",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -3542,7 +6231,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "绘制日志",
+        "summary": "记录所有绘制的文本日志",
+        "help": "写入绘制文本日志：<path>[,from-to]（.xz 日志 — session / drawrun 工具）",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Registro de dibujo",
+        "summary": "escribir un registro de texto de cada dibujo",
+        "help": "escribir un registro de dibujo en texto plano: <path>[,from-to] (registros .xz: herramientas session / drawrun)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Log de desenho",
+        "summary": "registrar todo o desenho em um log de texto",
+        "help": "gravar um log de texto do desenho: <path>[,from-to] (logs .xz — ferramentas session / drawrun)",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -3550,14 +6275,14 @@
       "group": "tools",
       "help": "tests: result-screen screenshots at those frames",
       "ja": {
-        "help": "テスト用: そのフレームでリザルト画面のスクリーンショットを撮る",
         "label": "リザルト画面のスクリーンショット",
         "summary": "テスト用のリザルト画面スクリーンショット",
+        "help": "テスト用: そのフレームでリザルト画面のスクリーンショットを撮る",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -3573,14 +6298,14 @@
         "android"
       ],
       "ru": {
-        "help": "测试用：在这些帧截取结算画面",
-        "label": "结算画面截图",
-        "summary": "测试用的结算画面截图",
+        "label": "Снимки экрана результатов",
+        "summary": "Снимки экрана результатов для тестов",
+        "help": "тесты: снимки экрана результатов на этих кадрах",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -3591,7 +6316,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "结算画面截图",
+        "summary": "用于测试的结算画面截图",
+        "help": "测试：在指定帧截取结算画面",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Capturas de resultados",
+        "summary": "capturas de la pantalla de resultados para pruebas",
+        "help": "pruebas: capturas de la pantalla de resultados en esos fotogramas",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Capturas da tela de resultado",
+        "summary": "capturas da tela de resultado para testes",
+        "help": "teste: capturar a tela de resultado no quadro indicado",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -3599,9 +6360,9 @@
       "group": "tools",
       "help": "tests: frames per shot type in the scripted player test",
       "ja": {
-        "help": "テスト用: スクリプトによる自機テストでの自機ごとのフレーム数",
         "label": "自機ごとのテストフレーム数",
         "summary": "自機テストでの自機ごとのフレーム数",
+        "help": "テスト用: スクリプトによる自機テストでの自機ごとのフレーム数",
         "unit": " フレーム",
         "words": []
       },
@@ -3618,15 +6379,36 @@
         "android"
       ],
       "ru": {
-        "help": "测试用：脚本自机测试中每个机体组合的帧数",
-        "label": "每个机体的测试帧数",
-        "summary": "自机测试中每个机体组合的帧数",
-        "unit": " 帧",
+        "label": "Тестовых кадров на тип стрельбы",
+        "summary": "Кадров на тип стрельбы в тесте игрока",
+        "help": "тесты: кадров на тип стрельбы в скриптовом тесте игрока",
+        "unit": " кадров",
         "words": []
       },
       "summary": "Frames per shot type in the player test",
       "unit": " frames",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "每种射击类型的测试帧数",
+        "summary": "自机测试中每种射击类型使用的帧数",
+        "help": "测试：自机脚本测试中每种射击类型的帧数",
+        "unit": " 帧",
+        "words": []
+      },
+      "es": {
+        "label": "Fotogramas de prueba por disparo",
+        "summary": "fotogramas por tipo de disparo en la prueba de jugador",
+        "help": "pruebas: fotogramas por tipo de disparo en la prueba de jugador por script",
+        "unit": " fotogramas",
+        "words": []
+      },
+      "pt": {
+        "label": "Quadros de teste por tipo de tiro",
+        "summary": "quadros usados por tipo de tiro nos testes de nave",
+        "help": "teste: quadros por tipo de tiro nos testes de nave por script",
+        "unit": " quadros",
+        "words": []
+      }
     },
     {
       "audience": "dev",
@@ -3634,14 +6416,14 @@
       "group": "tools",
       "help": "session tool: RNG call sites of that menu frame",
       "ja": {
-        "help": "セッションツール: そのメニューフレームの乱数呼び出し元",
         "label": "セッション乱数呼び出し",
         "summary": "メニューフレームでの乱数呼び出しを記録",
+        "help": "セッションツール: そのメニューフレームの乱数呼び出し元",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -3658,14 +6440,14 @@
         "android"
       ],
       "ru": {
-        "help": "会话工具：该菜单帧的随机数调用点",
-        "label": "会话随机数调用点",
-        "summary": "记录菜单帧中的随机数调用",
+        "label": "Места вызова ГПСЧ в сессии",
+        "summary": "Записывать вызовы случайных чисел на кадре меню",
+        "help": "инструмент сессии: места вызова ГПСЧ на этом кадре меню",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -3676,7 +6458,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "会话随机数调用",
+        "summary": "记录菜单帧中的随机数调用",
+        "help": "会话工具：该菜单帧中随机数的调用位置",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Sitios de RNG de la sesión",
+        "summary": "registrar las llamadas aleatorias de un fotograma de menú",
+        "help": "herramienta de sesión: sitios de llamada al RNG de ese fotograma de menú",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Chamadas de RNG da sessão",
+        "summary": "registrar as chamadas de números aleatórios nos quadros de menu",
+        "help": "ferramenta de sessão: origem das chamadas de números aleatórios nesse quadro de menu",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -3684,14 +6502,14 @@
       "group": "tools",
       "help": "session tool: player and items after each calc of menu frames A..B",
       "ja": {
-        "help": "セッションツール: メニューフレーム A..B の各処理後の自機とアイテム",
         "label": "セッションダンプ",
         "summary": "メニューフレーム間の自機とアイテムを記録",
+        "help": "セッションツール: メニューフレーム A..B の各処理後の自機とアイテム",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -3707,14 +6525,14 @@
         "android"
       ],
       "ru": {
-        "help": "会话工具：菜单帧 A..B 每次计算后的自机与道具",
-        "label": "会话转储",
-        "summary": "记录菜单帧期间的自机和道具",
+        "label": "Дамп сессии",
+        "summary": "Записывать игрока и предметы на кадрах меню",
+        "help": "инструмент сессии: игрок и предметы после каждого расчёта кадров меню A..B",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -3725,7 +6543,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "会话转储",
+        "summary": "记录菜单帧中的自机与道具",
+        "help": "会话工具：菜单帧 A..B 每帧计算后的自机与道具",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Volcado de sesión",
+        "summary": "registrar el jugador y los objetos entre fotogramas de menú",
+        "help": "herramienta de sesión: el jugador y los objetos tras cada cálculo de los fotogramas de menú A..B",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Dump da sessão",
+        "summary": "registrar a nave e os itens nos quadros de menu",
+        "help": "ferramenta de sessão: nave e itens após o cálculo de cada quadro, nos quadros de menu A..B",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -3733,9 +6587,9 @@
       "group": "tools",
       "help": "session tool: also dump player bullets",
       "ja": {
-        "help": "セッションツール: 自機弾もダンプする",
         "label": "セッション自機弾",
         "summary": "自機弾も記録",
+        "help": "セッションツール: 自機弾もダンプする",
         "unit": "",
         "words": []
       },
@@ -3750,15 +6604,36 @@
         "android"
       ],
       "ru": {
-        "help": "会话工具：同时转储自机子弹",
-        "label": "会话自机子弹",
-        "summary": "同时记录自机子弹",
+        "label": "Пули игрока в сессии",
+        "summary": "Также записывать пули игрока",
+        "help": "инструмент сессии: также выводить пули игрока",
         "unit": "",
         "words": []
       },
       "summary": "Also log player bullets",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "会话中的自机子弹",
+        "summary": "同时记录自机子弹",
+        "help": "会话工具：同时输出自机子弹",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Balas del jugador en la sesión",
+        "summary": "registrar también las balas del jugador",
+        "help": "herramienta de sesión: volcar también las balas del jugador",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Tiros da nave na sessão",
+        "summary": "registrar também os tiros da nave",
+        "help": "ferramenta de sessão: também gerar o dump dos tiros da nave",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "dev",
@@ -3766,9 +6641,9 @@
       "group": "tools",
       "help": "demosync tool: enemies and bullets per frame",
       "ja": {
-        "help": "demosync ツール: フレームごとの敵と弾",
         "label": "弾ダンプ",
         "summary": "毎フレームの敵と弾を記録",
+        "help": "demosync ツール: フレームごとの敵と弾",
         "unit": "",
         "words": []
       },
@@ -3783,15 +6658,36 @@
         "android"
       ],
       "ru": {
-        "help": "demosync 工具：每帧的敌人和弹幕",
-        "label": "弹幕转储",
-        "summary": "记录每帧的敌人和弹幕",
+        "label": "Дамп пуль",
+        "summary": "Записывать врагов и пули на каждом кадре",
+        "help": "инструмент demosync: враги и пули по кадрам",
         "unit": "",
         "words": []
       },
       "summary": "Log enemies and bullets each frame",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "子弹转储",
+        "summary": "记录每帧的敌人和子弹",
+        "help": "demosync 工具：按帧记录敌人和子弹",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Volcado de balas",
+        "summary": "registrar enemigos y balas de cada fotograma",
+        "help": "herramienta demosync: enemigos y balas por fotograma",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Dump de tiros",
+        "summary": "registrar inimigos e tiros a cada quadro",
+        "help": "ferramenta demosync: inimigos e tiros por quadro",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "dev",
@@ -3799,9 +6695,9 @@
       "group": "tools",
       "help": "demosync tool: player and items per frame",
       "ja": {
-        "help": "demosync ツール: フレームごとの自機とアイテム",
         "label": "アイテムダンプ",
         "summary": "毎フレームの自機とアイテムを記録",
+        "help": "demosync ツール: フレームごとの自機とアイテム",
         "unit": "",
         "words": []
       },
@@ -3816,15 +6712,36 @@
         "android"
       ],
       "ru": {
-        "help": "demosync 工具：每帧的自机和道具",
-        "label": "道具转储",
-        "summary": "记录每帧的自机和道具",
+        "label": "Дамп предметов",
+        "summary": "Записывать игрока и предметы на каждом кадре",
+        "help": "инструмент demosync: игрок и предметы по кадрам",
         "unit": "",
         "words": []
       },
       "summary": "Log player and items each frame",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "道具转储",
+        "summary": "记录每帧的自机和道具",
+        "help": "demosync 工具：按帧记录自机和道具",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Volcado de objetos",
+        "summary": "registrar el jugador y los objetos de cada fotograma",
+        "help": "herramienta demosync: el jugador y los objetos por fotograma",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Dump de itens",
+        "summary": "registrar a nave e os itens a cada quadro",
+        "help": "ferramenta demosync: nave e itens por quadro",
+        "unit": "",
+        "words": []
+      }
     },
     {
       "audience": "dev",
@@ -3832,14 +6749,14 @@
       "group": "tools",
       "help": "demosync tool: effects of that type per frame",
       "ja": {
-        "help": "demosync ツール: フレームごとのその種類のエフェクト",
         "label": "エフェクトダンプ",
         "summary": "毎フレームの指定種類のエフェクトを記録",
+        "help": "demosync ツール: フレームごとのその種類のエフェクト",
         "unit": "",
         "words": [
           {
-            "label": "オフ",
-            "value": ""
+            "value": "",
+            "label": "オフ"
           }
         ]
       },
@@ -3856,14 +6773,14 @@
         "android"
       ],
       "ru": {
-        "help": "demosync 工具：每帧该类型的特效",
-        "label": "特效转储",
-        "summary": "记录每帧某一类型的特效",
+        "label": "Дамп эффектов",
+        "summary": "Записывать эффекты одного типа на каждом кадре",
+        "help": "инструмент demosync: эффекты этого типа по кадрам",
         "unit": "",
         "words": [
           {
-            "label": "关闭",
-            "value": ""
+            "value": "",
+            "label": "Выкл."
           }
         ]
       },
@@ -3874,7 +6791,43 @@
           "label": "Off",
           "value": ""
         }
-      ]
+      ],
+      "zh": {
+        "label": "特效转储",
+        "summary": "记录每帧某一类型的特效",
+        "help": "demosync 工具：按帧记录该类型的特效",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "关闭"
+          }
+        ]
+      },
+      "es": {
+        "label": "Volcado de efectos",
+        "summary": "registrar efectos de un tipo en cada fotograma",
+        "help": "herramienta demosync: efectos de ese tipo por fotograma",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desactivado"
+          }
+        ]
+      },
+      "pt": {
+        "label": "Dump de efeitos",
+        "summary": "registrar efeitos de um tipo a cada quadro",
+        "help": "ferramenta demosync: efeitos desse tipo por quadro",
+        "unit": "",
+        "words": [
+          {
+            "value": "",
+            "label": "Desligado"
+          }
+        ]
+      }
     },
     {
       "audience": "dev",
@@ -3882,9 +6835,9 @@
       "group": "tools",
       "help": "tests: print every parsed .sht file",
       "ja": {
-        "help": "テスト用: 読み込んだ .sht ファイルをすべて表示する",
         "label": "ショットファイルダンプ",
         "summary": "読み込んだショットファイルをすべて表示",
+        "help": "テスト用: 読み込んだ .sht ファイルをすべて表示する",
         "unit": "",
         "words": []
       },
@@ -3899,15 +6852,36 @@
         "android"
       ],
       "ru": {
-        "help": "测试用：输出所有已解析的 .sht 文件",
-        "label": "机体文件转储",
-        "summary": "输出所有已解析的机体文件",
+        "label": "Дамп файлов стрельбы",
+        "summary": "Выводить каждый разобранный файл стрельбы",
+        "help": "тесты: выводить каждый разобранный файл .sht",
         "unit": "",
         "words": []
       },
       "summary": "Print every parsed shot file",
       "unit": "",
-      "words": []
+      "words": [],
+      "zh": {
+        "label": "射击文件转储",
+        "summary": "输出所有已解析的射击文件",
+        "help": "测试：输出所有已解析的 .sht 文件",
+        "unit": "",
+        "words": []
+      },
+      "es": {
+        "label": "Volcado de archivos de disparo",
+        "summary": "imprimir todos los archivos de disparo analizados",
+        "help": "pruebas: imprimir todos los archivos .sht analizados",
+        "unit": "",
+        "words": []
+      },
+      "pt": {
+        "label": "Dump de arquivos de tiro",
+        "summary": "gerar um dump de todos os arquivos de tiro analisados",
+        "help": "teste: gerar um dump de todos os arquivos .sht analisados",
+        "unit": "",
+        "words": []
+      }
     }
   ],
   "groups": [
@@ -3917,9 +6891,18 @@
         "title": "よく使う"
       },
       "ru": {
+        "title": "Общие"
+      },
+      "title": "Common",
+      "zh": {
         "title": "常用"
       },
-      "title": "Common"
+      "es": {
+        "title": "Frecuentes"
+      },
+      "pt": {
+        "title": "Comuns"
+      }
     },
     {
       "id": "game_data",
@@ -3927,9 +6910,18 @@
         "title": "ゲームデータ"
       },
       "ru": {
+        "title": "Данные игры"
+      },
+      "title": "Game data",
+      "zh": {
         "title": "游戏数据"
       },
-      "title": "Game data"
+      "es": {
+        "title": "Datos del juego"
+      },
+      "pt": {
+        "title": "Dados do jogo"
+      }
     },
     {
       "id": "language",
@@ -3937,9 +6929,18 @@
         "title": "言語"
       },
       "ru": {
+        "title": "Язык"
+      },
+      "title": "Language",
+      "zh": {
         "title": "语言"
       },
-      "title": "Language"
+      "es": {
+        "title": "Idioma"
+      },
+      "pt": {
+        "title": "Idioma"
+      }
     },
     {
       "id": "display",
@@ -3947,9 +6948,18 @@
         "title": "画面"
       },
       "ru": {
+        "title": "Отображение"
+      },
+      "title": "Display",
+      "zh": {
         "title": "显示"
       },
-      "title": "Display"
+      "es": {
+        "title": "Pantalla"
+      },
+      "pt": {
+        "title": "Tela"
+      }
     },
     {
       "id": "sound",
@@ -3957,9 +6967,18 @@
         "title": "サウンド"
       },
       "ru": {
+        "title": "Звук"
+      },
+      "title": "Sound",
+      "zh": {
         "title": "声音"
       },
-      "title": "Sound"
+      "es": {
+        "title": "Sonido"
+      },
+      "pt": {
+        "title": "Som"
+      }
     },
     {
       "id": "accessibility",
@@ -3967,9 +6986,18 @@
         "title": "アクセシビリティ"
       },
       "ru": {
+        "title": "Доступность"
+      },
+      "title": "Accessibility",
+      "zh": {
         "title": "辅助功能"
       },
-      "title": "Accessibility"
+      "es": {
+        "title": "Accesibilidad"
+      },
+      "pt": {
+        "title": "Acessibilidade"
+      }
     },
     {
       "id": "touch",
@@ -3977,9 +7005,18 @@
         "title": "タッチ操作"
       },
       "ru": {
-        "title": "触屏操作"
+        "title": "Сенсорное управление"
       },
-      "title": "Touch controls"
+      "title": "Touch controls",
+      "zh": {
+        "title": "触控操作"
+      },
+      "es": {
+        "title": "Controles táctiles"
+      },
+      "pt": {
+        "title": "Controles de toque"
+      }
     },
     {
       "id": "start_game",
@@ -3987,9 +7024,18 @@
         "title": "ゲーム開始"
       },
       "ru": {
-        "title": "游戏开始"
+        "title": "Запуск игры"
       },
-      "title": "Start game"
+      "title": "Start game",
+      "zh": {
+        "title": "启动游戏"
+      },
+      "es": {
+        "title": "Iniciar partida"
+      },
+      "pt": {
+        "title": "Iniciar o jogo"
+      }
     },
     {
       "id": "cheats",
@@ -3997,9 +7043,18 @@
         "title": "チート／デバッグ"
       },
       "ru": {
-        "title": "作弊/调试"
+        "title": "Читы/отладка"
       },
-      "title": "Cheats/debug"
+      "title": "Cheats/debug",
+      "zh": {
+        "title": "作弊与调试"
+      },
+      "es": {
+        "title": "Trampas/depuración"
+      },
+      "pt": {
+        "title": "Cheats e depuração"
+      }
     },
     {
       "id": "tools",
@@ -4007,15 +7062,27 @@
         "title": "録画／ツール"
       },
       "ru": {
-        "title": "录制/工具"
+        "title": "Запись/инструменты"
       },
-      "title": "Recording/tools"
+      "title": "Recording/tools",
+      "zh": {
+        "title": "录制与工具"
+      },
+      "es": {
+        "title": "Grabación/herramientas"
+      },
+      "pt": {
+        "title": "Gravação e ferramentas"
+      }
     }
   ],
   "languages": [
+    "zh",
     "ja",
     "en",
-    "ru"
+    "ru",
+    "es",
+    "pt"
   ],
   "version": 3
 }

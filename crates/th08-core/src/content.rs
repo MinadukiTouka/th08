@@ -93,23 +93,68 @@ pub fn has_content<S: AsRef<str>>(names: &[S]) -> bool {
 pub enum Content {
     Archive(Archive),
     Pack(Pack),
+    // A translation delta (`th08_<lang>.dat`) layered over the Japanese base; reads prefer the delta.
+    Layered(Box<Content>, Archive),
 }
 
 impl Content {
     // Start-up: th08.pak when the source has one, else th08.dat.
     pub async fn load(source: &Source) -> anyhow::Result<Self> {
+        Self::load_lang(source, "ja", None).await
+    }
+
+    // Start-up with the bundled translation language: the base, then `th08_<lang>.dat` from the config
+    // `patches` folder or the source itself. `ja` = the original.
+    pub async fn load_lang(
+        source: &Source,
+        lang: &str,
+        patches: Option<&std::path::Path>,
+    ) -> anyhow::Result<Self> {
         if source
             .names()
             .iter()
             .any(|n| n.eq_ignore_ascii_case(CONTENT_PACK))
         {
-            return Ok(Self::Pack(Pack::from_bytes(
-                source.read(CONTENT_PACK).await?,
-            )?));
+            let base = Self::Pack(Pack::from_bytes(source.read(CONTENT_PACK).await?)?);
+            return Self::with_delta(source, base, lang, patches).await;
         }
-        Ok(Self::Archive(Archive::from_bytes(
+        let base = Self::Archive(Archive::from_bytes(
             source.read("th08.dat").await?,
-        )?))
+        )?);
+        Self::with_delta(source, base, lang, patches).await
+    }
+
+    async fn with_delta(
+        source: &Source,
+        base: Self,
+        lang: &str,
+        patches: Option<&std::path::Path>,
+    ) -> anyhow::Result<Self> {
+        if lang == "ja" || lang.is_empty() {
+            return Ok(base);
+        }
+        let name = format!("th08_{lang}.dat");
+        let bytes = if let Some(p) = patches {
+            match std::fs::read(p.join(&name)) {
+                Ok(b) => Some(b),
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
+                Err(e) => return Err(e.into()),
+            }
+        } else {
+            None
+        };
+        let bytes = match bytes {
+            Some(b) => b,
+            None if source
+                .names()
+                .iter()
+                .any(|n| n.eq_ignore_ascii_case(&name)) =>
+            {
+                source.read(&name).await?
+            }
+            None => return Ok(base),
+        };
+        Ok(Self::Layered(Box::new(base), Archive::from_bytes(bytes)?))
     }
 
     fn read(&self, name: &str) -> th08_formats::archive::Result<Vec<u8>> {
@@ -119,6 +164,9 @@ impl Content {
                 PackError::NotFound(n) => ArchiveError::NotFound(n),
                 e => e.into(),
             }),
+            Self::Layered(base, over) => over
+                .read(name)
+                .or_else(|_| base.read(name)),
         }
     }
 
@@ -126,6 +174,7 @@ impl Content {
         match self {
             Self::Archive(a) => a.names(),
             Self::Pack(p) => p.names(),
+            Self::Layered(base, _) => base.names(),
         }
     }
 }
@@ -187,7 +236,7 @@ impl LogicView {
     pub fn new(content: impl Into<Content>) -> Self {
         let content = content.into();
         let fingerprint = match &content {
-            Content::Archive(_) => Fingerprint::default(),
+            Content::Archive(_) | Content::Layered(..) => Fingerprint::default(),
             Content::Pack(p) => Fingerprint::of_pack(p),
         };
         Self {
@@ -466,6 +515,26 @@ mod tests {
             (&b"jpg"[..], Some(&b"l"[..]))
         );
         assert_eq!(plain.present().image("th08logo.jpg").unwrap().1, None);
+    }
+
+    #[test]
+    fn translation_delta_is_layered_over_the_base() {
+        use crate::testdata::block_on;
+        let base = th08_formats::archive::pack(&[
+            ("ecldata1.ecl", b"base"),
+            ("msg1a.dat", b"same"),
+        ]);
+        let delta = th08_formats::archive::pack(&[("ecldata1.ecl", b"translated")]);
+        let source = Source::new(Mem(vec![
+            ("th08.dat", base),
+            ("th08_zh.dat", delta),
+        ]));
+        let c = block_on(Content::load_lang(&source, "zh", None)).unwrap();
+        assert_eq!(c.read("ecldata1.ecl").unwrap(), b"translated");
+        assert_eq!(c.read("msg1a.dat").unwrap(), b"same");
+        assert_eq!(c.names(), ["ecldata1.ecl", "msg1a.dat"]);
+        let ja = block_on(Content::load_lang(&source, "ja", None)).unwrap();
+        assert_eq!(ja.read("ecldata1.ecl").unwrap(), b"base");
     }
 
     #[test]

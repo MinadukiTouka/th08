@@ -131,11 +131,12 @@ pub fn select(s: &Settings) -> Option<Mounted> {
     }
 }
 
-// The game text language code: `game_text`, `follow` = the screen language.
+// The game text language code: `game_text`, defaulting to the original Japanese. Translation packs are no longer
+// downloaded by the launcher; the full package ships the text as a data delta instead.
 pub fn game_text(s: &Settings) -> String {
     s.game_text
         .clone()
-        .unwrap_or_else(|| crate::i18n::resolve(s.language).code().to_string())
+        .unwrap_or_else(|| "ja".into())
 }
 
 // An installed pack as the settings screens list it.

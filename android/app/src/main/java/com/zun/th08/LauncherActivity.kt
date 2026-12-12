@@ -71,6 +71,7 @@ class LauncherActivity : ComponentActivity(), LauncherActions {
         }
         Thread {
             runCatching { copyBundledPacks() }.onFailure { Log.e("th08", "bundled packs: $it") }
+            runCatching { copyBundledPatches() }.onFailure { Log.e("th08", "bundled patches: $it") }
             runOnUiThread { packCall("status") }
         }.start()
         checkUpdate()
@@ -348,6 +349,21 @@ class LauncherActivity : ComponentActivity(), LauncherActions {
         if (marker.readLinesOrNull() != seen.sorted()) {
             runCatching { PortCfg.writeAtomic(marker, seen.sorted().joinToString("\n", postfix = "\n")) }
                 .onFailure { Log.e("th08", "pack marker not saved: $it") }
+        }
+    }
+
+    // assets/patches/th08_<lang>.dat into filesDir/patches: the Rust content loader layers that delta over the
+    // Japanese base. `androidResources.noCompress` keeps the files readable by descriptor.
+    private fun copyBundledPatches() {
+        val names = assets.list("patches")?.filter { it.endsWith(".dat", ignoreCase = true) } ?: return
+        val dst = File(filesDir, "patches").also { it.mkdirs() }
+        for (name in names) {
+            val out = File(dst, name)
+            val len = runCatching { assets.openFd("patches/$name").use { it.length } }.getOrNull() ?: continue
+            if (out.isFile && out.length() == len) continue
+            runCatching {
+                assets.open("patches/$name").use { i -> out.outputStream().use { i.copyTo(it) } }
+            }.onFailure { Log.e("th08", "bundled patch $name not copied: $it") }
         }
     }
 

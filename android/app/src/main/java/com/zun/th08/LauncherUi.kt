@@ -304,6 +304,9 @@ private fun SettingsList(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (status != null) item(key = "status") { Block { status() } }
+        item(key = "language_hint") {
+            LanguageHint(rows.firstOrNull { it.e.key == "language" }, act)
+        }
         groupBlocks(groups, player, act, showInfo)
         item(key = "saves") {
             Header(str(R.string.saves_title))
@@ -348,11 +351,46 @@ private fun LazyListScope.groupBlocks(
         item(key = "g:" + g.id + rs.first().e.developer) {
             Header(g.title(LocalLang.current))
             Block { rs.forEach { SettingRow(it, act, showInfo) } }
-            if (g.id == "language" && !rs.first().e.developer) {
-                Spacer(Modifier.size(8.dp))
-                TranslationsBlock(act)
-            }
         }
+    }
+}
+
+// Always-visible language entry above the settings groups: the icon and English word make the selector findable even
+// when the current interface text is unreadable. Tapping opens the same choices as the `language` row.
+@Composable
+private fun LanguageHint(row: Setting?, act: LauncherActions) {
+    if (row == null) return
+    var open by rememberSaveable { mutableStateOf(false) }
+    val e = row.e
+    val shown = e.show(row.value)
+    ShellRow(
+        title = "🌐 Language",
+        summary = shown,
+        modifier = Modifier.clickable { open = true },
+    ) { Icon(Icons.Default.KeyboardArrowDown, null) }
+    if (open) {
+        val opts = e.options().orEmpty()
+        AlertDialog(
+            onDismissRequest = { open = false },
+            title = { Text("🌐 Language") },
+            text = {
+                Column {
+                    opts.forEach { v ->
+                        TextButton(
+                            onClick = { open = false; act.change(row, v) },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(
+                                e.show(v),
+                                modifier = Modifier.fillMaxWidth(),
+                                textAlign = TextAlign.Start,
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { open = false }) { Text(str(R.string.cancel)) } },
+        )
     }
 }
 
@@ -492,15 +530,8 @@ private fun SettingRow(r: Setting, act: LauncherActions, showInfo: (String, Stri
     val info = { showInfo(t.label, details) }
     var editing by rememberSaveable(e.key) { mutableStateOf(false) }
     var cheatConfirm by rememberSaveable(e.key) { mutableStateOf(false) }
-    // `game_text`: follow / ja, then the installed pack languages, then the current value if no pack of it is installed.
-    val packs = if (e.key == "game_text") {
-        val inst = LocalPacks.current.installed.filter { it.language != "ja" }.distinctBy { it.language }
-            .associate { it.language to if (it.title.isEmpty()) it.language else "${it.language} — ${it.title}" }
-        val missing = r.value.takeIf { it !in inst && it !in listOf("", "follow", "ja") }
-        if (missing == null) inst else inst + (missing to str(R.string.tr_missing, missing))
-    } else emptyMap()
-    val opts = e.options()?.let { it + packs.keys.filter { k -> k !in it } }
-    val shown: @Composable (String) -> String = { v -> packs[v] ?: e.show(v) }
+    val opts = e.options()
+    val shown: @Composable (String) -> String = { v -> e.show(v) }
     when {
         e.kind == Kind.Bool -> {
             ShellRow(
@@ -526,7 +557,7 @@ private fun SettingRow(r: Setting, act: LauncherActions, showInfo: (String, Stri
             }
         }
         // 2–3 options: segmented buttons in the row.
-        opts != null && opts.size <= 3 && e.key != "game_text" -> ShellRow(t.label, t.summary, info = info, below = {
+        opts != null && opts.size <= 3 -> ShellRow(t.label, t.summary, info = info, below = {
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                 opts.forEachIndexed { i, v ->
                     SegmentedButton(

@@ -1,4 +1,5 @@
-//! Launcher and port-menu languages: ja / ru string tables, system locale detection and the egui CJK fallback font.
+//! Launcher and port-menu languages: ja / zh / ru / es / pt string tables, system locale detection and the egui CJK
+//! fallback font.
 
 use crate::settings::{ENTRIES, Entry, Group};
 use std::collections::HashMap;
@@ -6,21 +7,28 @@ use std::sync::{OnceLock, RwLock};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Lang {
+    Zh,
     Ja,
     En,
     Ru,
+    Es,
+    Pt,
 }
 
 impl Lang {
-    pub const ALL: [Lang; 3] = [Lang::Ja, Lang::En, Lang::Ru];
+    // The selector order: Chinese, Japanese, English, Russian, Spanish, Portuguese.
+    pub const ALL: [Lang; 6] = [Lang::Zh, Lang::Ja, Lang::En, Lang::Ru, Lang::Es, Lang::Pt];
     // Languages with a string table; English is the source text.
-    pub const TRANSLATED: [Lang; 2] = [Lang::Ja, Lang::Ru];
+    pub const TRANSLATED: [Lang; 5] = [Lang::Zh, Lang::Ja, Lang::Ru, Lang::Es, Lang::Pt];
 
     pub fn code(self) -> &'static str {
         match self {
+            Lang::Zh => "zh",
             Lang::Ja => "ja",
             Lang::En => "en",
             Lang::Ru => "ru",
+            Lang::Es => "es",
+            Lang::Pt => "pt",
         }
     }
 
@@ -28,7 +36,7 @@ impl Lang {
         Lang::ALL.into_iter().find(|l| l.code() == c)
     }
 
-    // BCP 47 (`ja-JP`, navigator.language) or POSIX (`ru_RU.UTF-8`) tag: ja / ru, everything else English.
+    // BCP 47 (`ja-JP`, navigator.language) or POSIX (`ru_RU.UTF-8`) tag.
     pub fn from_locale(tag: &str) -> Lang {
         let primary = tag
             .split(['-', '_', '.', '@'])
@@ -36,10 +44,11 @@ impl Lang {
             .unwrap_or("")
             .to_ascii_lowercase();
         match primary.as_str() {
+            "zh" => Lang::Zh,
             "ja" => Lang::Ja,
             "ru" => Lang::Ru,
-            // The fork's Chinese texts live in the `ru` table (the Russian slot was repurposed).
-            "zh" => Lang::Ru,
+            "es" => Lang::Es,
+            "pt" => Lang::Pt,
             _ => Lang::En,
         }
     }
@@ -271,8 +280,11 @@ type Table = HashMap<String, String>;
 
 fn source(lang: Lang) -> Option<&'static str> {
     match lang {
+        Lang::Zh => Some(include_str!("../i18n/zh.toml")),
         Lang::Ja => Some(include_str!("../i18n/ja.toml")),
         Lang::Ru => Some(include_str!("../i18n/ru.toml")),
+        Lang::Es => Some(include_str!("../i18n/es.toml")),
+        Lang::Pt => Some(include_str!("../i18n/pt.toml")),
         Lang::En => None,
     }
 }
@@ -303,11 +315,17 @@ fn parse(text: &str) -> Table {
 }
 
 fn table(lang: Lang) -> Option<&'static Table> {
+    static ZH: OnceLock<Table> = OnceLock::new();
     static JA: OnceLock<Table> = OnceLock::new();
     static RU: OnceLock<Table> = OnceLock::new();
+    static ES: OnceLock<Table> = OnceLock::new();
+    static PT: OnceLock<Table> = OnceLock::new();
     let cell = match lang {
+        Lang::Zh => &ZH,
         Lang::Ja => &JA,
         Lang::Ru => &RU,
+        Lang::Es => &ES,
+        Lang::Pt => &PT,
         Lang::En => return None,
     };
     Some(cell.get_or_init(|| parse(source(lang).unwrap())))
@@ -455,7 +473,7 @@ mod tests {
             .collect()
     }
 
-    // Every source id is translated in ja and ru, with the same placeholders, and no table holds a stale id.
+    // Every source id is translated in every table, with the same placeholders, and no table holds a stale id.
     #[test]
     fn tables_complete() {
         let src = source_strings();
@@ -493,8 +511,9 @@ mod tests {
         ))
         .unwrap();
         let words = ENTRIES.iter().flat_map(|e| e.words.iter().map(|(_, w)| *w));
-        let missing: String = [source(Lang::Ja).unwrap(), source(Lang::Ru).unwrap()]
+        let missing: String = Lang::TRANSLATED
             .into_iter()
+            .filter_map(source)
             .chain(words)
             .flat_map(str::chars)
             .filter(|c| !c.is_ascii() && font.glyph_id(*c).0 == 0)
@@ -507,10 +526,14 @@ mod tests {
 
     #[test]
     fn locale_tags() {
+        assert_eq!(Lang::from_locale("zh-CN"), Lang::Zh);
+        assert_eq!(Lang::from_locale("zh_TW.UTF-8"), Lang::Zh);
         assert_eq!(Lang::from_locale("ja-JP"), Lang::Ja);
         assert_eq!(Lang::from_locale("ja"), Lang::Ja);
         assert_eq!(Lang::from_locale("ru_RU.UTF-8"), Lang::Ru);
         assert_eq!(Lang::from_locale("RU"), Lang::Ru);
+        assert_eq!(Lang::from_locale("es-ES"), Lang::Es);
+        assert_eq!(Lang::from_locale("pt-BR"), Lang::Pt);
         assert_eq!(Lang::from_locale("en-US"), Lang::En);
         assert_eq!(Lang::from_locale("de_DE@euro"), Lang::En);
         assert_eq!(Lang::from_locale("C"), Lang::En);
@@ -530,6 +553,6 @@ mod tests {
             ui_fmt(Lang::En, "set_by", &[("source", "--stage")]),
             "set by --stage"
         );
-        assert_eq!(group_title(Lang::Ru, Group::Display), "显示");
+        assert_eq!(group_title(Lang::Zh, Group::Display), "显示");
     }
 }
