@@ -4,7 +4,7 @@
 
 ## 下载
 
-- `th08-1.2.0-android-apk.apk`（42,742,542 B，**不含 `th08.dat` / `thbgm.dat`**）
+- `th08-1.2.0-android-apk.apk`（42,742,558 B，**不含 `th08.dat` / `thbgm.dat`**）
 - `SHA256SUMS`
 
 ## 安装

@@ -93,5 +93,5 @@
   <string name="grant_files_access">Permitir el acceso a Download</string>
   <string name="cheat_move_title">¿Activar el movimiento con trucos?</string>
   <string name="cheat_move_warning">El arrastre táctil ya no tendrá límite de velocidad y FOCUS ya no lo ralentizará. Las repeticiones guardan su movimiento en un archivo .rpyv junto al .rpy; si copias solo el .rpy, es posible que la repetición no coincida.</string>
-  <string name="repo_url" translatable="false">https://github.com/MinadukiTouka/th08</string>
+  <string name="repo_url" translatable="false">https://minadukitouka.github.io/touka-touhou-droid/</string>
 </resources>
