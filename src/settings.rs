@@ -554,7 +554,7 @@ pub const ENTRIES: &[Entry] = &[
         summary: "Language of dialogue and other game text",
         unit: "",
         words: &[
-            ("ja", "日本語 (original)"),
+            ("ja", "日本語"),
             ("zh", "简体中文"),
             ("en", "English"),
         ],

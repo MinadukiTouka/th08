@@ -127,7 +127,7 @@ summary = "游戏内对话等文本的语言"
 help = "对话及其他游戏内文本的语言：ja（原版）、zh（简体中文）、en（英语）；翻译以差分补丁内置在 full 包"
 
 [entry.game_text.words]
-ja = "日本語（原版）"
+ja = "日本語"
 zh = "简体中文"
 en = "English"
 

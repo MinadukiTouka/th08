@@ -346,7 +346,8 @@ private fun LazyListScope.groupBlocks(
     showInfo: (String, String) -> Unit,
 ) {
     for (g in groups) {
-        val rs = rows.filter { it.e.group == g.id }
+        // The `language` row is shown by the always-visible LanguageHint above the groups.
+        val rs = rows.filter { it.e.group == g.id && it.e.key != "language" }
         if (rs.isEmpty()) continue
         item(key = "g:" + g.id + rs.first().e.developer) {
             Header(g.title(LocalLang.current))
@@ -360,7 +361,7 @@ private fun LazyListScope.groupBlocks(
 @Composable
 private fun LanguageHint(row: Setting?, act: LauncherActions) {
     if (row == null) return
-    var open by rememberSaveable { mutableStateOf(false) }
+    var open by remember { mutableStateOf(false) }
     val e = row.e
     val shown = e.show(row.value)
     ShellRow(

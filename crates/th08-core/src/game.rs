@@ -305,7 +305,9 @@ impl Ctx {
         let data_lang = core.data_lang.clone();
         let patches = core.patches.clone();
         let mut archive = LogicView::new(
-            crate::content::Content::load_lang(&source, &data_lang, patches.as_deref()).await?,
+            crate::content::Content::load_lang(&source, &data_lang, patches.as_deref())
+                .await
+                .context("loading game content (th08.dat / translation patch)")?,
         );
         if let Some(o) = overlay {
             archive.mount(o);

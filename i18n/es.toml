@@ -127,7 +127,7 @@ summary = "idioma de los diálogos y demás textos del juego"
 help = "idioma de los diálogos y demás textos del juego: ja (original), zh (chino simplificado) o en (inglés); la traducción viene incluida en el paquete completo como parche delta"
 
 [entry.game_text.words]
-ja = "日本語 (original)"
+ja = "日本語"
 zh = "简体中文"
 en = "English"
 
