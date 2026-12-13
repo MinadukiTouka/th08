@@ -53,7 +53,7 @@ AAudio 音频和输入层编译成 arm64-v8a 原生库，配一个 Kotlin Compos
 
 | 文件 | 大小 | SHA256 |
 | --- | --- | --- |
-| [th08-1.4.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/th08-1.4.0-android-apk.apk) | 37,912,133 B | `8a4a5256012cd70141e12e3edee2a20363f9ae46075abb518669476666e3cc5e` |
+| [th08-1.4.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/th08-1.4.0-android-apk.apk) | 38,082,053 B | `d86ba23ea9641452572e90b16fd91dbf7a77b2ca4f2c90eefe8f71eb0a01b1b4` |
 
 - 发布页：[Releases](https://github.com/MinadukiTouka/th08/releases)
 - 校验文件：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/SHA256SUMS)
@@ -363,7 +363,7 @@ into arm64-v8a native libraries, with a Kotlin Compose launcher. Package name: *
 
 | File | Size | SHA256 |
 | --- | --- | --- |
-| [th08-1.4.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/th08-1.4.0-android-apk.apk) | 37,912,133 B | `8a4a5256012cd70141e12e3edee2a20363f9ae46075abb518669476666e3cc5e` |
+| [th08-1.4.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/th08-1.4.0-android-apk.apk) | 38,082,053 B | `d86ba23ea9641452572e90b16fd91dbf7a77b2ca4f2c90eefe8f71eb0a01b1b4` |
 
 - Releases: [github.com/MinadukiTouka/th08/releases](https://github.com/MinadukiTouka/th08/releases)
 - Checksums: [SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/SHA256SUMS)
@@ -700,7 +700,7 @@ arm64-v8a のネイティブライブラリへコンパイルし、Kotlin Compos
 
 | ファイル | サイズ | SHA256 |
 | --- | --- | --- |
-| [th08-1.4.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/th08-1.4.0-android-apk.apk) | 37,912,133 B | `8a4a5256012cd70141e12e3edee2a20363f9ae46075abb518669476666e3cc5e` |
+| [th08-1.4.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/th08-1.4.0-android-apk.apk) | 38,082,053 B | `d86ba23ea9641452572e90b16fd91dbf7a77b2ca4f2c90eefe8f71eb0a01b1b4` |
 
 - リリース：[Releases](https://github.com/MinadukiTouka/th08/releases)
 - チェックサム：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/SHA256SUMS)
