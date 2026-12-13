@@ -2220,6 +2220,13 @@ impl Settings {
         &self,
         renderer: &mut dyn th08_core::drawlist::Renderer,
     ) -> Option<std::sync::Arc<th08_core::content::Overlay>> {
+        let gbk = crate::packs::game_text(self) == "zh";
+        if let Some(g) = renderer
+            .as_any_mut()
+            .downcast_mut::<th08_render::gfx::Gfx>()
+        {
+            g.set_text_encoding(gbk);
+        }
         let m = crate::packs::select(self)?;
         let overlay = m.overlay();
         if let Some(g) = renderer
@@ -2227,6 +2234,7 @@ impl Settings {
             .downcast_mut::<th08_render::gfx::Gfx>()
         {
             g.set_pack(m.text);
+            g.set_text_encoding(gbk);
         }
         overlay
     }

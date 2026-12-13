@@ -15,6 +15,12 @@ pub fn decode(bytes: &[u8]) -> String {
     encoding_rs::SHIFT_JIS.decode(bytes).0.into_owned()
 }
 
+// The Simplified Chinese data uses GBK for its translated text (the EXE stores it XORed; the msg parser
+// removes the XOR before this point).
+pub fn decode_gbk(bytes: &[u8]) -> String {
+    encoding_rs::GBK.decode(bytes).0.into_owned()
+}
+
 impl<'a> SjisStr<'a> {
     pub fn as_bytes(&self) -> &'a [u8] {
         self.0
@@ -53,6 +59,9 @@ impl SjisString {
     }
     pub fn decode(&self) -> String {
         decode(&self.0)
+    }
+    pub fn decode_gbk(&self) -> String {
+        decode_gbk(&self.0)
     }
 }
 

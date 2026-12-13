@@ -2,8 +2,8 @@
 
 **语言 / Language / 言語：** [中文](#中文) · [English](#english) · [日本語](#日本語)
 
-> **最新版本 / Latest / 最新版：v1.4.0**（2026-12-13）
-> **下载 / Download / ダウンロード：** [th08-1.4.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/th08-1.4.0-android-apk.apk)
+> **最新版本 / Latest / 最新版：v1.4.1**（2026-12-13）
+> **下载 / Download / ダウンロード：** [th08-1.4.1-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.1/th08-1.4.1-android-apk.apk)
 > **平台 / Platform / 対応：** Android 5.0+ / arm64-v8a（GLES 3.0） · 约 38 MB · 公开包含中英差分补丁、不含本体数据 / public APK with zh/en delta patches, no base game data / 公開 APK は中英差分パッチのみ、本体データなし
 > **测试与反馈 QQ 群 / Test & feedback QQ group / テスト・フィードバック QQ グループ：1074127230**
 > 以下中文、English、日本語三个章节都是完整说明 / Each section below is complete / 以下の 3 章はすべて完全版です。
@@ -53,10 +53,10 @@ AAudio 音频和输入层编译成 arm64-v8a 原生库，配一个 Kotlin Compos
 
 | 文件 | 大小 | SHA256 |
 | --- | --- | --- |
-| [th08-1.4.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/th08-1.4.0-android-apk.apk) | 38,082,053 B | `d86ba23ea9641452572e90b16fd91dbf7a77b2ca4f2c90eefe8f71eb0a01b1b4` |
+| [th08-1.4.1-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.1/th08-1.4.1-android-apk.apk) | 38,081,179 B | `e020df198a046b8d2b2cfeba367c4cb6c4beef70472c9e1f4aaa84c76eb394f6` |
 
 - 发布页：[Releases](https://github.com/MinadukiTouka/th08/releases)
-- 校验文件：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/SHA256SUMS)
+- 校验文件：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.4.1/SHA256SUMS)
 - **公开包可以自由传播、转载、镜像**；它只含 GPL 代码、自制资源和中文/英文差分补丁，不含 `th08.dat` / `thbgm.dat`。
 
 ### 安装
@@ -193,7 +193,7 @@ Windows 宿主（无需 WSL/MSYS）的完整说明见
 gradle.bat -p android assembleRelease ^
   -Pth08.abis=arm64-v8a -Pth08.minSdk=21 -Pth08.profile=release ^
   -Pth08.channel=release -Pth08.keystore=path\to\keystore.properties ^
-  -Pth08.versionName=1.4.0 -Pth08.versionCode=497823 ^
+  -Pth08.versionName=1.4.1 -Pth08.versionCode=498742 ^
   -Pth08.patches=game-data\th08\patches ^
   -Pth08.schemaFile=tools/android/settings_schema.json
 ```
@@ -206,7 +206,7 @@ gradle.bat -p android assembleRelease ^
 - `-Pth08.minify=false` 关闭 R8，低内存机器上更快，但 APK 更大。
 - `-Pth08.profile=dev` 会得到未优化的 `libth08.so`，游戏会变慢；发布务必用 `release`。
 - 只打 `arm64-v8a`；`x86_64` 模拟器需要自行加 ABI，未做验证。
-- 版本号规则：`versionCode` 单调递增；1.4.0 为 `497823`。
+- 版本号规则：`versionCode` 单调递增；1.4.1 为 `498742`。
 
 ### 已验证设备
 
@@ -218,6 +218,10 @@ gradle.bat -p android assembleRelease ^
 触控、高刷、音频、安装体积都必须在真机上验证；模拟器只能做冒烟测试。
 
 ### 更新日志
+
+**1.4.1（2026-12-13）**
+
+- 修复：简体中文剧情对话乱码。中文 `msg` 文本是 GBK，之前按 Shift-JIS 解码；现在按所选游戏语言用 GBK 解码对话/结局/音乐评论，界面和内置文本不受影响
 
 **1.4.0（2026-12-13）**
 
@@ -283,7 +287,7 @@ docs/BUILD_WINDOWS.md    Windows 构建说明
 
 ### 分发说明
 
-- **公开包**（`th08-1.4.0-android-apk.apk`，不含本体游戏数据，内置中英差分补丁）：可以自由传播、转载、镜像，
+- **公开包**（`th08-1.4.1-android-apk.apk`，不含本体游戏数据，内置中英差分补丁）：可以自由传播、转载、镜像，
   保留本仓库链接即可。
 - **内置数据后的 APK**：含原版 `th08.dat` / `thbgm.dat`，属于个人副本，请不要二次分发。
 - 用 MT 管理器改签过的内置数据包不能覆盖安装公开包；用官方 keystore 构建的内置包与公开包同签名，
@@ -363,10 +367,10 @@ into arm64-v8a native libraries, with a Kotlin Compose launcher. Package name: *
 
 | File | Size | SHA256 |
 | --- | --- | --- |
-| [th08-1.4.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/th08-1.4.0-android-apk.apk) | 38,082,053 B | `d86ba23ea9641452572e90b16fd91dbf7a77b2ca4f2c90eefe8f71eb0a01b1b4` |
+| [th08-1.4.1-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.1/th08-1.4.1-android-apk.apk) | 38,081,179 B | `e020df198a046b8d2b2cfeba367c4cb6c4beef70472c9e1f4aaa84c76eb394f6` |
 
 - Releases: [github.com/MinadukiTouka/th08/releases](https://github.com/MinadukiTouka/th08/releases)
-- Checksums: [SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/SHA256SUMS)
+- Checksums: [SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.4.1/SHA256SUMS)
 - **The public APK may be freely redistributed, reposted and mirrored.** It contains GPL code,
   self-made assets and the zh/en delta patches, but no `th08.dat` / `thbgm.dat`.
 
@@ -522,7 +526,7 @@ Public build (no base data, delta patches included, safe to publish):
 gradle.bat -p android assembleRelease ^
   -Pth08.abis=arm64-v8a -Pth08.minSdk=21 -Pth08.profile=release ^
   -Pth08.channel=release -Pth08.keystore=path\to\keystore.properties ^
-  -Pth08.versionName=1.4.0 -Pth08.versionCode=497823 ^
+  -Pth08.versionName=1.4.1 -Pth08.versionCode=498742 ^
   -Pth08.patches=game-data\th08\patches ^
   -Pth08.schemaFile=tools/android/settings_schema.json
 ```
@@ -536,7 +540,7 @@ Other notes:
 - `-Pth08.profile=dev` produces an unoptimized `libth08.so` and a slow game; always use `release`
   for releases.
 - Only `arm64-v8a` is built; add another ABI yourself for `x86_64` emulators, untested.
-- `versionCode` must increase monotonically; 1.4.0 is `497823`.
+- `versionCode` must increase monotonically; 1.4.1 is `498742`.
 
 ### Tested devices
 
@@ -549,6 +553,10 @@ Touch, high refresh, audio and install size must be verified on real devices; an
 a smoke test.
 
 ### Changelog
+
+**1.4.1 (2026-12-13)**
+
+- Fixed Simplified Chinese story-dialogue mojibake: the Chinese `msg` text is GBK and was decoded as Shift-JIS. Dialogue, endings and music comments now use GBK when the Chinese data language is selected; UI and built-in strings are unchanged.
 
 **1.4.0 (2026-12-13)**
 
@@ -614,7 +622,7 @@ docs/BUILD_WINDOWS.md    Windows build guide
 
 ### Distribution
 
-- **Public APK** (`th08-1.4.0-android-apk.apk`, no base game data; bundles the zh/en delta patches): may be freely redistributed,
+- **Public APK** (`th08-1.4.1-android-apk.apk`, no base game data; bundles the zh/en delta patches): may be freely redistributed,
   reposted and mirrored; keep a link to this repository.
 - **APK with bundled data**: contains the original `th08.dat` / `thbgm.dat`; it is a personal copy,
   please do not redistribute it.
@@ -700,10 +708,10 @@ arm64-v8a のネイティブライブラリへコンパイルし、Kotlin Compos
 
 | ファイル | サイズ | SHA256 |
 | --- | --- | --- |
-| [th08-1.4.0-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/th08-1.4.0-android-apk.apk) | 38,082,053 B | `d86ba23ea9641452572e90b16fd91dbf7a77b2ca4f2c90eefe8f71eb0a01b1b4` |
+| [th08-1.4.1-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.1/th08-1.4.1-android-apk.apk) | 38,081,179 B | `e020df198a046b8d2b2cfeba367c4cb6c4beef70472c9e1f4aaa84c76eb394f6` |
 
 - リリース：[Releases](https://github.com/MinadukiTouka/th08/releases)
-- チェックサム：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.4.0/SHA256SUMS)
+- チェックサム：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.4.1/SHA256SUMS)
 - **公開 APK は自由に再配布・転載・ミラーできます。** GPL コード、自作アセット、中英差分パッチのみで、
   `th08.dat` / `thbgm.dat` は含みません。
 
@@ -861,7 +869,7 @@ Windows ホスト（WSL/MSYS 不要）の詳細は
 gradle.bat -p android assembleRelease ^
   -Pth08.abis=arm64-v8a -Pth08.minSdk=21 -Pth08.profile=release ^
   -Pth08.channel=release -Pth08.keystore=path\to\keystore.properties ^
-  -Pth08.versionName=1.4.0 -Pth08.versionCode=497823 ^
+  -Pth08.versionName=1.4.1 -Pth08.versionCode=498742 ^
   -Pth08.patches=game-data\th08\patches ^
   -Pth08.schemaFile=tools/android/settings_schema.json
 ```
@@ -876,7 +884,7 @@ gradle.bat -p android assembleRelease ^
   必ず `release` を使ってください。
 - `arm64-v8a` のみビルドします。`x86_64` エミュレータ用はご自身で ABI を追加してください
   （未検証）。
-- `versionCode` は単調増加が必要です。1.4.0 は `497823`。
+- `versionCode` は単調増加が必要です。1.4.1 は `498742`。
 
 ### 検証済み端末
 
@@ -889,6 +897,10 @@ gradle.bat -p android assembleRelease ^
 スモークテスト程度に考えてください。
 
 ### 更新履歴
+
+**1.4.1（2026-12-13）**
+
+- 簡体字中国語のストーリー会話の文字化けを修正。中国語 `msg` は GBK なのに Shift-JIS としてデコードしていました。中国語データ選択時のみ会話・エンディング・音楽コメントを GBK でデコードし、UI と組み込み文字列は変更しません。
 
 **1.4.0（2026-12-13）**
 
@@ -955,7 +967,7 @@ docs/BUILD_WINDOWS.md    Windows ビルドガイド
 
 ### 配布について
 
-- **公開 APK**（`th08-1.4.0-android-apk.apk`、本体データなし・中英差分パッチ同梱）：自由に再配布、転載、
+- **公開 APK**（`th08-1.4.1-android-apk.apk`、本体データなし・中英差分パッチ同梱）：自由に再配布、転載、
   ミラーできます。本リポジトリへのリンクを残してください。
 - **データ内蔵 APK**：原作の `th08.dat` / `thbgm.dat` を含む個人用コピーです。再配布は
   しないでください。

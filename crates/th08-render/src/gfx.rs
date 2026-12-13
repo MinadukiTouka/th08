@@ -2296,6 +2296,15 @@ impl Gfx {
         self.pack.db = db;
     }
 
+    // The vanilla msg/ending/music text encoding (Simplified Chinese data is GBK; the original is Shift-JIS).
+    pub fn set_text_encoding(&mut self, gbk: bool) {
+        self.pack.db.set_raw_encoding(if gbk {
+            crate::textdb::RawEncoding::Gbk
+        } else {
+            crate::textdb::RawEncoding::ShiftJis
+        });
+    }
+
     // A mounted presentation pack's text side (I18N G2): texts, FileFont, overflow modes.
     pub fn set_pack(&mut self, pack: crate::textdb::PackText) {
         self.pack = pack;

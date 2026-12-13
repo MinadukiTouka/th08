@@ -28,6 +28,15 @@ impl PackText {
 pub struct TextDb {
     // Key string (`TextRef::key`) → translation.
     map: HashMap<String, String>,
+    // Vanilla msg/ending/music text encoding. The Simplified Chinese data uses GBK for every translated field.
+    raw_encoding: RawEncoding,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum RawEncoding {
+    #[default]
+    ShiftJis,
+    Gbk,
 }
 
 impl TextDb {
@@ -37,6 +46,14 @@ impl TextDb {
 
     pub fn is_empty(&self) -> bool {
         self.map.is_empty()
+    }
+
+    pub fn set_raw_encoding(&mut self, encoding: RawEncoding) {
+        self.raw_encoding = encoding;
+    }
+
+    pub fn raw_encoding(&self) -> RawEncoding {
+        self.raw_encoding
     }
 
     pub fn len(&self) -> usize {
@@ -58,7 +75,7 @@ impl TextDb {
     // decoded vanilla bytes.
     pub fn resolve(&self, key: &TextRef, raw: &SjisString) -> String {
         if self.map.is_empty() {
-            return raw.decode();
+            return self.decode_raw(key, raw);
         }
         match key {
             TextRef::Builtin { id, args } if !args.is_empty() => {
@@ -68,7 +85,26 @@ impl TextDb {
                 });
                 String::from_utf8_lossy(&out).into_owned()
             }
-            _ => self.get(key).map_or_else(|| raw.decode(), str::to_owned),
+            _ => self
+                .get(key)
+                .map_or_else(|| self.decode_raw(key, raw), str::to_owned),
+        }
+    }
+
+    fn decode_raw(&self, key: &TextRef, raw: &SjisString) -> String {
+        if self.raw_encoding == RawEncoding::Gbk
+            && matches!(
+                key,
+                TextRef::Msg { .. }
+                    | TextRef::Spell { .. }
+                    | TextRef::Ending { .. }
+                    | TextRef::MusicTitle { .. }
+                    | TextRef::MusicCmt { .. }
+            )
+        {
+            raw.decode_gbk()
+        } else {
+            raw.decode()
         }
     }
 }
@@ -98,6 +134,24 @@ mod tests {
         ]);
         assert_eq!(db.resolve(&t.key, &t.raw), t.raw.decode());
         assert_eq!(db.resolve(&TextRef::Dynamic, &t.raw), t.raw.decode());
+    }
+
+    #[test]
+    fn chinese_msg_uses_gbk() {
+        let mut db = TextDb::new();
+        db.set_raw_encoding(RawEncoding::Gbk);
+        let msg = Text::new(
+            TextRef::Msg {
+                file: 0,
+                entry: 0,
+                nth: 0,
+            },
+            SjisString(vec![0xc4, 0xe3, 0xba, 0xc3]),
+        );
+        assert_eq!(db.resolve(&msg.key, &msg.raw), "你好");
+        // Built-in / port strings remain Shift-JIS.
+        let b = Builtin::MenuTop(0).txt();
+        assert_eq!(db.resolve(&b.key, &b.raw), b.raw.decode());
     }
 
     #[test]
