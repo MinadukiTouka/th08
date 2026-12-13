@@ -1,7 +1,10 @@
 //! Audio back end: thbgm.dat BGM streaming (02 §1–§4), MIDI music mode and the SE voices (13 §1).
 #![allow(clippy::disallowed_methods)]
 
-use anyhow::{Context, Result};
+use anyhow::Result;
+#[cfg(not(target_os = "android"))]
+use anyhow::Context;
+#[cfg(not(target_os = "android"))]
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -9,6 +12,12 @@ use std::sync::{Arc, Mutex};
 use th08_core::assets::Source;
 
 use crate::bgm::{BgmSource, Pcm, PcmWriter};
+
+#[cfg(target_os = "android")]
+#[path = "android.rs"]
+mod android;
+#[cfg(target_os = "android")]
+use android::open_stream;
 
 // thbgm.fmt WAVEFORMATEX: 44100 Hz, stereo, 16-bit for every track.
 const BGM_RATE: f64 = 44100.0;
@@ -311,7 +320,7 @@ pub struct Audio {
     // thbgm.dat or thbgm.pak, chosen on the first play command (needs async reads of the source).
     bgm: Arc<Mutex<Option<Arc<BgmSource>>>>,
     mixer: Arc<Mutex<Mixer>>,
-    stream: Option<cpal::Stream>,
+    stream: Option<Stream>,
     // Port: output held by `pause`; `lost` is set by the error callback when the device or stream
     // is gone, so `resume` builds a new stream (the mixer keeps the BGM / voice positions).
     paused: bool,
@@ -777,6 +786,7 @@ impl th08_core::game::AudioOut for Audio {
 
 // Port: output device setup (prefers 44.1 kHz stereo so the BGM needs no resampling).
 // Android output callback in frames (10 ms at 48 kHz); the AAudio capacity is twice that.
+#[cfg(not(target_os = "android"))]
 const ANDROID_FRAMES: u32 = 480;
 
 // Port: device callback counts for the latency log (frames per callback = the mixer → device granularity).
@@ -811,11 +821,17 @@ impl Stats {
     }
 }
 
+#[cfg(target_os = "android")]
+type Stream = android::Stream;
+#[cfg(not(target_os = "android"))]
+type Stream = cpal::Stream;
+
 type OpenStream =
-    fn(Arc<Mutex<Mixer>>, Arc<AtomicBool>, Arc<Stats>, Option<u32>) -> Result<cpal::Stream>;
+    fn(Arc<Mutex<Mixer>>, Arc<AtomicBool>, Arc<Stats>, Option<u32>) -> Result<Stream>;
 
 // Android: with cpal's `realtime` feature the AAudio stream asks for the LowLatency performance mode (fast mixer /
 // MMAP path, buffer ≈ 2 bursts, tuned up by cpal on underruns) instead of the default deep-buffer path.
+#[cfg(not(target_os = "android"))]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "`lost` moves into the error callback"
@@ -825,7 +841,7 @@ fn open_stream(
     lost: Arc<AtomicBool>,
     stats: Arc<Stats>,
     buffer: Option<u32>,
-) -> Result<cpal::Stream> {
+) -> Result<Stream> {
     let host = cpal::default_host();
     let pick = |want: &str| {
         host.output_devices().ok()?.find(|d| {

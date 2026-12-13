@@ -1,12 +1,12 @@
 #!/bin/bash
 # usage: tools/android/cargo_android.sh OUT_DIR ABI... — libth08.so per ABI (arm64-v8a, x86_64) built with the NDK
 # clang into OUT_DIR/<abi>/ (debug info stripped). Run by the Gradle task cargoBuild (android/app/build.gradle.kts).
-# Env: ANDROID_SDK (else ANDROID_HOME), TH08_ANDROID_MIN_SDK (NDK clang API, default 26), TH08_ANDROID_PROFILE (cargo profile, default release).
+# Env: ANDROID_SDK (else ANDROID_HOME), TH08_ANDROID_MIN_SDK (NDK clang API, default 21), TH08_ANDROID_PROFILE (cargo profile, default release).
 set -euo pipefail
 out=$(realpath -m "$1"); shift
 cd "$(dirname "$0")/../.."
 SDK=${ANDROID_SDK:-${ANDROID_HOME:-$HOME/.local/share/android-sdk/Sdk}}
-API=${TH08_ANDROID_MIN_SDK:-26}
+API=${TH08_ANDROID_MIN_SDK:-21}
 PROFILE=${TH08_ANDROID_PROFILE:-release}
 NDK=${ANDROID_NDK_HOME:-$(ls -d "$SDK"/ndk/*/ | sort -V | tail -1)}; NDK=${NDK%/}
 NBIN=$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin

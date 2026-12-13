@@ -5,7 +5,7 @@
 //   th08.channel    release | dev (default) | debug: applicationId com.zun.th08[.dev|.debug] and app label
 //   th08.keystore   keystore.properties for release signing       th08.debugKey  debug keystore (default
 //                   (storeFile relative to the file)                             target/android/debug.keystore)
-//   th08.versionCode (1)   th08.versionName   th08.minSdk (26)   th08.profile (cargo profile, release)
+//   th08.versionCode (1)   th08.versionName   th08.minSdk (21)   th08.profile (cargo profile, release)
 //   th08.packs + th08.packIds   folder of translation packs + comma list of lang_xx ids to bundle (personal builds)
 //   th08.patches    folder of th08_zh.dat / th08_en.dat translation deltas bundled as assets/patches
 import java.util.Properties
@@ -20,7 +20,7 @@ val repoDir: File = rootDir.parentFile
 fun prop(name: String): String? = (findProperty(name) as String?)?.takeIf { it.isNotBlank() }
 
 val abiList = (prop("th08.abis") ?: "arm64-v8a").split(',').map { it.trim() }.filter { it.isNotEmpty() }
-val minSdkLevel = (prop("th08.minSdk") ?: "26").toInt()
+val minSdkLevel = (prop("th08.minSdk") ?: "21").toInt()
 val appChannel = (prop("th08.channel") ?: "dev").also {
     if (it !in listOf("release", "dev", "debug")) throw GradleException("th08.channel $it: release, dev or debug")
 }
@@ -242,8 +242,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    // Stored .so (extractNativeLibs=false) and stored .dat / .pak assets (AAsset fds, ARCH_D §2.1, ASSETS_FORMAT §3.5).
-    packaging { jniLibs { useLegacyPackaging = false } }
+    // API 21 extracts native libraries; newer versions keep them stored. .dat / .pak stay stored for AAsset fds.
+    packaging { jniLibs { useLegacyPackaging = true } }
     androidResources { noCompress += listOf("dat", "pak") }
 
     lint { checkReleaseBuilds = false }

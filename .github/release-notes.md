@@ -1,10 +1,10 @@
-# TH08 Android 移植 v1.3.0
+# TH08 Android 移植 v1.4.0
 
 东方永夜抄 1.00d 的 Android 原生移植（非官方，GPL-3.0）。公开包不含本体游戏数据，内置简体中文 / 英文差分补丁。
 
 ## 下载
 
-- `th08-1.3.0-android-apk.apk`（48,817,589 B，**不含 `th08.dat` / `thbgm.dat`**）
+- `th08-1.4.0-android-apk.apk`（37,912,133 B，**不含 `th08.dat` / `thbgm.dat`**）
 - `SHA256SUMS`
 
 ## 安装
@@ -20,9 +20,9 @@
 
 ## 本版内容
 
-- 设置页只保留顶部「🌐 Language」入口，删除下面重复的语言行；语言分组标题显示为「语言 Language」
-- 「游戏内文本的语言」的日文选项去掉括号，只显示「日本語」
-- full 包优先使用 APK 内置数据，不再因为 `/Download/th08` 存在但无存储权限而启动失败
-- 保留 1.2.0 的六种启动器语言、内置中英差分、作弊移动、`.rpyv`、左右手等功能
+- **最低 Android 5.0（API 21）**，要求 GLES 3.0
+- Android 音频改用 miniaudio：Android 8+ 用 AAudio，Android 5–7 用 OpenSL ES
+- NDK API 21 编译，native 库旧式解压打包
+- 保留 1.3.0 的语言选择、内置中英差分、作弊移动、`.rpyv`、左右手等功能
 
 差分数据仅适用于日文原版 1.00d 基底。详见 README 的免责声明。

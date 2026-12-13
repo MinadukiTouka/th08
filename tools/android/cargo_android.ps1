@@ -2,7 +2,7 @@
 # The Gradle task cargoBuild (android/app/build.gradle.kts) calls this on Windows hosts; the shell script stays for
 # Linux and macOS.
 # usage: cargo_android.ps1 OUT_DIR ABI...
-# Environment: ANDROID_SDK (else ANDROID_HOME), TH08_ANDROID_MIN_SDK (NDK API, default 26),
+# Environment: ANDROID_SDK (else ANDROID_HOME), TH08_ANDROID_MIN_SDK (NDK API, default 21),
 #              TH08_ANDROID_PROFILE (cargo profile, default release).
 param(
     [Parameter(Mandatory = $true, Position = 0)][string]$OutDir,
@@ -17,7 +17,7 @@ try {
     if (-not $sdk) { $sdk = $env:ANDROID_HOME }
     if (-not $sdk) { $sdk = Join-Path $env:USERPROFILE ".local\share\android-sdk\Sdk" }
     $api = $env:TH08_ANDROID_MIN_SDK
-    if (-not $api) { $api = "26" }
+    if (-not $api) { $api = "21" }
     $profileName = $env:TH08_ANDROID_PROFILE
     if (-not $profileName) { $profileName = "release" }
 

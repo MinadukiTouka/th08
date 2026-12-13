@@ -26,7 +26,7 @@ $env:PATH = "C:\jdk17\bin;C:\android-sdk\platform-tools;$env:PATH"
 
 # Public APK (release channel, com.zun.th08; no base data, zh/en delta patches bundled)
 gradle.bat -p android assembleRelease `
-  -Pth08.abis=arm64-v8a -Pth08.minSdk=26 -Pth08.profile=release `
+  -Pth08.abis=arm64-v8a -Pth08.minSdk=21 -Pth08.profile=release `
   -Pth08.channel=release -Pth08.keystore=C:\path\keystore.properties `
   -Pth08.versionName=1.2.0 -Pth08.versionCode=497556 `
   -Pth08.patches=game-data\th08\patches `
