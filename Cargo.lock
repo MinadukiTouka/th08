@@ -3229,7 +3229,7 @@ dependencies = [
 
 [[package]]
 name = "th08"
-version = "1.4.1"
+version = "1.4.0"
 dependencies = [
  "ab_glyph",
  "android_logger",

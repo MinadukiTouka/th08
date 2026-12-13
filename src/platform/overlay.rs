@@ -190,12 +190,12 @@ fn touch_shapes(p: &egui::Painter, v: &TouchView, lang: Lang) {
         let a = v.opacity * c.opacity;
         let centre = pos(c.centre);
         if c.ctl == Ctl::Move {
-            // The movement zone is invisible (it covers part of the game picture); only the finger / stick shows.
+            // The movement zone is invisible (it covers part of the game picture).
             continue;
         }
         button(p, centre, c.half[0], label(lang, c.ctl, v.screen), a, *lit);
     }
-    if let Some((centre, finger, r)) = v.finger {
+    if let Some((centre, _finger, r)) = v.finger {
         let a = v.opacity;
         if r > 0.0 {
             p.circle(
@@ -204,9 +204,6 @@ fn touch_shapes(p: &egui::Painter, v: &TouchView, lang: Lang) {
                 white(a * 0.12),
                 Stroke::new(2.0, white(a * 0.6)),
             );
-            p.circle_filled(pos(finger), r * 0.35, accent(a * 0.7));
-        } else {
-            p.circle_stroke(pos(finger), 18.0, Stroke::new(2.0, accent(a)));
         }
     }
 }
