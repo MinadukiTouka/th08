@@ -222,7 +222,7 @@ gradle.bat -p android assembleRelease ^
 **1.4.0（2026-12-13）**
 
 - **最低 Android 5.0（API 21）**，与 TH07 安卓移植一致；要求 GLES 3.0
-- Android 音频改用 **miniaudio**：Android 8+ 用 AAudio，Android 5–7 用 OpenSL ES，不再依赖 API 26 的 cpal/AAudio
+- Android 音频改用 **miniaudio + OpenSL ES**（API 16+；为兼容 API 21 关闭 AAudio），不再依赖 API 26 的 cpal/AAudio
 - NDK 改用 API 21 编译；native 库改为旧式解压打包；加入 GLES 3.0 的 `uses-feature`
 - 保留 1.3.0 的语言界面、内置中英差分、作弊移动、`.rpyv`、左右手等功能
 
@@ -553,7 +553,7 @@ a smoke test.
 **1.4.0 (2026-12-13)**
 
 - **Minimum Android 5.0 (API 21)**, matching the TH07 Android port; GLES 3.0 required.
-- Android audio now uses **miniaudio**: AAudio on Android 8+, OpenSL ES on Android 5–7, instead of the API-26-only cpal/AAudio path.
+- Android audio now uses **miniaudio + OpenSL ES** (API 16+; AAudio is disabled in the API-21 build), instead of the API-26-only cpal/AAudio path.
 - Native libraries are built with NDK API 21 and packaged in legacy (extracted) form; GLES 3.0 is declared as a required feature.
 - Keeps 1.3.0's language selector, bundled zh/en deltas, cheat movement, `.rpyv` and handedness features.
 
@@ -893,7 +893,7 @@ gradle.bat -p android assembleRelease ^
 **1.4.0（2026-12-13）**
 
 - **Android 5.0（API 21）以上**に対応。TH07 の Android 移植と同じく GLES 3.0 必須。
-- Android の音声を **miniaudio** に変更。Android 8+ は AAudio、Android 5–7 は OpenSL ES を使用し、API 26 専用の cpal/AAudio 依存を解消。
+- Android の音声を **miniaudio + OpenSL ES** に変更（API 16+。API 21 ビルドでは AAudio を無効化）。API 26 専用の cpal/AAudio 依存を解消。
 - NDK API 21 でビルドし、native ライブラリは旧式の展開パッケージに変更。GLES 3.0 を必須機能として宣言。
 - 1.3.0 の言語選択、内蔵中英差分、チート移動、`.rpyv`、利き手などを維持。
 

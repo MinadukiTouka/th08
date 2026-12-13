@@ -3,7 +3,7 @@
 ## 1.4.0 (2026-12-13)
 
 - 最低 Android 5.0（API 21），要求 GLES 3.0；与 TH07 安卓移植同一档
-- Android 音频改用 miniaudio：Android 8+ AAudio，Android 5–7 OpenSL ES
+- Android 音频改用 miniaudio + OpenSL ES（API 16+；API 21 构建关闭 AAudio）
 - NDK API 21 编译；native 库改为旧式解压打包；声明 GLES 3.0 必需
 - 版本号 1.4.0
 

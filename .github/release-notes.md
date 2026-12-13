@@ -21,7 +21,7 @@
 ## 本版内容
 
 - **最低 Android 5.0（API 21）**，要求 GLES 3.0
-- Android 音频改用 miniaudio：Android 8+ 用 AAudio，Android 5–7 用 OpenSL ES
+- Android 音频改用 miniaudio + OpenSL ES（API 16+；在 API 21 构建中关闭 AAudio）
 - NDK API 21 编译，native 库旧式解压打包
 - 保留 1.3.0 的语言选择、内置中英差分、作弊移动、`.rpyv`、左右手等功能
 
