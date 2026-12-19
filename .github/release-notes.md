@@ -1,10 +1,10 @@
-# TH08 Android 移植 v1.4.0
+# TH08 Android 移植 v1.4.1
 
 东方永夜抄 1.00d 的 Android 原生移植（非官方，GPL-3.0）。公开包不含本体游戏数据，内置简体中文 / 英文差分补丁。
 
 ## 下载
 
-- `th08-1.4.0-android-apk.apk`（38,080,506 B，**不含 `th08.dat` / `thbgm.dat`**）
+- `th08-1.4.1-android-apk.apk`（38,087,388 B，**不含 `th08.dat` / `thbgm.dat`**）
 - `SHA256SUMS`
 
 ## 安装
@@ -20,9 +20,11 @@
 
 ## 本版内容
 
-- **修复：简体中文剧情对话乱码**。中文 `msg` 文本是 GBK，之前按 Shift-JIS 解码；现在按所选游戏语言用 GBK 解码对话/结局/音乐评论，界面和内置文本不受影响
-- **修复：删除跟随手指的红色圆圈**
-- 保留 1.4.0 的 Android 5.0（API 21）支持、miniaudio/OpenSL ES 音频、GLES 3.0 要求
+- **修复 Android 启动黑屏后闪退：`Error in create_window_surface: BadAlloc`**
+  - 根因：wgpu 默认实例同时启用 Vulkan 与 GLES，`create_surface` 会要求两个后端同时连接同一个 `ANativeWindow`；部分驱动被 Vulkan 占用后 EGL 创建窗口表面返回 `EGL_BAD_ALLOC`，导致没有可用表面
+  - 修复：Android 改为**一次只初始化一个后端**；优先 Vulkan，失败则完整释放后回退 GLES/EGL（Android 5 无 Vulkan，走 GLES）；重建窗口表面时先释放旧表面
+- 保留简体中文剧情对话 GBK 修复、删除跟随手指的红色圆圈
+- 保留 Android 5.0（API 21）支持、miniaudio/OpenSL ES 音频、GLES 3.0 要求
 - 保留 1.3.0 的语言选择、内置中英差分、作弊移动、`.rpyv`、左右手等功能
 
 差分数据仅适用于日文原版 1.00d 基底。详见 README 的免责声明。

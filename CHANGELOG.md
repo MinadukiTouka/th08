@@ -1,13 +1,14 @@
 # Changelog
 
-## 1.4.0 (2026-12-13)
+## 1.4.1 (2026-12-19)
 
+- 修复 Android 启动 `Error in create_window_surface: BadAlloc` 黑屏闪退：wgpu 同时创建 Vulkan/GLES 表面；改为单后端初始化并回退 GLES/EGL，重建窗口先释放旧表面
 - 修复：简体中文剧情对话乱码。中文 `msg` 文本是 GBK，之前按 Shift-JIS 解码；现在按所选游戏语言用 GBK 解码对话、结局和音乐评论，界面/内置文本不受影响
 - 修复：删除跟随手指的红色圆圈
 - 最低 Android 5.0（API 21），要求 GLES 3.0；与 TH07 安卓移植同一档
 - Android 音频改用 miniaudio + OpenSL ES（API 16+；API 21 构建关闭 AAudio）
 - NDK API 21 编译；native 库改为旧式解压打包；声明 GLES 3.0 必需
-- 版本号 1.4.0
+- 版本号 1.4.1
 
 ## 1.3.0 (2026-12-12)
 

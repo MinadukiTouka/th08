@@ -944,10 +944,44 @@ impl Gfx {
         vsync: bool,
     ) -> anyhow::Result<Self> {
         let size = window.inner_size();
-        let instance = wgpu::util::new_instance_with_webgpu_detection(
-            wgpu::InstanceDescriptor::new_with_display_handle(Box::new(display)).with_env(),
-        )
-        .await;
+        // Android: one backend per instance; Vulkan and GL surfaces on the same ANativeWindow give EGL_BAD_ALLOC.
+        #[cfg(target_os = "android")]
+        {
+            let mut last_err = None;
+            for backends in [wgpu::Backends::VULKAN, wgpu::Backends::GL] {
+                let mut desc = wgpu::InstanceDescriptor::new_with_display_handle(Box::new(display.clone()))
+                    .with_env();
+                desc.backends = backends;
+                match Self::with_descriptor(desc, &window, size, vsync).await {
+                    Ok(g) => {
+                        log::info!("graphics: single backend {backends:?}");
+                        return Ok(g);
+                    }
+                    Err(e) => {
+                        log::warn!("graphics: {backends:?} init failed: {e:#}");
+                        last_err = Some(e);
+                    }
+                }
+            }
+            anyhow::bail!(
+                "no working Android graphics backend (Vulkan / GLES): {}",
+                last_err.map_or_else(|| "unknown".to_string(), |e| format!("{e:#}"))
+            );
+        }
+        #[cfg(not(target_os = "android"))]
+        {
+            let desc = wgpu::InstanceDescriptor::new_with_display_handle(Box::new(display)).with_env();
+            Self::with_descriptor(desc, &window, size, vsync).await
+        }
+    }
+
+    async fn with_descriptor(
+        desc: wgpu::InstanceDescriptor,
+        window: &Arc<winit::window::Window>,
+        size: winit::dpi::PhysicalSize<u32>,
+        vsync: bool,
+    ) -> anyhow::Result<Self> {
+        let instance = wgpu::util::new_instance_with_webgpu_detection(desc).await;
         let surface = instance.create_surface(window.clone())?;
         let adapter = instance
             .request_adapter(&wgpu::RequestAdapterOptions {
@@ -983,7 +1017,7 @@ impl Gfx {
         let mut g = Self::build(instance, Some(surface), device, queue, config);
         #[cfg(target_arch = "wasm32")]
         watch_context_loss(&window, g.lost.clone());
-        g.window = Some(window);
+        g.window = Some(window.clone());
         Ok(g)
     }
 
@@ -1187,6 +1221,8 @@ impl Gfx {
             anyhow::bail!("headless device has no window surface");
         }
         let size = window.inner_size();
+        // Release the old surface first; some EGL drivers return EGL_BAD_ALLOC for a second window surface.
+        self.surface = None;
         let surface = self.instance.create_surface(window.clone())?;
         self.config.width = size.width.max(1);
         self.config.height = size.height.max(1);
