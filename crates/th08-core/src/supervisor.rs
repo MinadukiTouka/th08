@@ -405,6 +405,11 @@ impl Supervisor {
         ctx.w.msg = None;
         ctx.w.gm = None;
         ctx.w.scene = Scene::None;
+        if !ctx.w.game.reload_same {
+            ctx.audio.release_stage_memory();
+        }
+        ctx.rec.release_stage_memory();
+        ctx.renderer.stage_finished();
     }
 
     // GameMgr_OnRegister 0x43AAF4: 0x44886F at (500, 440) + darken overlay (ScreenEffect type 5) after the main menu,

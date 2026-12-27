@@ -1,10 +1,10 @@
-# TH08 Android 移植 v1.4.1
+# TH08 Android 移植 v1.4.2
 
 东方永夜抄 1.00d 的 Android 原生移植（非官方，GPL-3.0）。公开包不含本体游戏数据，内置简体中文 / 英文差分补丁。
 
 ## 下载
 
-- `th08-1.4.1-android-apk.apk`（38,087,388 B，**不含 `th08.dat` / `thbgm.dat`**）
+- `th08-1.4.2-android-apk.apk`（38,089,851 B，**不含 `th08.dat` / `thbgm.dat`**）
 - `SHA256SUMS`
 
 ## 安装
@@ -20,10 +20,11 @@
 
 ## 本版内容
 
-- **修复 Android 启动黑屏后闪退：`Error in create_window_surface: BadAlloc`**
-  - 根因：wgpu 默认实例同时启用 Vulkan 与 GLES，`create_surface` 会要求两个后端同时连接同一个 `ANativeWindow`；部分驱动被 Vulkan 占用后 EGL 创建窗口表面返回 `EGL_BAD_ALLOC`，导致没有可用表面
-  - 修复：Android 改为**一次只初始化一个后端**；优先 Vulkan，失败则完整释放后回退 GLES/EGL（Android 5 无 Vulkan，走 GLES）；重建窗口表面时先释放旧表面
-- 保留简体中文剧情对话 GBK 修复、删除跟随手指的红色圆圈
+- **每面结束释放临时内存**：GPU 纹理空槽与缓冲容量、深度目标、命令表/纹理表；已停止 BGM 的 PCM 采样在场景卸载后释放
+- 同一矩形的高频文本覆盖直接替换 provenance 最后一条，避免重复扫描
+- **TH15 风格触控**：圆框 `Esc` 旁边增加 `≡` 菜单键，点按 `≡` 打开移植菜单；移除不稳定的 Esc 长按
+  - 默认布局和旧版隐藏 MENU 的保存布局会自动迁移
+- 保留 v1.4.1 的修复：`Error in create_window_surface: BadAlloc` 单后端图形初始化、中文剧情 GBK 解码、删除跟随手指的红圈
 - 保留 Android 5.0（API 21）支持、miniaudio/OpenSL ES 音频、GLES 3.0 要求
 - 保留 1.3.0 的语言选择、内置中英差分、作弊移动、`.rpyv`、左右手等功能
 

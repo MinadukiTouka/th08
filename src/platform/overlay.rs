@@ -82,6 +82,51 @@ pub(crate) fn button(p: &egui::Painter, centre: Pos2, r: f32, text: &str, a: f32
     );
 }
 
+// TH15's round outlined Esc: dark translucent fill, white ring and a small Esc label; no long-press action.
+#[expect(clippy::cast_sign_loss, reason = "alpha is clamped to 0 … 1 first")]
+pub(crate) fn esc_button(p: &egui::Painter, centre: Pos2, r: f32, a: f32, dp: f32, lit: bool) {
+    let v = (a * 1.8).clamp(0.0, 1.0);
+    let fill = if lit {
+        accent(v * 0.86)
+    } else {
+        Color32::from_rgba_unmultiplied(0, 0, 0, (v * 0.25 * 255.0) as u8)
+    };
+    p.circle(
+        centre,
+        r,
+        fill,
+        Stroke::new((2.0 * dp).max(1.0), white(v * 0.8)),
+    );
+    let size = (12.0 * dp).clamp(8.0, r * 0.75);
+    p.text(
+        centre,
+        Align2::CENTER_CENTER,
+        "Esc",
+        FontId::proportional(size),
+        white(v * 0.9),
+    );
+}
+
+// TH15's thin ≡ menu key: three short strokes, no circular background.
+pub(crate) fn menu_glyph(p: &egui::Painter, centre: Pos2, r: f32, a: f32, dp: f32, lit: bool) {
+    let v = (a * 1.8).clamp(0.0, 1.0);
+    let colour = if lit {
+        accent(v)
+    } else {
+        white(v * 0.55)
+    };
+    let half = (r * 0.36).max(5.0);
+    let gap = (r * 0.26).max(3.0);
+    let stroke = Stroke::new((2.0 * dp).max(1.5), colour);
+    for k in [-1.0f32, 0.0, 1.0] {
+        let y = centre.y + k * gap;
+        p.line_segment(
+            [pos2(centre.x - half, y), pos2(centre.x + half, y)],
+            stroke,
+        );
+    }
+}
+
 impl Pass {
     pub(crate) fn new(lang: Lang, font: Option<String>) -> Self {
         let mut p = Self {
@@ -191,6 +236,14 @@ fn touch_shapes(p: &egui::Painter, v: &TouchView, lang: Lang) {
         let centre = pos(c.centre);
         if c.ctl == Ctl::Move {
             // The movement zone is invisible (it covers part of the game picture).
+            continue;
+        }
+        if c.ctl == Ctl::Pause {
+            esc_button(p, centre, c.half[0], a, v.dp, *lit);
+            continue;
+        }
+        if c.ctl == Ctl::Menu {
+            menu_glyph(p, centre, c.half[0], a, v.dp, *lit);
             continue;
         }
         button(p, centre, c.half[0], label(lang, c.ctl, v.screen), a, *lit);

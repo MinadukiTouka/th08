@@ -782,6 +782,9 @@ impl th08_core::game::AudioOut for Audio {
     fn set_muted(&mut self, on: bool) {
         Audio::set_muted(self, on);
     }
+    fn release_stage_memory(&mut self) {
+        Audio::release_bgm(self);
+    }
 }
 
 // Port: output device setup (prefers 44.1 kHz stereo so the BGM needs no resampling).

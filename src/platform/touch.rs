@@ -137,10 +137,8 @@ pub struct TouchLayout {
 }
 
 impl Default for TouchLayout {
-    // The TH07 port's touch scheme: one Esc button at the top-right for the default right-handed layout (the
-    // original's Esc key, long press = port menu);
-    // movement, shooting and focus are gestures. Hidden controls stay in the list so the layout editor can bring
-    // them back.
+    // TH15 scheme: a thin ≡ menu key next to the round outlined Esc, in the top corner of the default hand.
+    // Movement, shooting and focus remain gestures. Hidden controls stay in the list for the layout editor.
     fn default() -> Self {
         let mut landscape = vec![
             Control { ctl: Ctl::Move, x: 0.5, y: 0.5, w: 5.0, h: 5.0, opacity: 0.0, visible: false },
@@ -150,7 +148,7 @@ impl Default for TouchLayout {
             c(Ctl::Auto, 0.85, 0.57, 8.0, 8.0),
             c(Ctl::Skip, 0.85, 0.09, 8.0, 8.0),
             c(Ctl::Pause, 0.05, 0.10, 9.0, 9.0),
-            c(Ctl::Menu, 0.05, 0.26, 8.0, 8.0),
+            c(Ctl::Menu, 0.16, 0.10, 8.0, 8.0),
         ];
         let mut portrait = vec![
             Control { ctl: Ctl::Move, x: 0.5, y: 0.5, w: 5.0, h: 5.0, opacity: 0.0, visible: false },
@@ -160,11 +158,11 @@ impl Default for TouchLayout {
             c(Ctl::Auto, 0.62, 0.78, 8.0, 8.0),
             c(Ctl::Skip, 0.72, 0.06, 8.0, 8.0),
             c(Ctl::Pause, 0.12, 0.06, 9.0, 9.0),
-            c(Ctl::Menu, 0.30, 0.06, 8.0, 8.0),
+            c(Ctl::Menu, 0.32, 0.06, 8.0, 8.0),
         ];
         for col in [&mut landscape, &mut portrait] {
             for c in col.iter_mut() {
-                if c.ctl != Ctl::Pause {
+                if !matches!(c.ctl, Ctl::Pause | Ctl::Menu) {
                     c.visible = false;
                 }
             }
@@ -253,6 +251,20 @@ impl TouchLayout {
                 if !dst.iter().any(|m| m.ctl == c.ctl) {
                     dst.push(*c);
                 }
+            }
+        }
+        // Old defaults hid MENU below Esc and used long-press Esc instead; move that hidden key beside Esc.
+        for (dst, d, old) in [
+            (&mut out.landscape, &def.landscape, [0.05f32, 0.26f32]),
+            (&mut out.portrait, &def.portrait, [0.30f32, 0.06f32]),
+        ] {
+            if let Some(c) = dst.iter_mut().find(|c| c.ctl == Ctl::Menu)
+                && !c.visible
+                && (c.x - old[0]).abs() < 1e-4
+                && (c.y - old[1]).abs() < 1e-4
+                && let Some(d) = d.iter().find(|d| d.ctl == Ctl::Menu)
+            {
+                *c = *d;
             }
         }
         Ok(out)
@@ -488,6 +500,8 @@ pub struct TouchView {
     pub screen: Screen,
     pub autofire: bool,
     pub opacity: f32,
+    // Window px per dp (for the TH15-style fixed controls).
+    pub dp: f32,
     // Movement finger: (stick centre or drag start, finger), and the stick radius (0 = drag).
     pub finger: Option<([f32; 2], [f32; 2], f32)>,
 }
@@ -586,6 +600,10 @@ impl TouchSource {
         self.size[0] >= self.size[1]
     }
 
+    pub(crate) fn dp(&self) -> f32 {
+        self.ppm / DP_PER_MM
+    }
+
     // The safe rect (px): x, y, w, h.
     pub fn rect(&self) -> [f32; 4] {
         [self.origin[0], self.origin[1], self.size[0], self.size[1]]
@@ -621,8 +639,8 @@ impl TouchSource {
             )
         } else {
             let r = c.w * self.ppm / 2.0;
-            // Right-handed: the single Esc control sits top right instead of top left.
-            let cx = if c.ctl == Ctl::Pause && self.cfg.handed == Handed::Right {
+            // Right-handed: the Esc + ≡ pair sits top right instead of top left.
+            let cx = if matches!(c.ctl, Ctl::Pause | Ctl::Menu) && self.cfg.handed == Handed::Right {
                 1.0 - c.x
             } else {
                 c.x
@@ -836,13 +854,6 @@ impl TouchSource {
             && !(c == Ctl::Focus && self.cfg.focus_toggle)
         {
             self.pulse(c.bit());
-        }
-        if f.on == On::Button(Ctl::Pause)
-            && ended
-            && f.started.elapsed() >= Duration::from_millis(600)
-        {
-            // Long press on Esc: the port menu (touch layout, hitboxes, ...), since no MENU button is shown any more.
-            self.menu_req = true;
         }
         if f.on == On::Move {
             self.target = None;
@@ -1207,6 +1218,7 @@ impl TouchSource {
             screen: self.scene.screen(),
             autofire: self.autofire,
             opacity: self.cfg.opacity,
+            dp: self.ppm / DP_PER_MM,
             finger,
         }
     }
@@ -1842,6 +1854,30 @@ mod tests {
         assert_eq!(l.landscape[1].x, 0.5);
         assert_eq!(l.landscape.last().unwrap().ctl, Ctl::Menu);
         assert_eq!(l.portrait, TouchLayout::default().portrait);
+    }
+
+    // A saved old default had MENU hidden below Esc; it moves beside Esc and becomes tappable.
+    #[test]
+    fn old_hidden_menu_moves_beside_esc() {
+        let mut old = TouchLayout::default();
+        for c in &mut old.landscape {
+            if c.ctl == Ctl::Menu {
+                (c.x, c.y, c.visible) = (0.05, 0.26, false);
+            }
+        }
+        for c in &mut old.portrait {
+            if c.ctl == Ctl::Menu {
+                (c.x, c.y, c.visible) = (0.30, 0.06, false);
+            }
+        }
+        let l = TouchLayout::parse(&old.to_cfg()).unwrap();
+        let def = TouchLayout::default();
+        for (got, want) in [(l.landscape, def.landscape), (l.portrait, def.portrait)] {
+            let g = got.iter().find(|c| c.ctl == Ctl::Menu).unwrap();
+            let w = want.iter().find(|c| c.ctl == Ctl::Menu).unwrap();
+            assert!(g.visible);
+            assert_eq!((g.x, g.y), (w.x, w.y));
+        }
     }
 
     // Exclusion rects: none in menus; in play the movement zone on the left and the near-edge buttons on the right,

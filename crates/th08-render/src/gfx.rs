@@ -436,6 +436,8 @@ pub struct Gfx {
     // Debug-build hook TH08_DEVICE_LOSS=<n>: the device is destroyed at the n-th Present.
     loss_at: Option<u32>,
     presents: u32,
+    // A stage ended: release transient capacities after the next Present has consumed its resource frees.
+    release_pending: bool,
     viewport: Rect,
     verts: Vec<Vertex>,
     indices: Vec<u32>,
@@ -1081,6 +1083,7 @@ impl Gfx {
             generation: 0,
             loss_at,
             presents: 0,
+            release_pending: false,
             viewport: FULLSCREEN,
             verts: Vec::new(),
             indices: Vec::new(),
@@ -1421,6 +1424,13 @@ impl Gfx {
         }
         if let Some(Some(p)) = self.prov.get_mut(id.index()) {
             let r = e.rect();
+            // Repeated text raster updates replace the same rectangle; skip the full scan in that common case.
+            if let Some(last) = p.edits.last_mut()
+                && last.rect() == r
+            {
+                *last = e;
+                return;
+            }
             p.edits.retain(|o| !rect_within(o.rect(), r));
             p.edits.push(e);
         }
@@ -1888,6 +1898,28 @@ impl Gfx {
         self.presented();
     }
 
+    // Port: the stage's texture frees have run; trim empty trailing slots and the frame-peak buffers.
+    fn release_pending_memory(&mut self) {
+        if !std::mem::take(&mut self.release_pending) {
+            return;
+        }
+        while matches!(self.textures.last(), Some(None)) {
+            self.textures.pop();
+        }
+        while matches!(self.prov.last(), Some(None)) {
+            self.prov.pop();
+        }
+        self.textures.shrink_to_fit();
+        self.prov.shrink_to_fit();
+        self.verts.clear();
+        self.indices.clear();
+        self.batches.clear();
+        self.verts.shrink_to_fit();
+        self.indices.shrink_to_fit();
+        self.batches.shrink_to_fit();
+        self.depth = None;
+    }
+
     // Counts a Present for the TH08_DEVICE_LOSS hook; the launcher, which presents outside `Gfx`, calls it too.
     pub fn presented(&mut self) {
         self.presents += 1;
@@ -1899,6 +1931,7 @@ impl Gfx {
     fn present_frame(&mut self) {
         let Some(frame) = self.acquire() else {
             self.clear_batches();
+            self.release_pending_memory();
             return;
         };
         let target = view(&frame.texture);
@@ -1909,6 +1942,7 @@ impl Gfx {
         self.queue.submit([enc.finish()]);
         self.queue.present(frame);
         self.clear_batches();
+        self.release_pending_memory();
     }
 
     // Port UI over a held game (port menu, ARCH_D_MOBILE §5): the last rendered 640×480 frame blitted again, then
@@ -1919,6 +1953,7 @@ impl Gfx {
     ) -> bool {
         self.recover_if_lost();
         let Some(frame) = self.acquire() else {
+            self.release_pending_memory();
             return false;
         };
         let target = view(&frame.texture);
@@ -1937,6 +1972,7 @@ impl Gfx {
         self.queue.submit([enc.finish()]);
         self.queue.present(frame);
         self.presented();
+        self.release_pending_memory();
         true
     }
 
@@ -2396,6 +2432,10 @@ impl th08_core::drawlist::Renderer for Gfx {
 
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any {
         self
+    }
+
+    fn stage_finished(&mut self) {
+        self.release_pending = true;
     }
 }
 

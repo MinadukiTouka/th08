@@ -1,6 +1,6 @@
 //! Touch layout editor in the port menu: move, resize, opacity, show / hide and reset of the overlay controls.
 
-use super::overlay::{accent, button, label, white};
+use super::overlay::{accent, button, esc_button, label, menu_glyph, white};
 use super::touch::{BUTTON_MM, Control, Ctl, Screen, TouchConfig, TouchLayout, TouchSource};
 use crate::i18n::{self, Lang};
 use egui::{
@@ -129,14 +129,24 @@ impl TouchEdit {
                     p.rect_stroke(r, 6.0, Stroke::new(3.0, accent(1.0)), StrokeKind::Inside);
                 }
             } else {
-                button(
-                    p,
-                    centre,
-                    half.x,
-                    label(lang, c.ctl, Screen::Play),
-                    a,
-                    false,
-                );
+                match c.ctl {
+                    Ctl::Pause => {
+                        esc_button(p, centre, half.x, a, self.src.dp(), false);
+                    }
+                    Ctl::Menu => {
+                        menu_glyph(p, centre, half.x, a, self.src.dp(), false);
+                    }
+                    _ => {
+                        button(
+                            p,
+                            centre,
+                            half.x,
+                            label(lang, c.ctl, Screen::Play),
+                            a,
+                            false,
+                        );
+                    }
+                }
                 if sel {
                     p.circle_stroke(centre, half.x + 3.0, Stroke::new(3.0, accent(1.0)));
                 }

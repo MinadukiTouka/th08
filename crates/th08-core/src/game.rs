@@ -58,6 +58,8 @@ pub trait AudioOut {
     fn resume(&mut self) {}
     // Port: output silenced (unfocused window) while it keeps running; no logic effect.
     fn set_muted(&mut self, _: bool) {}
+    // Port: release samples cached for the stage that just ended.
+    fn release_stage_memory(&mut self) {}
 }
 
 // The IO side of `Ctx`, built by the app or tool.

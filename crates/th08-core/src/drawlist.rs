@@ -192,6 +192,17 @@ impl ResTable {
             .enumerate()
             .filter_map(|(i, e)| Some((TexId(i as u32), e.as_ref()?)))
     }
+
+    // Port: shrink stage-local capacities, keeping live slot ids addressable.
+    pub fn release_stage_memory(&mut self) {
+        while matches!(self.slots.last(), Some(None)) {
+            self.slots.pop();
+        }
+        let n = self.slots.len();
+        self.free.retain(|id| id.index() < n);
+        self.slots.shrink_to_fit();
+        self.free.shrink_to_fit();
+    }
 }
 
 // The device state core reads back today (viewport, ZFUNC, draw-log fog); reset by every Present like the device's.
@@ -503,6 +514,14 @@ impl Recorder {
             std::mem::take(&mut self.draws),
             std::mem::take(&mut self.res),
         )
+    }
+
+    // Port: keep queued commands, but return stage-peak vector capacity after a stage ends.
+    pub fn release_stage_memory(&mut self) {
+        self.draws.shrink_to_fit();
+        self.res.shrink_to_fit();
+        self.table.release_stage_memory();
+        self.anm.reset();
     }
 
     fn draw(&mut self, c: DrawCmd) {
@@ -905,6 +924,8 @@ pub trait Renderer {
     fn set_font(&mut self, font: Option<&str>);
     // App / tools: back to the concrete renderer (resize, surface attach, screenshot readback).
     fn as_any_mut(&mut self) -> &mut dyn std::any::Any;
+    // Port: release transient renderer memory after the stage has been dropped.
+    fn stage_finished(&mut self) {}
 }
 
 // Renderer that executes nothing: drains the lists, logs no records. Core tests and headless logic runs (logic never
@@ -961,5 +982,19 @@ mod tests {
             res.iter().map(|(at, _)| *at).collect::<Vec<_>>(),
             vec![0, 1]
         );
+    }
+
+    #[test]
+    fn release_stage_memory_keeps_live_textures() {
+        let mut r = Recorder::new();
+        let a = r.create_texture(1, 1, &[0; 4]);
+        let b = r.create_texture(1, 1, &[0; 4]);
+        r.free_texture(b);
+        r.release_stage_memory();
+        assert!(r.table.get(a).is_some());
+        assert!(r.table.get(b).is_none());
+        let c = r.create_texture(1, 1, &[0; 4]);
+        assert_eq!(c, TexId(2));
+        assert!(r.table.get(a).is_some());
     }
 }
