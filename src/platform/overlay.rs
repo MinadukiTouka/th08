@@ -56,16 +56,41 @@ pub(crate) fn accent(a: f32) -> Color32 {
     Color32::from_rgba_unmultiplied(255, 120, 160, (a.clamp(0.0, 1.0) * 255.0) as u8)
 }
 
-// One button: a circle of radius `r` with its label (shrunk to fit inside), alpha `a`, accent fill when lit.
-pub(crate) fn button(p: &egui::Painter, centre: Pos2, r: f32, text: &str, a: f32, lit: bool) {
+// TH15/TH10 touch button: dark translucent fill, cream ring and a cream label; pressed uses the pink accent.
+#[expect(clippy::cast_sign_loss, reason = "alpha is clamped to 0 … 1 first")]
+pub(crate) fn button(
+    p: &egui::Painter,
+    centre: Pos2,
+    r: f32,
+    text: &str,
+    a: f32,
+    lit: bool,
+    dp: f32,
+) {
+    let v = (a * 1.4).clamp(0.0, 1.0);
     let fill = if lit {
-        accent(a * 0.7)
+        accent(a * 0.86)
     } else {
-        white(a * 0.18)
+        Color32::from_rgba_unmultiplied(24, 24, 32, (a * 0.58 * 255.0) as u8)
     };
-    p.circle(centre, r, fill, Stroke::new(2.0, white(a * 0.8)));
-    let colour = white(a.max(0.3) * 1.6);
-    let mut size = (r * 0.42).clamp(8.0, 28.0);
+    let border = Color32::from_rgba_unmultiplied(255, 244, 220, (v * 255.0) as u8);
+    p.circle(centre, r, fill, Stroke::new((1.5 * dp).max(1.0), border));
+    let colour = Color32::from_rgba_unmultiplied(
+        255,
+        247,
+        230,
+        ((v * 255.0).max(180.0)) as u8,
+    );
+    let n = text.chars().count();
+    let fit = if n > 6 {
+        0.39
+    } else if n > 4 {
+        0.48
+    } else {
+        0.59
+    };
+    let size = (16.0 * dp).min(r * fit);
+    let mut size = size.max(6.0);
     let width = p
         .layout_no_wrap(text.to_owned(), FontId::proportional(size), colour)
         .size()
@@ -80,6 +105,11 @@ pub(crate) fn button(p: &egui::Painter, centre: Pos2, r: f32, text: &str, a: f32
         FontId::proportional(size),
         colour,
     );
+}
+
+// EoSD blue-purple used for the selected control marker in the layout editor.
+pub(crate) fn selected_color() -> Color32 {
+    Color32::from_rgb(154, 140, 255)
 }
 
 // TH15's round outlined Esc: dark translucent fill, white ring and a small Esc label; no long-press action.
@@ -246,7 +276,15 @@ fn touch_shapes(p: &egui::Painter, v: &TouchView, lang: Lang) {
             menu_glyph(p, centre, c.half[0], a, v.dp, *lit);
             continue;
         }
-        button(p, centre, c.half[0], label(lang, c.ctl, v.screen), a, *lit);
+        button(
+            p,
+            centre,
+            c.half[0],
+            label(lang, c.ctl, v.screen),
+            a,
+            *lit,
+            v.dp,
+        );
     }
     if let Some((centre, _finger, r)) = v.finger {
         let a = v.opacity;

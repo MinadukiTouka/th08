@@ -53,7 +53,7 @@ AAudio 音频和输入层编译成 arm64-v8a 原生库，配一个 Kotlin Compos
 
 | 文件 | 大小 | SHA256 |
 | --- | --- | --- |
-| [th08-1.4.2-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.2/th08-1.4.2-android-apk.apk) | 38,089,851 B | `d87c632f23191f282473a928f12db6b4d52e9541f26972eecf8a873d683ed549` |
+| [th08-1.4.2-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.2/th08-1.4.2-android-apk.apk) | 38,188,640 B | `3d883535e0e3c465e82b8e2f7fbe415ed1074548f5acb08284b4eccbad72eaa7` |
 
 - 发布页：[Releases](https://github.com/MinadukiTouka/th08/releases)
 - 校验文件：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.4.2/SHA256SUMS)
@@ -193,7 +193,7 @@ Windows 宿主（无需 WSL/MSYS）的完整说明见
 gradle.bat -p android assembleRelease ^
   -Pth08.abis=arm64-v8a -Pth08.minSdk=21 -Pth08.profile=release ^
   -Pth08.channel=release -Pth08.keystore=path\to\keystore.properties ^
-  -Pth08.versionName=1.4.2 -Pth08.versionCode=518655 ^
+  -Pth08.versionName=1.4.2 -Pth08.versionCode=518936 ^
   -Pth08.patches=game-data\th08\patches ^
   -Pth08.schemaFile=tools/android/settings_schema.json
 ```
@@ -206,7 +206,7 @@ gradle.bat -p android assembleRelease ^
 - `-Pth08.minify=false` 关闭 R8，低内存机器上更快，但 APK 更大。
 - `-Pth08.profile=dev` 会得到未优化的 `libth08.so`，游戏会变慢；发布务必用 `release`。
 - 只打 `arm64-v8a`；`x86_64` 模拟器需要自行加 ABI，未做验证。
-- 版本号规则：`versionCode` 单调递增；1.4.2 为 `518655`。
+- 版本号规则：`versionCode` 单调递增；1.4.2 为 `518936`。
 
 ### 已验证设备
 
@@ -225,6 +225,7 @@ gradle.bat -p android assembleRelease ^
 - 修复：删除跟随手指的红色圆圈
 - 每面结束释放临时 GPU/音频/命令表内存；文本矩形覆盖走快路径
 - 触控层改成 TH15 风格：圆框 Esc 旁边增加 ≡ 菜单键，点按 ≡ 打开移植菜单；移除不稳定的 Esc 长按
+- 触控按钮布局编辑器改成 TH15/TH10 顶部悬浮工具条，选中高亮改为永夜抄蓝紫色 #9A8CFF
 - 修复：Android 上 wgpu 同时创建 Vulkan 与 GLES 表面导致 `Error in create_window_surface: BadAlloc` 黑屏闪退；改为单后端初始化，Vulkan 失败时回退 GLES/EGL，重建窗口前先释放旧表面
 - **最低 Android 5.0（API 21）**，与 TH07 安卓移植一致；要求 GLES 3.0
 - Android 音频改用 **miniaudio + OpenSL ES**（API 16+；为兼容 API 21 关闭 AAudio），不再依赖 API 26 的 cpal/AAudio
@@ -368,7 +369,7 @@ into arm64-v8a native libraries, with a Kotlin Compose launcher. Package name: *
 
 | File | Size | SHA256 |
 | --- | --- | --- |
-| [th08-1.4.2-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.2/th08-1.4.2-android-apk.apk) | 38,089,851 B | `d87c632f23191f282473a928f12db6b4d52e9541f26972eecf8a873d683ed549` |
+| [th08-1.4.2-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.2/th08-1.4.2-android-apk.apk) | 38,188,640 B | `3d883535e0e3c465e82b8e2f7fbe415ed1074548f5acb08284b4eccbad72eaa7` |
 
 - Releases: [github.com/MinadukiTouka/th08/releases](https://github.com/MinadukiTouka/th08/releases)
 - Checksums: [SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.4.2/SHA256SUMS)
@@ -527,7 +528,7 @@ Public build (no base data, delta patches included, safe to publish):
 gradle.bat -p android assembleRelease ^
   -Pth08.abis=arm64-v8a -Pth08.minSdk=21 -Pth08.profile=release ^
   -Pth08.channel=release -Pth08.keystore=path\to\keystore.properties ^
-  -Pth08.versionName=1.4.2 -Pth08.versionCode=518655 ^
+  -Pth08.versionName=1.4.2 -Pth08.versionCode=518936 ^
   -Pth08.patches=game-data\th08\patches ^
   -Pth08.schemaFile=tools/android/settings_schema.json
 ```
@@ -541,7 +542,7 @@ Other notes:
 - `-Pth08.profile=dev` produces an unoptimized `libth08.so` and a slow game; always use `release`
   for releases.
 - Only `arm64-v8a` is built; add another ABI yourself for `x86_64` emulators, untested.
-- `versionCode` must increase monotonically; 1.4.2 is `518655`.
+- `versionCode` must increase monotonically; 1.4.2 is `518936`.
 
 ### Tested devices
 
@@ -561,6 +562,7 @@ a smoke test.
 - Removed the red circle that followed the finger.
 - Release stage-scoped GPU/audio/recorder memory at each stage end; fast-path repeated text-rectangle updates
 - TH15-style touch controls: round outlined Esc beside a ≡ menu key that opens the port menu on tap; removed the unreliable Esc long-press
+- Touch layout editor now uses the TH15/TH10 floating top toolbar, with an EoSD blue-purple #9A8CFF selection highlight
 - Fixed Android `Error in create_window_surface: BadAlloc` black-screen crash: wgpu created Vulkan and GLES surfaces on the same ANativeWindow at once. Initialise one backend at a time (Vulkan, falling back to GLES/EGL), and drop the old surface before attaching a new window.
 - **Minimum Android 5.0 (API 21)**, matching the TH07 Android port; GLES 3.0 required.
 - Android audio now uses **miniaudio + OpenSL ES** (API 16+; AAudio is disabled in the API-21 build), instead of the API-26-only cpal/AAudio path.
@@ -710,7 +712,7 @@ arm64-v8a のネイティブライブラリへコンパイルし、Kotlin Compos
 
 | ファイル | サイズ | SHA256 |
 | --- | --- | --- |
-| [th08-1.4.2-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.2/th08-1.4.2-android-apk.apk) | 38,089,851 B | `d87c632f23191f282473a928f12db6b4d52e9541f26972eecf8a873d683ed549` |
+| [th08-1.4.2-android-apk.apk](https://github.com/MinadukiTouka/th08/releases/download/v1.4.2/th08-1.4.2-android-apk.apk) | 38,188,640 B | `3d883535e0e3c465e82b8e2f7fbe415ed1074548f5acb08284b4eccbad72eaa7` |
 
 - リリース：[Releases](https://github.com/MinadukiTouka/th08/releases)
 - チェックサム：[SHA256SUMS](https://github.com/MinadukiTouka/th08/releases/download/v1.4.2/SHA256SUMS)
@@ -871,7 +873,7 @@ Windows ホスト（WSL/MSYS 不要）の詳細は
 gradle.bat -p android assembleRelease ^
   -Pth08.abis=arm64-v8a -Pth08.minSdk=21 -Pth08.profile=release ^
   -Pth08.channel=release -Pth08.keystore=path\to\keystore.properties ^
-  -Pth08.versionName=1.4.2 -Pth08.versionCode=518655 ^
+  -Pth08.versionName=1.4.2 -Pth08.versionCode=518936 ^
   -Pth08.patches=game-data\th08\patches ^
   -Pth08.schemaFile=tools/android/settings_schema.json
 ```
@@ -886,7 +888,7 @@ gradle.bat -p android assembleRelease ^
   必ず `release` を使ってください。
 - `arm64-v8a` のみビルドします。`x86_64` エミュレータ用はご自身で ABI を追加してください
   （未検証）。
-- `versionCode` は単調増加が必要です。1.4.2 は `518655`。
+- `versionCode` は単調増加が必要です。1.4.2 は `518936`。
 
 ### 検証済み端末
 
@@ -906,6 +908,7 @@ gradle.bat -p android assembleRelease ^
 - 指に追従していた赤い円を削除。
 - 各ステージ終了時に GPU・音声・コマンド表の一時メモリを解放。同じ矩形のテキスト更新を高速化
 - タッチ操作を TH15 方式に変更：丸枠 Esc の隣に ≡ メニューキーを追加し、タップで移植メニューを開く。不安定な Esc 長押しを削除
+- タッチ配置エディタを TH15/TH10 の上部フローティングツールバーに変更し、選択ハイライトを永夜抄風の青紫 #9A8CFF に変更
 - Android で wgpu が同じ ANativeWindow に Vulkan と GLES の両方のサーフェスを作っていたため発生する `Error in create_window_surface: BadAlloc`（黒画面・クラッシュ）を修正。単一バックエンドずつ初期化し、Vulkan 失敗時は GLES/EGL にフォールバック。新しいウィンドウを付ける前に旧サーフェスを解放。
 - **Android 5.0（API 21）以上**に対応。TH07 の Android 移植と同じく GLES 3.0 必須。
 - Android の音声を **miniaudio + OpenSL ES** に変更（API 16+。API 21 ビルドでは AAudio を無効化）。API 26 専用の cpal/AAudio 依存を解消。
